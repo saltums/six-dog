@@ -99,7 +99,7 @@ const scene = new THREE.Scene(); scene.background = new THREE.Color(0x020203); s
 const camera = new THREE.PerspectiveCamera(64, 1, 0.05, 60);
 const EYE = new THREE.Vector3(15.5, 4.52, 8.6);   // 地上の入口(階段のいちばん上)から始まる
 // 行き先(立つ場所と、最初に向く方向)
-const STOPS = [{ p: [3.4, 1.55, 4.75], yaw: 0, pitch: 0.03 }, { p: [5.3, 1.6, 8.3], yaw: 0.33, pitch: -0.02 }, { p: [6.0, 1.6, 7.1], yaw: 0.5, pitch: -0.02 }, { p: [3.4, 1.92, 2.0], yaw: Math.PI, pitch: -0.1 }, { p: [10.35, 1.56, 6.95], yaw: Math.PI, pitch: 0.02 }, { p: [15.5, 4.52, 8.6], yaw: 0, pitch: -0.3 }, { p: [10.1, 1.55, 5.25], yaw: -Math.PI / 2, pitch: -0.03 }, { p: [12.55, 2.06, 3.63], yaw: Math.PI / 2, pitch: -0.36 }, { p: [7.66, 1.55, 4.7], yaw: 0, pitch: 0.02 }];   // 8: 楽屋（ホールのすぐ右。ステッカーだらけの、ステージに上がる前の控え）   // 7: 階段の下（降りきった前室を、階段の途中から見下ろす）
+const STOPS = [{ p: [3.4, 1.55, 4.75], yaw: 0, pitch: 0.03 }, { p: [5.3, 1.6, 8.3], yaw: 0.33, pitch: -0.02 }, { p: [6.0, 1.6, 7.1], yaw: 0.5, pitch: -0.02 }, { p: [3.4, 1.92, 2.0], yaw: Math.PI, pitch: -0.1 }, { p: [10.35, 1.56, 6.95], yaw: Math.PI, pitch: 0.02 }, { p: [15.5, 4.52, 8.6], yaw: 0, pitch: -0.3 }, { p: [10.35, 1.55, 5.2], yaw: -Math.PI / 2, pitch: -0.03 }, { p: [12.55, 2.06, 3.63], yaw: Math.PI / 2, pitch: -0.36 }, { p: [7.66, 1.55, 4.7], yaw: 0, pitch: 0.02 }];   // 8: 楽屋（ホールのすぐ右。ステッカーだらけの、ステージに上がる前の控え）   // 7: 階段の下（降りきった前室を、階段の途中から見下ろす）
 
 /* ---- 素材 ---- */
 const TL = new THREE.TextureLoader(), maxA = renderer.capabilities.getMaxAnisotropy();
@@ -215,7 +215,7 @@ box(2.4, 0.04, 0.7, blackWood, 3.4, 0.93, 7.9);
 }
 // 楽屋: ホールのすぐ右（見取り図の楽屋。ステージの横からホールの扉の手前まで）。ステージに上がる前の控え。出演者の写真から: 黒い壁いっぱいの GUEST PASS のステッカー、
 // ベージュの低い天井に蛍光灯、奥の壁に電気の操作盤とセトリ、下に木のビールケース。入口はロビー側（札の下）とステージの横。ステッカーの字・手書きは作り物
-{ const X0 = 6.92, X1 = 8.4, Z0 = 0.0, Z1 = 5.06, YC = 2.38, LD0 = 0.3, LD1 = 1.2, SD0 = 2.4, SD1 = 3.1;   // 内側の壁の面、天井、ロビー側の扉(z)、ステージへの口(z)
+{ const X0 = 6.92, X1 = 8.4, Z0 = 0.0, Z1 = 5.06, YC = 2.38, LD0 = 3.85, LD1 = 4.75, SD0 = 2.4, SD1 = 3.1;   // 内側の壁の面、天井、ロビー側の扉(z。受付の窓口の向かい)、ステージへの口(z)
   const stick = canvasTex(1024, 512, (g, w, h) => { g.fillStyle = "#0e0e10"; g.fillRect(0, 0, w, h); for (let i = 0; i < 2400; i++) { g.fillStyle = `rgba(255,255,255,${Math.random() * .04})`; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); }
     const scrib = (x, y, ww, k, c = "#1a1a1a") => { g.strokeStyle = c; g.lineWidth = 1.3; for (let j = 0; j < k; j++) { g.beginPath(); let px = x, py = y + j * 7; g.moveTo(px, py); while (px < x + ww * (.5 + Math.random() * .5)) { px += 3 + Math.random() * 4; g.lineTo(px, py + (Math.random() - .5) * 4); } g.stroke(); } };
     const spots = []; for (let y = 22; y < h; y += 34 + Math.random() * 6) for (let x = 20 + Math.random() * 20; x < w; x += 52 + Math.random() * 14) if (Math.random() < .72) spots.push([x + (Math.random() - .5) * 8, y + (Math.random() - .5) * 8]);   // 貼る人がだいたい横に並べていく（行ごとにすき間）
@@ -239,9 +239,9 @@ box(2.4, 0.04, 0.7, blackWood, 3.4, 0.93, 7.9);
   panel((X0 + X1) / 2, Z1 - .005, X1 - X0, YC, Math.PI);                                                  // 手前（南。外はホールの扉の前の通路のベージュの壁）
   [1.35, 3.75].forEach(z => { rbox(0.16, 0.05, 1.2, std(0xe8e8e2, 0.5, 0.2), 7.66, YC - .03, z, 0.01); const tb = new THREE.Mesh(new THREE.CylinderGeometry(.016, .016, 1.12, 10), glow(0xf2f6ff, 1.9)); tb.rotation.x = Math.PI / 2; tb.position.set(7.66, YC - .07, z); add(tb);
     const l = new THREE.PointLight(0xeef2ff, 3.0, 4.2, 2); l.position.set(7.66, YC - .25, z); add(l); });   // 蛍光灯
-  // ロビーへの扉: ステッカーだらけ。ロビーのほうへ開いている
-  { const m = new THREE.MeshStandardMaterial({ map: stick.clone(), roughness: .7, envMapIntensity: .3 }); m.map.needsUpdate = true; m.map.repeat.set(.42, 1); const lf = new THREE.Mesh(new THREE.BoxGeometry(0.86, 2.02, 0.045), [blackM, blackM, blackM, blackM, m, m]); lf.position.set(8.52 + .43, 1.01, LD1 + .03); add(sh(lf));
-    cyl(0.012, 0.012, 0.13, chrome, 8.52 + .78, 1.0, LD1 + .09, 8).rotation.x = Math.PI / 2; }
+  // ロビーへの扉: ステッカーだらけ。ロビーのほうへ、北の縁を軸に開いている（受付から来る道をふさがない）
+  { const m = new THREE.MeshStandardMaterial({ map: stick.clone(), roughness: .7, envMapIntensity: .3 }); m.map.needsUpdate = true; m.map.repeat.set(.42, 1); const lf = new THREE.Mesh(new THREE.BoxGeometry(0.86, 2.02, 0.045), [blackM, blackM, blackM, blackM, m, m]); lf.position.set(8.52 + .43, 1.01, LD0 - .03); add(sh(lf));
+    cyl(0.012, 0.012, 0.13, chrome, 8.52 + .78, 1.0, LD0 + .03, 8).rotation.x = Math.PI / 2; }
   // ステージへの口: 黒い扉（楽屋の中へ開いて、左の壁に沿わせてある）と、上がる段
   box(0.045, 2.0, 0.7, std(0x141416, 0.55, 0.2, 0.5), X0 + .05, 1.0, SD1 + .38); box(0.36, 0.18, 0.72, pbr("wood_table_worn", { tile: 1.0, tint: 0x6a5240, rough: 0.8, env: 0.4 }), 7.1, 0.09, (SD0 + SD1) / 2);
   // 奥の壁: 電気の操作盤（ボタンとスイッチ）、セトリ、下に木のビールケース
@@ -483,7 +483,7 @@ picto(11.35, 7.1, { h: 1.62, ry: Math.PI + 0.25, raise: 0 }); picto(8.95, 6.9, {
   // ロビーの壁(高さ2.4m)。西は楽屋(白い壁)、東の奥は受付の部屋
   [[8.46, 0, 10.14, 0], [10.14, 0, 10.14, 0.81], [10.14, 0.81, 14.28, 0.81], [14.28, 0.81, 14.28, 2.94], [11.0, 4.32, 11.35, 4.32], [11.0, 4.32, 11.0, 4.6], [11.0, 5.9, 11.0, 7.29], [11.0, 7.29, 12.5, 7.29]].forEach(w => wall(...w));
   wall(11.0, 4.6, 11.0, 5.9, 0, 1.0); wall(11.0, 4.6, 11.0, 5.9, 1.75, 2.4);                         // 受付の窓口(腰の高さから上が開いている)
-  wall(8.46, 0, 8.46, 0.3, 0, 2.4, wallW); wall(8.46, 1.2, 8.46, 5.12, 0, 2.4, wallW); wall(8.46, 0.3, 8.46, 1.2, 2.05, 2.4, wallW);   // 楽屋への扉の口(z 0.3〜1.2) wall(6.92, 5.12, 8.46, 5.12, 0, 2.4, wallW);
+  wall(8.46, 0, 8.46, 3.85, 0, 2.4, wallW); wall(8.46, 4.75, 8.46, 5.12, 0, 2.4, wallW); wall(8.46, 3.85, 8.46, 4.75, 2.05, 2.4, wallW);   // 楽屋への扉の口(z 3.85〜4.75。受付の窓口の向かい) wall(6.92, 5.12, 8.46, 5.12, 0, 2.4, wallW);
   wall(12.5, 4.32, 12.5, 7.29, 0, 2.4, wallW);                                                      // 受付の部屋の奥の壁(中の人の影が浮くように、明かりを受ける)
   // 階段まわり(吹き抜けで高さ4.8m)
   [[11.35, 2.94, 16.3, 2.94], [11.35, 4.32, 14.78, 4.32], [14.78, 4.32, 14.78, 9.2], [16.3, 2.94, 16.3, 9.2]].forEach(w => wall(w[0], w[1], w[2], w[3], 0, 4.8));
@@ -509,7 +509,7 @@ picto(11.35, 7.1, { h: 1.62, ry: Math.PI + 0.25, raise: 0 }); picto(8.95, 6.9, {
   sign(1.7, 0.5, 14.215, 1.65, 1.88, -Math.PI / 2, logo); sign(0.92, 0.27, 9.674, 1.86, 3.42, Math.PI / 2, logo);
   const lab = (txt, sub) => (g, w, h) => { g.fillStyle = "#0d0f10"; g.fillRect(0, 0, w, h); g.textAlign = "center"; g.textBaseline = "alphabetic"; g.fillStyle = "#c9cdcd"; g.font = '64px "Zen Kaku Gothic New", sans-serif'; g.fillText(txt, w / 2, sub ? 78 : 92); if (sub) { g.fillStyle = "#2a9898"; g.font = '36px "Squada One", sans-serif'; g.fillText(sub, w / 2, 130); } };
   sign(0.9, 0.26, 10.935, 2.05, 5.25, -Math.PI / 2, lab("受付", "RECEPTION"), 512, 150); sign(1.0, 0.29, 10.35, 2.12, 9.19, Math.PI, lab("ドリンク", "DRINK"), 512, 150);
-  sign(0.9, 0.26, 6.93, 2.2, 7.1, Math.PI / 2, lab("ホール", "HALL"), 512, 150); sign(0.7, 0.2, 8.525, 2.25, 0.75, Math.PI / 2, lab("楽屋"), 512, 150);
+  sign(0.9, 0.26, 6.93, 2.2, 7.1, Math.PI / 2, lab("ホール", "HALL"), 512, 150); sign(0.7, 0.2, 8.525, 2.25, 4.3, Math.PI / 2, lab("楽屋"), 512, 150);
   // 階段を降りきった所の前室(入口の写真): 正面は黒い壁にロゴの板とポスター、左に黒い扉(受付へ)と傘立て、右は赤い枠の口(ロビーから楽屋へ)
   { const redP = pbr("painted_plaster_wall", { tile: 2.2, tint: 0xa8262c, rough: 0.7, env: 0.45 }), doorM = pbr("plywood", { tile: 1.2, tint: 0x141416, rough: 0.55, env: 0.6 });
     wall(9.6, 2.94, 9.6, 4.32); wall(9.6, 4.32, 10.0, 4.32); wall(10.0, 4.32, 10.85, 4.32, 2.05, 2.4); wall(10.85, 4.32, 11.0, 4.32);   // 正面の壁、左の壁(扉の口)
@@ -563,13 +563,13 @@ let yaw = 0, pitch = -0.3, drag = null, down = null, joy = null, walkTo = null;
 const keys = new Set(), coarse = matchMedia("(pointer:coarse)").matches;
 const cv = renderer.domElement;
 // 歩ける範囲 [x0, z0, x1, z1, 床の高さ]。ホール、ステージの前のほう、扉の通り道、ドリンクカウンターの前
-const WALK = [[6.3, 2.45, 7.0, 3.05, 0.35], [7.0, 2.45, 7.3, 3.05, 0.18], [7.12, 0.25, 8.2, 4.85, 0], [8.0, 0.45, 8.75, 1.05, 0],   // ステージの横の口と段、楽屋の中、ロビー側の扉
+const WALK = [[6.3, 2.45, 7.0, 3.05, 0.35], [7.0, 2.45, 7.3, 3.05, 0.18], [7.12, 0.25, 8.2, 4.85, 0], [8.0, 4.0, 8.75, 4.6, 0],   // ステージの横の口と段、楽屋の中、ロビー側の扉（受付の向かい）
   [0.35, 4.35, 6.45, 8.85, 0], [0.4, 1.95, 6.4, 3.3, 0.35], [6.3, 6.6, 7.05, 7.56, 0],
   [6.95, 5.3, 10.9, 7.55, 0], [10.9, 7.36, 12.3, 7.55, 0],                                              // 通路、ドリンクカウンターの前
   [8.6, 0.2, 11.35, 4.3, 0], [8.6, 4.3, 10.9, 5.3, 0], [10.25, 0.95, 14.15, 2.85, 0],                   // ロビー
   [11.35, 3.05, 14.85, 4.2, x => Math.max(0, (x - 11.35) / 3.5 * 1.5)], [14.85, 3.05, 16.2, 4.2, 1.5],  // 階段(下の段)、踊り場
   [14.85, 4.2, 16.2, 9.0, (x, z) => 1.5 + (z - 4.2) / 4.85 * 1.5]];                                     // 階段(上の段)。地上へ
-const BLOCK = [[1.9, 7.3, 4.9, 9.2], [9.35, 2.7, 9.92, 4.6], [9.35, 4.07, 10.12, 5.28], [10.85, 4.07, 11.4, 4.6], [9.6, 3.82, 10.18, 4.6], [6.9, 0, 7.95, 0.62], [8.5, 1.12, 9.45, 1.32]];   // …、楽屋のビールケース、楽屋の扉（ロビーへ開いている）   // PA卓、階段の下の前室の正面の壁・左の壁と開いた扉・傘立て                                   // PA卓
+const BLOCK = [[1.9, 7.3, 4.9, 9.2], [9.35, 2.7, 9.92, 4.6], [9.35, 4.07, 10.0, 4.6], [9.95, 4.3, 10.14, 5.25], [10.85, 4.07, 11.4, 4.6], [9.62, 3.88, 10.06, 4.3], [6.9, 0, 7.95, 0.62], [8.5, 3.72, 9.45, 3.92]];   // …、楽屋のビールケース、楽屋の扉（ロビーへ開いている）   // PA卓、階段の下の前室の正面の壁・左の壁と開いた扉・傘立て                                   // PA卓
 const floorAt = (x, z) => { for (const b of BLOCK) if (x > b[0] && x < b[2] && z > b[1] && z < b[3]) return null; for (const r of WALK) if (x >= r[0] && x <= r[2] && z >= r[1] && z <= r[3]) return typeof r[4] === "function" ? r[4](x, z) : r[4]; return null; };
 const onStage = () => EYE.z < 3.5 && EYE.x < 6.9, atCounter = () => EYE.x > 8.6 && EYE.x < 12.4 && EYE.z > 6.3;
 const joyEl = $("#joy"), knob = joyEl.firstElementChild;
