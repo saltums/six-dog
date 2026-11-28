@@ -75,7 +75,7 @@
 <div id="voices" aria-hidden="true"></div>
 <div id="joy" hidden><i></i></div>
 <div id="how" hidden></div>
-<div id="bar" hidden><a id="back" href="../#venue">× 出る</a><button data-i="5" class="on">入口</button><button data-i="6">受付</button><button data-i="0">柵の前</button><button data-i="1">PA卓の横</button><button data-i="2">ホールの入口</button><button data-i="3">ステージの上</button><button data-i="4">ドリンク</button><button id="snd" aria-pressed="false">音 OFF</button><button id="q">画質: 高</button></div>
+<div id="bar" hidden><a id="back" href="../#venue">× 出る</a><button data-i="5" class="on">入口</button><button data-i="7">階段の下</button><button data-i="6">受付</button><button data-i="0">柵の前</button><button data-i="1">PA卓の横</button><button data-i="8">前室</button><button data-i="2">ホールの入口</button><button data-i="3">ステージの上</button><button data-i="4">ドリンク</button><button id="snd" aria-pressed="false">音 OFF</button><button id="q">画質: 高</button></div>
 <script type="module">
 /* 試作: 「柵の前からステージを見る」1か所だけを、最新の three.js と写真ベースの素材(Poly Haven, CC0)で作り直したもの。
    今の3D(site.js)とは別のページ。光の跳ね返りの代わりに、物の隙間の陰(GTAO)・やわらかい影・床への映り込み(場面から作った環境マップ)を入れている */
@@ -99,7 +99,7 @@ const scene = new THREE.Scene(); scene.background = new THREE.Color(0x020203); s
 const camera = new THREE.PerspectiveCamera(64, 1, 0.05, 60);
 const EYE = new THREE.Vector3(15.5, 4.52, 8.6);   // 地上の入口(階段のいちばん上)から始まる
 // 行き先(立つ場所と、最初に向く方向)
-const STOPS = [{ p: [3.4, 1.55, 4.75], yaw: 0, pitch: 0.03 }, { p: [5.3, 1.6, 8.3], yaw: 0.33, pitch: -0.02 }, { p: [6.0, 1.6, 7.1], yaw: 0.5, pitch: -0.02 }, { p: [3.4, 1.92, 2.0], yaw: Math.PI, pitch: -0.1 }, { p: [10.35, 1.56, 6.95], yaw: Math.PI, pitch: 0.02 }, { p: [15.5, 4.52, 8.6], yaw: 0, pitch: -0.3 }, { p: [10.1, 1.55, 5.25], yaw: -Math.PI / 2, pitch: -0.03 }];
+const STOPS = [{ p: [3.4, 1.55, 4.75], yaw: 0, pitch: 0.03 }, { p: [5.3, 1.6, 8.3], yaw: 0.33, pitch: -0.02 }, { p: [6.0, 1.6, 7.1], yaw: 0.5, pitch: -0.02 }, { p: [3.4, 1.92, 2.0], yaw: Math.PI, pitch: -0.1 }, { p: [10.35, 1.56, 6.95], yaw: Math.PI, pitch: 0.02 }, { p: [15.5, 4.52, 8.6], yaw: 0, pitch: -0.3 }, { p: [10.1, 1.55, 5.25], yaw: -Math.PI / 2, pitch: -0.03 }, { p: [12.55, 2.06, 3.63], yaw: Math.PI / 2, pitch: -0.36 }, { p: [7.95, 1.55, 7.4], yaw: 0, pitch: 0.02 }];   // 8: 前室（ステージに上がる前の、ステッカーだらけの小部屋）   // 7: 階段の下（降りきった前室を、階段の途中から見下ろす）
 
 /* ---- 素材 ---- */
 const TL = new THREE.TextureLoader(), maxA = renderer.capabilities.getMaxAnisotropy();
@@ -212,6 +212,44 @@ box(2.4, 0.04, 0.7, blackWood, 3.4, 0.93, 7.9);
       else if (i === 3) for (let k = 0; k < 16; k++) { g.fillStyle = k % 2 ? "#3f78c8" : "#c8443c"; g.beginPath(); g.arc(w * (0.1 + k * 0.053), i * U + U / 2, U * 0.14, 0, 7); g.fill(); }
       else { g.fillStyle = ["#39c46a", "#c9902a", "#3f78c8", "#2a2a2a"][i - 4]; g.fillRect(w * 0.08, i * U + U * 0.25, w * 0.3, U * 0.5); label(g, ["SPX900", "SPX90", "D-TWO", "CD"][i - 4], w * 0.45, i * U + U * 0.5, U * 0.3, "#d8d8d8", SANS, "left"); } } });
   rk.rotation.y = Math.PI;
+}
+// 前室: ホールに入る直前の、ステージに上がる前の小部屋（ちょっとした楽屋）。出演者の写真から: 黒い壁いっぱいの GUEST PASS のステッカー、ベージュの低い天井に蛍光灯、
+// 奥の壁に電気の操作盤とセトリ、下に木のビールケース、右の壁にステッカーだらけの扉とフライヤー。ステッカーの字・手書きは作り物
+{ const X0 = 6.92, X1 = 9.0, Z0 = 5.12, Z1 = 7.7, YC = 2.38, D0 = 6.0, D1 = 6.85;
+  const stick = canvasTex(1024, 512, (g, w, h) => { g.fillStyle = "#0e0e10"; g.fillRect(0, 0, w, h); for (let i = 0; i < 2400; i++) { g.fillStyle = `rgba(255,255,255,${Math.random() * .04})`; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); }
+    const scrib = (x, y, ww, k, c = "#1a1a1a") => { g.strokeStyle = c; g.lineWidth = 1.3; for (let j = 0; j < k; j++) { g.beginPath(); let px = x, py = y + j * 7; g.moveTo(px, py); while (px < x + ww * (.5 + Math.random() * .5)) { px += 3 + Math.random() * 4; g.lineTo(px, py + (Math.random() - .5) * 4); } g.stroke(); } };
+    const spots = []; for (let y = 22; y < h; y += 34 + Math.random() * 6) for (let x = 20 + Math.random() * 20; x < w; x += 52 + Math.random() * 14) if (Math.random() < .72) spots.push([x + (Math.random() - .5) * 8, y + (Math.random() - .5) * 8]);   // 貼る人がだいたい横に並べていく（行ごとにすき間）
+    for (let i = 0; i < 40; i++) spots.push([Math.random() * w, Math.random() * h]);
+    for (const [x, y] of spots) { const sw = 44 + Math.random() * 12, sh = 28 + Math.random() * 8, t = Math.random(); g.save(); g.translate(x, y); g.rotate((Math.random() - .5) * .1);
+      if (t < .66) { g.fillStyle = "#e2ded2"; g.fillRect(-sw / 2, -sh / 2, sw, sh); g.fillStyle = "#111"; for (let k = 0; k < sw / 4; k++) for (let r = 0; r < 2; r++) if ((k + r) % 2) g.fillRect(-sw / 2 + k * 4, -sh / 2 + r * 4, 4, 4);
+        g.font = "900 7px sans-serif"; g.textAlign = "left"; g.textBaseline = "top"; g.fillText("GUEST PASS", -sw / 2 + 3, -sh / 2 + 10); g.font = "700 7px Impact, sans-serif"; g.fillText("SiX-DOG", -sw / 2 + 3, sh / 2 - 9); scrib(-sw / 2 + 4, -sh / 2 + 19, sw - 10, 1, "#222"); }
+      else if (t < .95) { g.fillStyle = ["#ddd8ca", "#e6e2d6", "#cfc9b8"][(Math.random() * 3) | 0]; g.fillRect(-sw / 2, -sh / 2, sw, sh * .8); scrib(-sw / 2 + 4, -sh / 2 + 6, sw - 8, 2); }
+      else { g.fillStyle = ["#e8c838", "#e87898", "#4a7ac8", "#c83a32"][(Math.random() * 4) | 0]; g.fillRect(-sw / 2, -sh / 2, sw, sh); scrib(-sw / 2 + 4, -sh / 2 + 7, sw - 8, 2, "#f4f0e6"); }
+      g.restore(); } });
+  stick.wrapS = stick.wrapT = THREE.RepeatWrapping;
+  const panel = (x, z, ww, hh, ry, y0 = 0) => { const m = new THREE.MeshStandardMaterial({ map: stick.clone(), roughness: .82, envMapIntensity: .2 }); m.map.needsUpdate = true; m.map.repeat.set(ww / 2, hh / 1); m.map.offset.set(Math.random(), Math.random()); const o = new THREE.Mesh(new THREE.PlaneGeometry(ww, hh), m); o.position.set(x, y0 + hh / 2, z); o.rotation.y = ry; o.receiveShadow = true; return add(o); };
+  const blk = pbr("painted_plaster_wall", { tile: 2.2, tint: 0x141416, rough: 1, env: 0.3 });
+  box(X1 - 8.46 + .12, 2.4, 0.12, blk, (8.46 + X1) / 2, 1.2, Z0);                                       // 北の壁の東の端
+  box(0.12, 2.4, D0 - Z0, blk, X1, 1.2, (Z0 + D0) / 2); box(0.12, 2.4, Z1 - D1, blk, X1, 1.2, (D1 + Z1) / 2); box(0.12, 0.35, D1 - D0, blk, X1, 2.22, (D0 + D1) / 2);   // 東の壁（扉の口）
+  box(X1 - X0 + .12, 2.4, 0.12, blk, (X0 + X1) / 2, 1.2, Z1);                                            // 南の壁
+  panel(X0 + .065, (Z0 + 6.6) / 2, 6.6 - Z0 - .06, YC, Math.PI / 2); panel(X0 + .065, (7.56 + Z1) / 2, Z1 - 7.56, YC, Math.PI / 2);   // 西の壁（ホールの扉の両脇）
+  panel((X0 + X1) / 2, Z0 + .065, X1 - X0 - .06, YC, 0);                                                 // 奥（北）の壁
+  panel(X1 - .065, (Z0 + D0) / 2, D0 - Z0 - .06, YC, -Math.PI / 2); panel(X1 - .065, (D1 + Z1) / 2, Z1 - D1 - .06, YC, -Math.PI / 2); panel(X1 - .065, (D0 + D1) / 2, D1 - D0, YC - 2.05, -Math.PI / 2, 2.05);   // 右（東）の壁
+  panel((X0 + X1) / 2, Z1 - .065, X1 - X0 - .06, YC, Math.PI);                                           // 手前（南）の壁
+  { const c = box(X1 - X0, 0.03, Z1 - Z0, std(0xcbbd9c, 0.9, 0, 0.3), (X0 + X1) / 2, YC + .015, (Z0 + Z1) / 2); c.castShadow = false; }   // ベージュの低い天井
+  { rbox(1.25, 0.05, 0.16, std(0xe8e8e2, 0.5, 0.2), 7.95, YC - .03, 6.35, 0.01); const tb = new THREE.Mesh(new THREE.CylinderGeometry(.016, .016, 1.18, 10), glow(0xf2f6ff, 1.9)); tb.rotation.z = Math.PI / 2; tb.position.set(7.95, YC - .07, 6.35); add(tb);   // 蛍光灯
+    const l = new THREE.PointLight(0xeef2ff, 3.6, 4.5, 2); l.position.set(7.95, YC - .25, 6.35); add(l); }
+  // 右（東）の壁の扉: ステッカーだらけ。ドリンクのほうへ開いている
+  { const m = new THREE.MeshStandardMaterial({ map: stick.clone(), roughness: .7, envMapIntensity: .3 }); m.map.needsUpdate = true; m.map.repeat.set(.42, 1); const lf = new THREE.Mesh(new THREE.BoxGeometry(0.84, 2.02, 0.045), [blackM, blackM, blackM, blackM, m, m]); lf.position.set(X1 + .45, 1.01, D0 + .03); add(sh(lf));
+    cyl(0.012, 0.012, 0.13, chrome, X1 + .8, 1.0, D0 + .09, 8).rotation.x = Math.PI / 2; }
+  // 奥の壁: 電気の操作盤（ボタンとスイッチ）、セトリ、下に木のビールケース
+  { rbox(0.62, 0.42, 0.1, std(0xd6cfbc, 0.6, 0.1), 8.45, 1.55, Z0 + .12, 0.01); [[-.2, .1, 0xd8302a], [-.08, .1, 0x2aa04a], [.04, .1, 0xd8302a], [.16, .1, 0xe8e2d0], [-.2, -.06, 0x1a1a1a], [-.08, -.06, 0x1a1a1a], [.04, -.06, 0xe8b830], [.16, -.06, 0x1a1a1a]].forEach(([dx, dy, c]) => { const b = cyl(0.026, 0.026, 0.03, std(c, 0.4, 0.1), 8.45 + dx, 1.55 + dy, Z0 + .18, 14); b.rotation.x = Math.PI / 2; });
+    rbox(0.14, 0.1, 0.02, std(0x101012, 0.4), 8.45, 1.55 + .16, Z0 + .175, 0.004); }
+  const sheet = (x, y, z, ry, ww = .21, hh = .297, lines = 9) => { const t = canvasTex(256, 360, (g, w, h) => { g.fillStyle = "#f4f2ec"; g.fillRect(0, 0, w, h); g.strokeStyle = "#1a1a1a"; g.lineWidth = 3; g.lineCap = "round"; for (let j = 0; j < lines; j++) { const y2 = 34 + j * (h - 50) / lines; g.beginPath(); g.moveTo(18, y2); g.lineTo(30, y2); g.stroke(); g.beginPath(); let px = 42; g.moveTo(px, y2); while (px < 60 + Math.random() * 160) { px += 6 + Math.random() * 8; g.lineTo(px, y2 + (Math.random() - .5) * 8); } g.stroke(); } }); const o = new THREE.Mesh(new THREE.PlaneGeometry(ww, hh), new THREE.MeshStandardMaterial({ map: t, roughness: .8 })); o.position.set(x, y, z); o.rotation.y = ry; o.rotation.z = (Math.random() - .5) * .08; return add(o); };   // セトリ（手書き。字は作り物）
+  sheet(7.55, 1.6, Z0 + .075, 0); sheet(7.8, 1.42, Z0 + .075, 0, .21, .297, 7); sheet(X1 - .075, 1.35, 7.25, -Math.PI / 2, .3, .42, 10); sheet(X1 - .075, 1.75, 5.5, -Math.PI / 2);
+  { const wd = pbr("wood_table_worn", { tile: 1.0, tint: 0xc8a070, rough: 0.8, env: 0.4 }); [[7.95, .16], [7.95, .48], [8.4, .16]].forEach(([x, y]) => { box(0.42, 0.3, 0.32, wd, x, y, Z0 + .24); box(0.36, 0.04, 0.33, std(0x1a1208, .9), x, y + .02, Z0 + .24); }); }   // 木のビールケース
+  // 右の壁と左の壁のフライヤー（当時の写真を刷ったもの）
+  [[X1 - .074, 1.75, 6.95, -Math.PI / 2, .42], [X1 - .074, 1.95, 7.45, -Math.PI / 2, .3], [X0 + .074, 1.75, 5.6, Math.PI / 2, .5]].forEach(([x, y, z, ry, sc], i) => { const t = TL.load(`../img/venue/posters/p${String(i * 5 + 3).padStart(2, "0")}.jpg`); t.colorSpace = THREE.SRGBColorSpace; const o = new THREE.Mesh(new THREE.PlaneGeometry(.82 * sc, .48 * sc * 1.45), new THREE.MeshStandardMaterial({ map: t, roughness: .6, envMapIntensity: .3 })); o.position.set(x, y, z); o.rotation.y = ry; add(o); });
 }
 // 防音扉(開いたまま)と、その上の非常口の灯り
 rbox(0.9, 2.0, 0.07, std(0x39414a, 0.45, 0.5, 0.7), 6.3, 1.0, 6.62, 0.01).rotation.y = -0.5; cyl(0.012, 0.012, 0.5, chrome, 5.98, 1.05, 6.5, 10);
@@ -425,7 +463,7 @@ function picto(x, z, o = {}) {
 [[1.0, 4.5], [1.8, 4.42], [2.55, 4.5], [4.35, 4.45], [5.05, 4.4], [5.8, 4.5], [0.9, 5.25], [1.7, 5.45], [2.5, 5.15], [3.3, 5.6], [4.2, 5.25], [5.1, 5.55], [5.9, 5.35], [1.2, 6.3], [2.2, 6.5], [3.6, 6.4], [4.6, 6.6], [1.6, 7.3], [0.8, 8.2], [5.6, 6.2]].forEach(([x, z]) => people.push(picto(x + (rnd() - 0.5) * 0.14, z + (rnd() - 0.5) * 0.14)));
 // ドリンクカウンターの中の人(注文を受けると、サーバーの前へ動いて注ぎ、カップを差し出す)と、並んでいるお客さん
 barState.staff = picto(10.75, 8.5, { h: 1.68, ry: 0, lean: 0, raise: 0, mat: PICTO[1] }); barState.staffX = 10.75;
-picto(11.35, 7.1, { h: 1.62, ry: Math.PI + 0.25, raise: 0 }); picto(8.95, 6.9, { h: 1.76, ry: Math.PI - 0.5, raise: 0 });
+picto(11.35, 7.1, { h: 1.62, ry: Math.PI + 0.25, raise: 0 }); picto(9.75, 6.95, { h: 1.76, ry: Math.PI - 0.5, raise: 0 });
 
 /* ---- 入口: 地上から赤い階段で地下へ。踊り場で折り返し、ロビーと受付を抜けて、ホールとドリンクへ ---- */
 {
@@ -433,10 +471,12 @@ picto(11.35, 7.1, { h: 1.62, ry: Math.PI + 0.25, raise: 0 }); picto(8.95, 6.9, {
   const red = pbr("concrete_floor_painted", { tile: 1.6, tint: 0x9a2026, rough: 0.75, env: 0.6, normal: 0.8 }), woodC = pbr("wood_table_worn", { tile: 1.4, tint: 0x8a6a4a, rough: 0.7, env: 0.6 });
   const wall = (x1, z1, x2, z2, y0 = 0, y1 = 2.4, mat = wallD) => { const len = Math.hypot(x2 - x1, z2 - z1) + 0.12, o = box(len, y1 - y0, 0.12, mat, (x1 + x2) / 2, (y0 + y1) / 2, (z1 + z2) / 2); o.rotation.y = -Math.atan2(z2 - z1, x2 - x1); return o; };
   const flr = (x0, z0, x1, z1, y, mat, tile, up = true) => { const o = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, z1 - z0), mat); if (tile) o.geometry.attributes.uv.array.forEach((v, i, a) => a[i] = v * (i % 2 ? z1 - z0 : x1 - x0) / tile); o.rotation.x = up ? -Math.PI / 2 : Math.PI / 2; o.position.set((x0 + x1) / 2, y, (z0 + z1) / 2); o.receiveShadow = true; return add(o); };
-  // 床: 階段下のロビーは赤い鱗(うろこ)柄のタイル(当時の入口の写真)
-  const scaleT = canvasTex(256, 256, (g, w, h) => { g.fillStyle = "#7d1418"; g.fillRect(0, 0, w, h); g.strokeStyle = "#b8343a"; g.lineWidth = 5; for (let y = -32; y < h + 64; y += 32) for (let x = (y / 32) % 2 ? 32 : 0; x < w + 64; x += 64) { g.beginPath(); g.arc(x, y, 32, 0, Math.PI); g.stroke(); } for (let i = 0; i < 1800; i++) { g.fillStyle = `rgba(0,0,0,${Math.random() * 0.25})`; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); } });
+  // 床: 階段下のロビーは赤い六角のタイル(入口の写真。目地は黒っぽく、ところどころはげて白い)
+  const scaleT = canvasTex(216, 208, (g, w, h) => { g.fillStyle = "#1c0607"; g.fillRect(0, 0, w, h); const r = 24, hx = (cx, cy) => { g.beginPath(); for (let k = 0; k < 6; k++) { const a = Math.PI / 3 * k; g.lineTo(cx + (r - 2.2) * Math.cos(a), cy + (r - 2.2) * Math.sin(a)); } g.closePath(); };
+    for (let i = -1; i <= 3; i++) for (let j = -1; j <= 5; j++) { const cx = i * r * 3, cy = j * r * Math.sqrt(3); [[cx, cy], [cx + r * 1.5, cy + r * Math.sqrt(3) / 2]].forEach(([x, y]) => { const v = 92 + Math.random() * 46 | 0; g.fillStyle = `rgb(${v + 22},${(v * .13) | 0},${(v * .15) | 0})`; hx(x, y); g.fill(); g.fillStyle = "rgba(255,140,140,.07)"; hx(x - 3, y - 3); g.fill(); }); }
+    for (let i = 0; i < 2400; i++) { g.fillStyle = `rgba(0,0,0,${Math.random() * 0.28})`; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); } });
   scaleT.wrapS = scaleT.wrapT = THREE.RepeatWrapping;
-  flr(8.4, 0, 14.3, 4.95, 0.002, new THREE.MeshStandardMaterial({ map: scaleT, roughness: 0.42, envMapIntensity: 0.9 }), 0.7);
+  flr(8.4, 0, 14.3, 4.95, 0.002, new THREE.MeshStandardMaterial({ map: scaleT, roughness: 0.42, envMapIntensity: 0.8 }), 0.62);
   flr(8.4, 0, 14.3, 2.94, 2.4, M.ceil, 2.6, false); flr(8.4, 2.94, 11.35, 4.95, 2.4, M.ceil, 2.6, false);
   // ロビーの壁(高さ2.4m)。西は楽屋(白い壁)、東の奥は受付の部屋
   [[8.46, 0, 10.14, 0], [10.14, 0, 10.14, 0.81], [10.14, 0.81, 14.28, 0.81], [14.28, 0.81, 14.28, 2.94], [11.0, 4.32, 11.35, 4.32], [11.0, 4.32, 11.0, 4.6], [11.0, 5.9, 11.0, 7.29], [11.0, 7.29, 12.5, 7.29]].forEach(w => wall(...w));
@@ -448,7 +488,7 @@ picto(11.35, 7.1, { h: 1.62, ry: Math.PI + 0.25, raise: 0 }); picto(8.95, 6.9, {
   wall(11.35, 2.94, 11.35, 4.32, 2.4, 4.8); flr(11.35, 2.94, 16.3, 9.2, 4.8, M.ceil, 2.6, false);
   // 赤い階段: 地下(0m)から踊り場(1.5m)へ10段、折り返して地上(3.0m)へ14段
   for (let i = 0; i < 10; i++) { const h = (i + 1) * 0.15; box(0.35, h, 1.38, red, 11.35 + i * 0.35 + 0.175, h / 2, 3.63); box(0.36, 0.012, 0.04, std(0xd8b23a, 0.6), 11.35 + i * 0.35 + 0.02, h + 0.006, 3.63).scale.z = 34; }
-  box(1.52, 1.5, 1.38, red, 15.54, 0.75, 3.63); flr(15.0, 3.2, 16.1, 4.1, 1.506, pbr("dirty_carpet", { tile: 0.8, tint: 0x1f4f30, rough: 1, env: 0.1 }), 0.8);
+  box(1.52, 1.5, 1.38, red, 15.54, 0.75, 3.63);
   for (let i = 0; i < 14; i++) { const z0 = 4.32 + i * 0.346, h = 1.5 + (i + 1) * 0.107; box(1.52, h, 0.346, red, 15.54, h / 2, z0 + 0.173); }
   box(1.52, 0.02, 0.6, red, 15.54, 3.0, 9.4);
   for (let k = 0; k <= 4; k++) box(0.08, 4.0, 0.08, red, 14.86, 2.2, 4.18 + k * 1.15);                 // 掲示面を区切る赤い柱
@@ -458,24 +498,41 @@ picto(11.35, 7.1, { h: 1.62, ry: Math.PI + 0.25, raise: 0 }); picto(8.95, 6.9, {
   // ポスター(当時の公式サイトに載っていた写真)。階段の壁と、階段下の壁に
   const posterGeo = new THREE.PlaneGeometry(0.82, 0.48); let pi = 0;
   const stairY = (x, z) => x > 14.85 && z > 4.2 ? 1.5 + (z - 4.2) / 4.85 * 1.5 : x > 14.85 ? 1.5 : Math.max(0, (x - 11.35) / 3.5 * 1.5);
-  const poster = (x, y, z, ry) => { const t = TL.load(`../img/venue/posters/p${String(pi++ % 18 + 1).padStart(2, "0")}.jpg`); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; const o = new THREE.Mesh(posterGeo, new THREE.MeshStandardMaterial({ map: t, roughness: 0.6, envMapIntensity: 0.3 })); o.position.set(x, y, z); o.rotation.y = ry; o.rotation.z = (rnd() - 0.5) * 0.05; add(o); };
+  const poster = (x, y, z, ry, sc = 1) => { const t = TL.load(`../img/venue/posters/p${String(pi++ % 18 + 1).padStart(2, "0")}.jpg`); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; const o = new THREE.Mesh(posterGeo, new THREE.MeshStandardMaterial({ map: t, roughness: 0.6, envMapIntensity: 0.3 })); o.position.set(x, y, z); o.rotation.y = ry; o.rotation.z = (rnd() - 0.5) * 0.05; o.scale.setScalar(sc); add(o); return o; };
   for (let k = 0; k < 4; k++) for (let row = 0; row < 2; row++) { const z = 4.75 + k * 1.15; poster(14.845, stairY(15, z) + 1.25 + row * 0.62, z, Math.PI / 2); }
-  for (let k = 0; k < 3; k++) for (let row = 0; row < 2; row++) { const x = 11.9 + k * 1.0; poster(x, stairY(x, 3.6) + 1.25 + row * 0.62, 3.005, 0); }
-  box(0.04, 2.2, 2.6, blackM, 8.53, 1.1, 3.55); for (let k = 0; k < 2; k++) poster(8.555, 1.15, 2.85 + k * 1.3, Math.PI / 2);
+  for (let k = 0; k < 3; k++) for (let row = 0; row < 2; row++) { const x = 11.9 + k * 1.0; poster(x, stairY(x, 3.6) + 1.25 + row * 0.62, 3.024, 0); }
   // 看板と案内
   const sign = (w, h, x, y, z, ry, draw, cw = 1024, ch = 300, lit = false) => { const t = canvasTex(cw, ch, draw), o = new THREE.Mesh(new THREE.PlaneGeometry(w, h), lit ? new THREE.MeshStandardMaterial({ map: t, roughness: 0.9 }) : new THREE.MeshBasicMaterial({ map: t, toneMapped: false })); o.position.set(x, y, z); o.rotation.y = ry; add(o); document.fonts.load('100px "Squada One"').then(() => { draw(t.image.getContext("2d"), cw, ch); t.needsUpdate = true; }).catch(() => {}); };
   const logo = (g, w, h) => { g.fillStyle = "#0d0f10"; g.fillRect(0, 0, w, h); g.fillStyle = "#c9cdcd"; g.textAlign = "center"; g.textBaseline = "alphabetic"; g.font = '170px "Squada One", Impact, sans-serif'; g.fillText("SiX-DOG", w / 2, 190); g.fillStyle = "#2a9898"; g.font = '40px "Squada One", Impact, sans-serif'; g.fillText("GOOD MUSIC & NEW CULTURE LIVE HOUSE", w / 2, 252); };
-  sign(1.7, 0.5, 14.215, 1.65, 1.88, -Math.PI / 2, logo); sign(1.5, 0.44, 8.575, 1.95, 3.55, Math.PI / 2, logo);
+  sign(1.7, 0.5, 14.215, 1.65, 1.88, -Math.PI / 2, logo); sign(0.92, 0.27, 9.674, 1.86, 3.42, Math.PI / 2, logo);
   const lab = (txt, sub) => (g, w, h) => { g.fillStyle = "#0d0f10"; g.fillRect(0, 0, w, h); g.textAlign = "center"; g.textBaseline = "alphabetic"; g.fillStyle = "#c9cdcd"; g.font = '64px "Zen Kaku Gothic New", sans-serif'; g.fillText(txt, w / 2, sub ? 78 : 92); if (sub) { g.fillStyle = "#2a9898"; g.font = '36px "Squada One", sans-serif'; g.fillText(sub, w / 2, 130); } };
   sign(0.9, 0.26, 10.935, 2.05, 5.25, -Math.PI / 2, lab("受付", "RECEPTION"), 512, 150); sign(1.0, 0.29, 10.35, 2.12, 9.19, Math.PI, lab("ドリンク", "DRINK"), 512, 150);
   sign(0.9, 0.26, 6.93, 2.2, 7.1, Math.PI / 2, lab("ホール", "HALL"), 512, 150); sign(0.7, 0.2, 8.525, 2.1, 0.75, Math.PI / 2, lab("楽屋"), 512, 150);
+  // 階段を降りきった所の前室(入口の写真): 正面は黒い壁にロゴの板とポスター、左に黒い扉(受付へ)と傘立て、右は赤い枠の口(ロビーから楽屋へ)
+  { const redP = pbr("painted_plaster_wall", { tile: 2.2, tint: 0xa8262c, rough: 0.7, env: 0.45 }), doorM = pbr("plywood", { tile: 1.2, tint: 0x141416, rough: 0.55, env: 0.6 });
+    wall(9.6, 2.94, 9.6, 4.32); wall(9.6, 4.32, 10.0, 4.32); wall(10.0, 4.32, 10.85, 4.32, 2.05, 2.4); wall(10.85, 4.32, 11.0, 4.32);   // 正面の壁、左の壁(扉の口)
+    box(0.14, 2.4, 0.14, redP, 9.6, 1.2, 2.94); box(0.14, 2.4, 0.14, redP, 11.35, 1.2, 2.94); box(1.75, 0.24, 0.14, redP, 10.475, 2.28, 2.94);   // 右の口の赤い枠
+    box(3.5, 4.8, 0.016, redP, 13.1, 2.4, 3.008);                                                   // 階段の右(北)の壁は赤
+    { const fr = std(0x0c0c0d, 0.5, 0.4, 0.6); box(0.06, 2.08, 0.06, fr, 10.0, 1.04, 4.32); box(0.06, 2.08, 0.06, fr, 10.85, 1.04, 4.32); box(0.91, 0.06, 0.06, fr, 10.425, 2.05, 4.32);   // 扉の枠
+      box(0.045, 2.0, 0.84, doorM, 10.04, 1.0, 4.79); box(0.04, 0.03, 0.14, chrome, 10.09, 1.0, 5.1); box(0.04, 0.03, 0.14, chrome, 9.99, 1.0, 5.1); }   // 黒い扉(受付のほうへ開いている)と取っ手
+    { const mat = pbr("dirty_carpet", { tile: 0.8, tint: 0x5aa86c, rough: 1, env: 0.1 }); rbox(1.38, 0.016, 0.86, mat, 10.52, 0.01, 3.63, 0.01); }   // 緑のマット
+    { const pt = canvasTex(128, 128, (g, w, h) => { g.clearRect(0, 0, w, h); g.fillStyle = "#e9e4da"; g.beginPath(); for (let k = 0; k < 14; k++) { const a = k / 14 * Math.PI * 2, r = 34 + Math.random() * 26; g.lineTo(64 + r * Math.cos(a), 64 + r * Math.sin(a) * .7); } g.closePath(); g.fill(); for (let i = 0; i < 300; i++) { g.fillStyle = `rgba(120,30,30,${Math.random() * .5})`; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); } }), pm2 = new THREE.MeshStandardMaterial({ map: pt, transparent: true, roughness: 0.6, depthWrite: false });
+      [[11.0, 3.1, .42, .3], [11.15, 3.9, .3, .5], [9.95, 3.25, .26, -.2], [12.6, 2.2, .36, .8], [10.7, 1.7, .3, 1.4]].forEach(([x, z, s2, r]) => { const o = new THREE.Mesh(new THREE.PlaneGeometry(s2 * 1.4, s2), pm2); o.rotation.set(-Math.PI / 2, 0, r); o.position.set(x, 0.005, z); add(o); }); }   // 床のはげた所
+    { const w2 = std(0x1a1a1b, 0.5, 0.8, 0.8), x = 9.84, z = 4.08; [[-.14, -.1], [.14, -.1], [-.14, .1], [.14, .1]].forEach(([dx, dz]) => box(0.016, 0.56, 0.016, w2, x + dx, 0.28, z + dz)); [0.05, 0.3, 0.55].forEach(y => { box(0.3, 0.012, 0.012, w2, x, y, z - .1); box(0.3, 0.012, 0.012, w2, x, y, z + .1); box(0.012, 0.012, 0.22, w2, x - .14, y, z); box(0.012, 0.012, 0.22, w2, x + .14, y, z); });   // 傘立て
+      [[-.07, -.04, 0x101012, .12], [.06, .03, 0xa01e24, -.1], [0, -.05, 0x1c2a4a, .05], [-.05, .05, 0xd8d8d0, -.14]].forEach(([dx, dz, c, t]) => { const u = cyl(0.026, 0.012, 0.86, std(c, 0.5, 0.1, 0.5), x + dx, 0.45, z + dz, 10); u.rotation.z = t; cyl(0.012, 0.012, 0.1, std(0x2a1a10, 0.5), x + dx + Math.sin(-t) * .45, 0.92, z + dz, 8); }); }
+    poster(9.668, 1.92, 4.0, Math.PI / 2, 0.6); poster(9.668, 1.25, 3.98, Math.PI / 2, 0.62); poster(9.668, 1.28, 3.36, Math.PI / 2, 0.6); poster(9.668, 0.75, 3.7, Math.PI / 2, 0.5); poster(9.668, 2.18, 3.18, Math.PI / 2, 0.38);   // 正面の壁のポスター
+    for (let k = 0; k < 3; k++) for (let row = 0; row < 2; row++) { const x = 11.75 + k * 1.05; poster(x, stairY(x, 3.6) + 1.2 + row * 0.6, 4.255, Math.PI); }   // 階段の左(南)の壁のポスター
+    poster(10.45, 1.55, 4.252, Math.PI, 0.5); poster(9.8, 1.6, 4.252, Math.PI, 0.42);               // 左の壁、扉のまわり
+    { const pts = []; for (let x = 14.8; x >= 11.15; x -= 0.35) pts.push(new THREE.Vector3(x, stairY(Math.max(x, 11.36), 3.6) + 0.86, 4.22)); add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, 0.022, 8), std(0x7a1418, 0.4, 0.5, 0.8))); }   // 赤い手すり
+    box(0.09, 0.12, 0.52, blackM, 9.71, 2.3, 3.62); box(0.012, 0.03, 0.44, glow(0xff5a2a, 2.2), 9.757, 2.27, 3.62);   // 正面の壁の上の、赤く光る灯り
+    { const l = new THREE.PointLight(0xff6a3a, 1.4, 2.6, 2); l.position.set(9.85, 2.1, 3.62); add(l); } }
   // 受付: 窓口の台、つり銭のトレー、チケットの束、タイムテーブル、中の人
   rbox(0.36, 0.05, 1.3, woodC, 10.9, 1.0, 5.25, 0.01); rbox(0.16, 0.014, 0.12, std(0x2f5fb8, 0.5), 10.86, 1.032, 5.05, 0.004); rbox(0.07, 0.03, 0.15, std(0xe8e2d0, 0.9), 10.84, 1.04, 5.42, 0.004); rbox(0.07, 0.02, 0.15, std(0xd8c23a, 0.9), 10.88, 1.035, 5.6, 0.004);
   sign(0.21, 0.297, 10.934, 1.5, 4.42, -Math.PI / 2, (g, w, h) => { g.fillStyle = "#e4e0d4"; g.fillRect(0, 0, w, h); g.fillStyle = "#1a1a1a"; g.font = "700 26px sans-serif"; g.textAlign = "left"; g.fillText("TIME TABLE", w * 0.08, h * 0.11); for (let i = 0; i < 8; i++) { g.fillRect(w * 0.08, h * (0.2 + i * 0.085), w * 0.16, h * 0.03); g.fillRect(w * 0.3, h * (0.2 + i * 0.085), w * (0.25 + ((i * 41) % 35) / 100), h * 0.03); } }, 256, 360, true);
   picto(11.55, 5.25, { h: 1.66, ry: Math.PI / 2, lean: 0, raise: 0, mat: PICTO[1] });
   // 明かり: 裸電球(ロビー、受付の中、階段)と、地上から差す光
   const bulb = (x, y, z, c, i, d) => { const l = new THREE.PointLight(c, i, d, 2); l.position.set(x, y, z); add(l); cyl(0.022, 0.028, 0.05, std(0x1a1a1c, 0.4, 0.8), x, y + 0.12, z, 12); const b = new THREE.Mesh(new THREE.SphereGeometry(0.036, 14, 10), glow(c, 2.4)); b.position.set(x, y + 0.06, z); add(b); };
-  bulb(9.8, 2.14, 2.2, 0xffd9a8, 10, 6.5); bulb(12.2, 2.14, 1.9, 0xffe2c0, 8, 6); bulb(9.7, 2.14, 4.7, 0xffd9a8, 12, 6); bulb(11.75, 2.1, 5.25, 0xffecd8, 15, 5);
+  bulb(9.8, 2.14, 2.2, 0xffd9a8, 10, 6.5); bulb(10.6, 2.26, 3.62, 0xffe2c0, 7, 4.5); bulb(12.2, 2.14, 1.9, 0xffe2c0, 8, 6); bulb(9.7, 2.14, 4.7, 0xffd9a8, 12, 6); bulb(11.75, 2.1, 5.25, 0xffecd8, 15, 5);
   bulb(13.0, 3.5, 3.63, 0xffe2c0, 12, 7.5); bulb(15.54, 4.4, 6.2, 0xffe8d0, 14, 8.5);
   { const l = new THREE.PointLight(0xcfe0ff, 16, 8, 2); l.position.set(15.54, 4.0, 8.7); add(l); }
 }
@@ -509,7 +566,7 @@ const WALK = [[0.35, 4.35, 6.45, 8.85, 0], [0.4, 1.95, 6.4, 3.3, 0.35], [6.3, 6.
   [8.6, 0.2, 11.35, 4.3, 0], [8.6, 4.3, 10.9, 5.3, 0], [10.25, 0.95, 14.15, 2.85, 0],                   // ロビー
   [11.35, 3.05, 14.85, 4.2, x => Math.max(0, (x - 11.35) / 3.5 * 1.5)], [14.85, 3.05, 16.2, 4.2, 1.5],  // 階段(下の段)、踊り場
   [14.85, 4.2, 16.2, 9.0, (x, z) => 1.5 + (z - 4.2) / 4.85 * 1.5]];                                     // 階段(上の段)。地上へ
-const BLOCK = [[1.9, 7.3, 4.9, 9.2]];                                   // PA卓
+const BLOCK = [[1.9, 7.3, 4.9, 9.2], [9.35, 2.7, 9.92, 4.6], [9.35, 4.07, 10.12, 5.28], [10.85, 4.07, 11.4, 4.6], [9.6, 3.82, 10.18, 4.6], [8.75, 4.95, 9.25, 6.0], [8.75, 6.85, 9.25, 7.9], [8.3, 4.95, 9.25, 5.38], [8.95, 5.85, 9.95, 6.12]];   // …、前室の東の壁と北の東の端、開いた扉   // PA卓、階段の下の前室の正面の壁・左の壁と開いた扉・傘立て                                   // PA卓
 const floorAt = (x, z) => { for (const b of BLOCK) if (x > b[0] && x < b[2] && z > b[1] && z < b[3]) return null; for (const r of WALK) if (x >= r[0] && x <= r[2] && z >= r[1] && z <= r[3]) return typeof r[4] === "function" ? r[4](x, z) : r[4]; return null; };
 const onStage = () => EYE.z < 3.5 && EYE.x < 6.9, atCounter = () => EYE.x > 8.6 && EYE.x < 12.4 && EYE.z > 6.3;
 const joyEl = $("#joy"), knob = joyEl.firstElementChild;
@@ -722,6 +779,7 @@ const frame = () => {
 };
 renderer.setAnimationLoop(() => { try { frame(); } catch (e) { if (!frame.err) { frame.err = true; console.error(e); } } });   // 1コマでエラーが出ても、繰り返しそのものは止めない（three.js は、コマの中でエラーが出ると次のコマを頼まなくなる）
 window.__frame = frame;   // 確認用: 画面が裏にあってコマが進まないときに、手でコマを進める
+window.__dbg = { floorAt, renderer, tp: (x, z, y = yaw, p = pitch) => { const f = floorAt(x, z); EYE.set(x, (f ?? 0) + 1.55, z); yaw = y; pitch = p; move = null; walkTo = null; nearStop(); } };   // 確認用: 好きな場所へ移る
 </script>
 </body>
 </html>
