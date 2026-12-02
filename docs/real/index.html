@@ -269,13 +269,12 @@ box(2.4, 0.04, 0.7, blackWood, 3.4, 0.93, 7.9);
   // ステッカーの壁（扉と口を避けて貼る）
   panel(X0 + .005, (Z0 + SD0) / 2, SD0 - Z0, YC, Math.PI / 2); panel(X0 + .005, (SD1 + Z1) / 2, Z1 - SD1, YC, Math.PI / 2); panel(X0 + .005, (SD0 + SD1) / 2, SD1 - SD0, YC - 2.2, Math.PI / 2, 2.2);   // 左（西）: ステージへの口
   panel((X0 + X1) / 2, Z0 + .005, X1 - X0, YC, 0);                                                        // 奥（北）
-  panel(X1 - .005, (LD1 + Z1) / 2, Z1 - LD1, YC, -Math.PI / 2); panel(X1 - .005, (Z0 + LD0) / 2, LD0 - Z0, YC, -Math.PI / 2); panel(X1 - .005, (LD0 + LD1) / 2, LD1 - LD0, YC - 2.05, -Math.PI / 2, 2.05);   // 右（東）: ロビーへの扉
-  panel((X0 + X1) / 2, Z1 - .005, X1 - X0, YC, Math.PI);                                                  // 手前（南。外はホールの扉の前の通路のベージュの壁）
+  panel(X1 - .005, (Z0 + Z1) / 2, Z1 - Z0, YC, -Math.PI / 2);                                             // 右（東）
+  panel((X0 + X1) / 2, Z1 - .005, X1 - X0, YC - 2.08, Math.PI, 2.08);   // 南はつつぬけ。下がり壁の内側だけ
+  { const cs = std(0x18181a, .5, .5, .6), al = std(0x8a8f95, .4, .9, 1); [[7.25, .0, 4.55, .62, .55, .48], [7.25, .55, 4.55, .55, .4, .44], [8.05, .0, 3.9, .5, .7, .45]].forEach(([x, y, z, w, h, d]) => { box(w, h, d, cs, x, y + h / 2, z); box(w + .02, .03, d + .02, al, x, y + h - .015, z); box(w + .02, .03, d + .02, al, x, y + .015, z); });   // 機材のハードケース（積んである）
+    const gc = rbox(.42, 1.15, .16, M.tolex, 8.25, .6, 2.6, .04); gc.rotation.set(0, -Math.PI / 2, .1); }   // 立てかけたギターケース
   [1.35, 3.75].forEach(z => { rbox(0.16, 0.05, 1.2, std(0xe8e8e2, 0.5, 0.2), 7.66, YC - .03, z, 0.01); const tb = new THREE.Mesh(new THREE.CylinderGeometry(.016, .016, 1.12, 10), glow(0xf2f6ff, 1.9)); tb.rotation.x = Math.PI / 2; tb.position.set(7.66, YC - .07, z); add(tb);
     const l = new THREE.PointLight(0xeef2ff, 3.0, 4.2, 2); l.position.set(7.66, YC - .25, z); add(l); });   // 蛍光灯
-  // ロビーへの扉: ステッカーだらけ。ロビーのほうへ、北の縁を軸に開いている（受付から来る道をふさがない）
-  { const m = new THREE.MeshStandardMaterial({ map: stick.clone(), roughness: .7, envMapIntensity: .3 }); m.map.needsUpdate = true; m.map.repeat.set(.42, 1); const lf = new THREE.Mesh(new THREE.BoxGeometry(0.86, 2.02, 0.045), [blackM, blackM, blackM, blackM, m, m]); lf.position.set(8.52 + .43, 1.01, LD0 - .03); add(sh(lf));
-    cyl(0.012, 0.012, 0.13, chrome, 8.52 + .78, 1.0, LD0 + .03, 8).rotation.x = Math.PI / 2; }
   // ステージへの口: 黒い扉（楽屋の中へ開いて、左の壁に沿わせてある）と、上がる段
   box(0.045, 2.0, 0.7, std(0x141416, 0.55, 0.2, 0.5), X0 + .05, 1.0, SD1 + .38); box(0.36, 0.18, 0.72, pbr("wood_table_worn", { tile: 1.0, tint: 0x6a5240, rough: 0.8, env: 0.4 }), 7.1, 0.09, (SD0 + SD1) / 2);
   // 奥の壁: 電気の操作盤（ボタンとスイッチ）、セトリ、下に木のビールケース
@@ -517,7 +516,8 @@ picto(11.35, 7.1, { h: 1.62, ry: Math.PI + 0.25, raise: 0 }); picto(8.95, 6.9, {
   // ロビーの壁(高さ2.4m)。西は楽屋(白い壁)、東の奥は受付の部屋
   [[8.46, 0, 10.14, 0], [10.14, 0, 10.14, 0.81], [10.14, 0.81, 14.28, 0.81], [14.28, 0.81, 14.28, 2.94], [11.0, 4.32, 11.35, 4.32], [11.0, 4.32, 11.0, 4.6], [11.0, 5.9, 11.0, 7.29], [11.0, 7.29, 12.5, 7.29]].forEach(w => wall(...w));
   wall(11.0, 4.6, 11.0, 5.9, 0, 1.0); wall(11.0, 4.6, 11.0, 5.9, 1.75, 2.4);                         // 受付の窓口(腰の高さから上が開いている)
-  wall(8.46, 0, 8.46, 3.85, 0, 2.4, wallW); wall(8.46, 4.75, 8.46, 5.12, 0, 2.4, wallW); wall(8.46, 3.85, 8.46, 4.75, 2.05, 2.4, wallW);   // 楽屋への扉の口(z 3.85〜4.75。受付の窓口の向かい) wall(6.92, 5.12, 8.46, 5.12, 0, 2.4, wallW);
+  wall(8.46, 0, 8.46, 5.12, 0, 2.4, wallW);
+  wall(6.92, 5.12, 8.46, 5.12, 2.08, 2.4, wallW);   // 楽屋（機材置き場兼楽屋）: ロビー側は壁。南（ホールの扉の前の通路の側）はつつぬけで、上に下がり壁だけ
   wall(12.5, 4.32, 12.5, 7.29, 0, 2.4, wallW);                                                      // 受付の部屋の奥の壁(中の人の影が浮くように、明かりを受ける)
   // 階段まわり(吹き抜けで高さ4.8m)
   [[11.35, 2.94, 16.3, 2.94], [11.35, 4.32, 14.78, 4.32], [14.78, 4.32, 14.78, 9.2], [16.3, 2.94, 16.3, 9.2]].forEach(w => wall(w[0], w[1], w[2], w[3], 0, 4.8));
@@ -543,7 +543,7 @@ picto(11.35, 7.1, { h: 1.62, ry: Math.PI + 0.25, raise: 0 }); picto(8.95, 6.9, {
   sign(1.7, 0.5, 14.215, 1.65, 1.88, -Math.PI / 2, logo); sign(0.92, 0.27, 9.674, 1.86, 3.42, Math.PI / 2, logo);
   const lab = (txt, sub) => (g, w, h) => { g.fillStyle = "#0d0f10"; g.fillRect(0, 0, w, h); g.textAlign = "center"; g.textBaseline = "alphabetic"; g.fillStyle = "#c9cdcd"; g.font = '64px "Zen Kaku Gothic New", sans-serif'; g.fillText(txt, w / 2, sub ? 78 : 92); if (sub) { g.fillStyle = "#2a9898"; g.font = '36px "Squada One", sans-serif'; g.fillText(sub, w / 2, 130); } };
   sign(0.9, 0.26, 10.935, 2.05, 5.25, -Math.PI / 2, lab("受付", "RECEPTION"), 512, 150); sign(1.0, 0.29, 10.35, 2.12, 9.19, Math.PI, lab("ドリンク", "DRINK"), 512, 150);
-  sign(0.9, 0.26, 6.93, 2.2, 7.1, Math.PI / 2, lab("ホール", "HALL"), 512, 150); sign(0.7, 0.2, 8.525, 2.25, 4.3, Math.PI / 2, lab("楽屋"), 512, 150);
+  sign(0.9, 0.26, 6.93, 2.2, 7.1, Math.PI / 2, lab("ホール", "HALL"), 512, 150); sign(0.7, 0.2, 7.69, 2.24, 5.2, 0, lab("楽屋"), 512, 150);
   // 階段を降りきった所の前室(入口の写真): 正面は黒い壁にロゴの板とポスター、左に黒い扉(受付へ)と傘立て、右は赤い枠の口(ロビーから楽屋へ)
   { const redP = pbr("painted_plaster_wall", { tile: 2.2, tint: 0xa8262c, rough: 0.7, env: 0.45 }), doorM = pbr("plywood", { tile: 1.2, tint: 0x141416, rough: 0.55, env: 0.6 });
     wall(9.6, 2.94, 9.6, 4.32); wall(9.6, 4.32, 10.0, 4.32); wall(10.0, 4.32, 10.85, 4.32, 2.05, 2.4); wall(10.85, 4.32, 11.0, 4.32);   // 正面の壁、左の壁(扉の口)
@@ -572,7 +572,23 @@ scene.add(bookObj);   // 受付のスケジュール帳（押すと開く）
   const cover = new THREE.MeshStandardMaterial({ map: bkTex, roughness: .55, envMapIntensity: .5, emissive: 0xffffff, emissiveMap: bkTex, emissiveIntensity: .18 }), side = new THREE.MeshStandardMaterial({ color: 0xece4cf, roughness: .9 }), spine = new THREE.MeshStandardMaterial({ color: 0x0f2a2a, roughness: .6 });
   const b = new THREE.Mesh(new THREE.BoxGeometry(.23, .06, .3), [side, spine, cover, side, side, side]); b.position.set(10.85, 1.025 + .03, 4.83); b.rotation.y = -.1; b.castShadow = true; b.receiveShadow = true; bookObj.add(b);
   const tag = new THREE.Mesh(new THREE.PlaneGeometry(.17, .085), new THREE.MeshBasicMaterial({ map: canvasTex(340, 170, (g, w, h) => { g.fillStyle = "#f6f1e4"; g.fillRect(0, 0, w, h); g.strokeStyle = "#1c1712"; g.lineWidth = 4; g.strokeRect(4, 4, w - 8, h - 8); g.fillStyle = "#1c1712"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = '700 34px "Zen Kaku Gothic New", sans-serif'; g.fillText("出演表", w / 2, h * .36); g.font = '500 24px "Zen Kaku Gothic New", sans-serif'; g.fillText("ご自由にどうぞ", w / 2, h * .7); }), toneMapped: false, color: new THREE.Color(.85, .85, .85) }));
-  tag.position.set(10.85 + - .16, 1.025 + .06, 4.83 + - .05); tag.rotation.set(-.35, -.1 + -Math.PI / 2 + .1, 0, "YXZ"); bookObj.add(tag); }
+  tag.position.set(10.85 + - .16, 1.025 + .06, 4.83 + - .05); tag.rotation.set(-.35, -.1 + -Math.PI / 2 + .1, 0, "YXZ"); bookObj.add(tag);
+  // 見つけやすく: 台の上の光のたまり、上に浮かぶ印、近づくと出る「開く」の札（どれも押すと開く）
+  { const P = b.position, add2 = o => { bookObj.add(o); return o; };
+    const glowT = canvasTex(256, 256, (g, w, h) => { const r = g.createRadialGradient(w / 2, h / 2, 4, w / 2, h / 2, w / 2); r.addColorStop(0, "rgba(255,206,110,1)"); r.addColorStop(.35, "rgba(255,186,80,.45)"); r.addColorStop(1, "rgba(255,170,60,0)"); g.fillStyle = r; g.fillRect(0, 0, w, h); });
+    const halo = add2(new THREE.Mesh(new THREE.PlaneGeometry(.78, .66), new THREE.MeshBasicMaterial({ map: glowT, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, opacity: .5 })));
+    halo.rotation.set(-Math.PI / 2, 0, b.rotation.y); halo.position.set(P.x, P.y - .028, P.z);
+    const markT = canvasTex(128, 160, (g, w, h) => { const r = g.createRadialGradient(w / 2, 62, 4, w / 2, 62, 60); r.addColorStop(0, "rgba(255,214,120,.9)"); r.addColorStop(1, "rgba(255,190,80,0)"); g.fillStyle = r; g.fillRect(0, 0, w, h);
+      g.fillStyle = "#ffd46a"; g.strokeStyle = "#2a1a06"; g.lineWidth = 5; g.lineJoin = "round"; g.beginPath(); g.moveTo(w / 2 - 30, 40); g.lineTo(w / 2 + 30, 40); g.lineTo(w / 2, 92); g.closePath(); g.stroke(); g.fill(); });
+    const mark = add2(new THREE.Sprite(new THREE.SpriteMaterial({ map: markT, transparent: true, depthWrite: false, toneMapped: false })));
+    mark.scale.set(.15, .19, 1); mark.position.set(P.x, P.y + .3, P.z); mark.renderOrder = 5;
+    const tagT = canvasTex(640, 150, (g, w, h) => { g.fillStyle = "rgba(20,14,10,.86)"; g.beginPath(); g.roundRect(6, 6, w - 12, h - 12, 58); g.fill(); g.strokeStyle = "#ffc857"; g.lineWidth = 6; g.stroke();
+      g.fillStyle = "#fff3d6"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = '700 54px "Zen Kaku Gothic New", sans-serif'; g.fillText("スケジュール帳を開く", w / 2, h / 2 + 2); });
+    const tagS = add2(new THREE.Sprite(new THREE.SpriteMaterial({ map: tagT, transparent: true, depthWrite: false, depthTest: false, toneMapped: false, opacity: 0 })));
+    tagS.scale.set(.56, .13, 1); tagS.position.set(P.x, P.y + .52, P.z); tagS.renderOrder = 6; tagS.visible = false;
+    document.fonts.load('700 54px "Zen Kaku Gothic New"', "スケジュール帳を開く").then(() => { tagT.image.getContext("2d"); const g = tagT.image.getContext("2d"); g.clearRect(0, 0, 640, 150); g.fillStyle = "rgba(20,14,10,.86)"; g.beginPath(); g.roundRect(6, 6, 628, 138, 58); g.fill(); g.strokeStyle = "#ffc857"; g.lineWidth = 6; g.stroke(); g.fillStyle = "#fff3d6"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = '700 54px "Zen Kaku Gothic New", sans-serif'; g.fillText("スケジュール帳を開く", 320, 77); tagT.needsUpdate = true; }).catch(() => {});
+    bookObj.userData.fx = { halo, mark, tag: tagS, cover: b.material[2], y: P.y, k: 0 }; }
+}
   // 明かり: 裸電球(ロビー、受付の中、階段)と、地上から差す光
   const bulb = (x, y, z, c, i, d) => { const l = new THREE.PointLight(c, i, d, 2); l.position.set(x, y, z); add(l); cyl(0.022, 0.028, 0.05, std(0x1a1a1c, 0.4, 0.8), x, y + 0.12, z, 12); const b = new THREE.Mesh(new THREE.SphereGeometry(0.036, 14, 10), glow(c, 2.4)); b.position.set(x, y + 0.06, z); add(b); };
   bulb(9.8, 2.14, 2.2, 0xffd9a8, 10, 6.5); bulb(10.6, 2.26, 3.62, 0xffe2c0, 7, 4.5); bulb(12.2, 2.14, 1.9, 0xffe2c0, 8, 6); bulb(9.7, 2.14, 4.7, 0xffd9a8, 12, 6); bulb(11.75, 2.1, 5.25, 0xffecd8, 15, 5);
@@ -590,9 +606,9 @@ composer.addPass(new RenderPass(scene, camera));
 const gtao = new GTAOPass(scene, camera, 2, 2); gtao.output = GTAOPass.OUTPUT.Default; gtao.updateGtaoMaterial({ radius: 0.45, distanceExponent: 1.4, thickness: 1.2, scale: 1.25, samples: 8 }); composer.addPass(gtao);
 const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.32, 0.5, 0.93); composer.addPass(bloom);
 composer.addPass(new OutputPass());
-const grade = new ShaderPass({ uniforms: { tDiffuse: { value: null }, time: { value: 0 } },
+const grade = new ShaderPass({ uniforms: { tDiffuse: { value: null }, time: { value: 0 }, drunk: { value: 0 } },
   vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
-  fragmentShader: "uniform sampler2D tDiffuse; uniform float time; varying vec2 vUv; float r(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)) + time) * 43758.5453); } void main(){ vec2 d = vUv - 0.5; float r2 = dot(d,d); vec2 o = d * r2 * 0.01; vec3 c = vec3(texture2D(tDiffuse, vUv + o).r, texture2D(tDiffuse, vUv).g, texture2D(tDiffuse, vUv - o).b); c = mix(c, c*c*(3.0-2.0*c), 0.25); c *= mix(1.0, 0.6, smoothstep(0.14, 0.7, r2)); c += (r(vUv*vec2(1600.0,900.0)) - 0.5) * 0.035; gl_FragColor = vec4(c, 1.0); }" });
+  fragmentShader: "uniform sampler2D tDiffuse; uniform float time; uniform float drunk; varying vec2 vUv; float r(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)) + time) * 43758.5453); } void main(){ vec2 d = vUv - 0.5; float r2 = dot(d,d); vec2 o = d * r2 * 0.01; vec3 c = vec3(texture2D(tDiffuse, vUv + o).r, texture2D(tDiffuse, vUv).g, texture2D(tDiffuse, vUv - o).b); if (drunk > 0.0) { float k = min(drunk, 3.0); vec2 w = vec2(sin(time * 1.3), cos(time * 0.9)) * 0.007 * k; vec3 g2 = texture2D(tDiffuse, vUv + w).rgb + texture2D(tDiffuse, vUv - w * 0.7).rgb; c = mix(c, g2 * 0.5, min(0.42, 0.16 * k)); } c = mix(c, c*c*(3.0-2.0*c), 0.25); c *= mix(1.0, 0.6, smoothstep(0.14, 0.7, r2)); c += (r(vUv*vec2(1600.0,900.0)) - 0.5) * 0.035; gl_FragColor = vec4(c, 1.0); }" });
 composer.addPass(grade);
 function size() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); composer.setSize(w, h); camera.aspect = w / h; camera.fov = h > w ? 86 : 64; camera.updateProjectionMatrix(); }
 addEventListener("resize", size); size();
@@ -604,13 +620,13 @@ let yaw = 0, pitch = -0.3, drag = null, down = null, joy = null, walkTo = null;
 const keys = new Set(), coarse = matchMedia("(pointer:coarse)").matches;
 const cv = renderer.domElement;
 // 歩ける範囲 [x0, z0, x1, z1, 床の高さ]。ホール、ステージの前のほう、扉の通り道、ドリンクカウンターの前
-const WALK = [[6.3, 2.45, 7.0, 3.05, 0.35], [7.0, 2.45, 7.3, 3.05, 0.18], [7.12, 0.25, 8.2, 4.85, 0], [8.0, 4.0, 8.75, 4.6, 0],   // ステージの横の口と段、楽屋の中、ロビー側の扉（受付の向かい）
+const WALK = [[6.3, 2.45, 7.0, 3.05, 0.35], [7.0, 2.45, 7.3, 3.05, 0.18], [7.12, 0.25, 8.2, 5.4, 0],   // ステージの横の口と段、楽屋の中（南の通路へつつぬけ）
   [0.35, 4.35, 6.45, 8.85, 0], [0.4, 1.95, 6.4, 3.3, 0.35], [6.3, 6.6, 7.05, 7.56, 0],
   [6.95, 5.3, 10.9, 7.55, 0], [10.9, 7.36, 12.3, 7.55, 0],                                              // 通路、ドリンクカウンターの前
   [8.6, 0.2, 11.35, 4.3, 0], [8.6, 4.3, 10.9, 5.3, 0], [10.25, 0.95, 14.15, 2.85, 0],                   // ロビー
   [11.35, 3.05, 14.85, 4.2, x => Math.max(0, (x - 11.35) / 3.5 * 1.5)], [14.85, 3.05, 16.2, 4.2, 1.5],  // 階段(下の段)、踊り場
   [14.85, 4.2, 16.2, 9.0, (x, z) => 1.5 + (z - 4.2) / 4.85 * 1.5]];                                     // 階段(上の段)。地上へ
-const BLOCK = [[1.9, 7.3, 4.9, 9.2], [9.35, 2.7, 9.92, 4.6], [9.35, 4.07, 10.0, 4.6], [9.95, 4.3, 10.14, 5.25], [10.85, 4.07, 11.4, 4.6], [9.62, 3.88, 10.06, 4.3], [6.9, 0, 7.95, 0.62], [8.5, 3.72, 9.45, 3.92]];   // …、楽屋のビールケース、楽屋の扉（ロビーへ開いている）   // PA卓、階段の下の前室の正面の壁・左の壁と開いた扉・傘立て                                   // PA卓
+const BLOCK = [[1.9, 7.3, 4.9, 9.2], [9.35, 2.7, 9.92, 4.6], [9.35, 4.07, 10.0, 4.6], [9.95, 4.3, 10.14, 5.25], [10.85, 4.07, 11.4, 4.6], [9.62, 3.88, 10.06, 4.3], [6.9, 0, 7.95, 0.62], [6.9, 4.25, 7.62, 4.85], [7.75, 3.62, 8.4, 4.18]];   // …、楽屋のハードケース   // …、楽屋のビールケース、楽屋の扉（ロビーへ開いている）   // PA卓、階段の下の前室の正面の壁・左の壁と開いた扉・傘立て                                   // PA卓
 const floorAt = (x, z) => { for (const b of BLOCK) if (x > b[0] && x < b[2] && z > b[1] && z < b[3]) return null; for (const r of WALK) if (x >= r[0] && x <= r[2] && z >= r[1] && z <= r[3]) return typeof r[4] === "function" ? r[4](x, z) : r[4]; return null; };
 const nearBook = () => Math.hypot(EYE.x - 10.85, EYE.z - 4.83) < 2.4;
 const onStage = () => EYE.z < 3.5 && EYE.x < 6.9, atCounter = () => EYE.x > 8.6 && EYE.x < 12.4 && EYE.z > 6.3;
@@ -654,6 +670,13 @@ $("#bkM").addEventListener("click", e => { const b = e.target.closest("[data-m]"
 function openBook() { const d = BOOK.start(); BOOK.y = +d.slice(0, 4); BOOK.m = +d.slice(5, 7); bookEl.hidden = false; keys.clear(); walkTo = null; bookRender();
   const on = $("#bkL li.on"); if (on) on.scrollIntoView({ block: "center" }); const y = $("#bkY [aria-pressed=true]"); if (y) y.scrollIntoView({ inline: "center", block: "nearest" }); $("#bkX").focus({ preventScroll: true }); }
 function closeBook() { bookEl.hidden = true; }
+// 帳面の光と印と札（近づくと強く。開いているあいだは消す）
+function stepBook(t, dt) { const f = bookObj.userData.fx; if (!f) return; const want = !bookOpen() && nearBook() ? 1 : 0; f.k += (want - f.k) * Math.min(1, dt * 6);
+  const br = .5 + .5 * Math.sin(t * 2.4), on = bookOpen() ? 0 : 1;
+  f.halo.material.opacity = on * (.32 + .22 * br + .45 * f.k); f.cover.emissiveIntensity = .16 + .14 * br * on + .35 * f.k;
+  f.mark.position.y = f.y + .3 + .035 * Math.sin(t * 3); f.mark.material.opacity = on * (.55 + .45 * f.k); f.mark.material.rotation = 0;
+  f.tag.visible = f.k > .03; f.tag.material.opacity = f.k; f.tag.position.y = f.y + .52 + .02 * f.k; }
+cv.addEventListener("pointermove", e => { if (e.pointerType !== "mouse" || drag || bookOpen()) return; cv.style.cursor = hitsBook(e.clientX, e.clientY) ? "pointer" : ""; });   // パソコン: 帳面の上でカーソルが指の形に
 $("#bkX").onclick = closeBook; bookEl.addEventListener("click", e => { if (e.target === bookEl) closeBook(); });
 fetch("../data/events.json").then(r => r.json()).then(list => { BOOK.ev = list.filter(e => e.event_date && e.title).map(e => ({ d: e.event_date, t: e.title, b: (e.performers || []).filter(p => p && p !== "etc."), x: [e.open_time && "OPEN " + e.open_time, e.start_time && "START " + e.start_time, e.price_adv && "前売 ¥" + Number(e.price_adv).toLocaleString()].filter(Boolean).join("　") })).sort((a, b) => a.d < b.d ? -1 : 1); if (bookOpen()) bookRender(); }).catch(() => { /* 読めなければ、帳面は空のまま */ });
 
@@ -675,6 +698,7 @@ function walkStep(dt) { if (move) return; let fx = 0, fz = 0;
   if (fx || fz) { const m = Math.max(1, Math.hypot(fx, fz)), c = Math.cos(yaw), sn = Math.sin(yaw); fx /= m; fz /= m; vx = (fx * c + fz * sn) * sp; vz = (-fx * sn + fz * c) * sp; walkTo = null; }
   else if (walkTo) { const dx = walkTo.x - EYE.x, dz = walkTo.z - EYE.z, d = Math.hypot(dx, dz); if (d < 0.12) walkTo = null; else { vx = dx / d * sp; vz = dz / d * sp; } }
   if (!vx && !vz) return;
+  if (buzz > 0) { const a = Math.sin(performance.now() * .0011) * .3 * Math.min(buzz, 3), ca = Math.cos(a), sa = Math.sin(a); [vx, vz] = [vx * ca - vz * sa, vx * sa + vz * ca]; }   // 酔うと、まっすぐ歩けない
   const nx = EYE.x + vx * dt, nz = EYE.z + vz * dt;
   if (floorAt(nx, nz) !== null) { EYE.x = nx; EYE.z = nz; } else if (floorAt(nx, EYE.z) !== null) EYE.x = nx; else if (floorAt(EYE.x, nz) !== null) EYE.z = nz; else walkTo = null;
   const f = floorAt(EYE.x, EYE.z); if (f !== null) EYE.y += (f + 1.55 + Math.sin(performance.now() * 0.011) * 0.012 - EYE.y) * 0.2;
@@ -683,7 +707,7 @@ function walkStep(dt) { if (move) return; let fx = 0, fz = 0;
 let walked = 0;
 // 歩いて近づいたら、行き先のボタンも合わせて切り替える
 function nearStop() { document.body.dataset.pos = EYE.x.toFixed(2) + "," + EYE.z.toFixed(2); let best = -1, bd = 1.6; STOPS.forEach((st, i) => { const d = Math.hypot(st.p[0] - EYE.x, st.p[2] - EYE.z); if (d < bd) { bd = d; best = i; } }); document.querySelectorAll("#bar [data-i]").forEach(b => b.classList.toggle("on", +b.dataset.i === best));
-  $("#tip").textContent = onStage() ? (thrown ? `投げたピック ${thrown} 枚` : "画面を軽く押すと、客席へピックを投げます") : atCounter() ? (barState.phase !== "idle" ? $("#tip").textContent : barState.drunk ? `飲んだビール ${barState.drunk} 杯` : "カウンターを軽く押すと、生ビールを頼めます") : nearBook() ? "受付のスケジュール帳を押すと、当時の出演表が見られます" : ""; }
+  $("#tip").textContent = onStage() ? (thrown ? `投げたピック ${thrown} 枚` : "画面を軽く押すと、客席へピックを投げます") : atCounter() ? (barState.phase !== "idle" ? $("#tip").textContent : barState.drunk ? `飲んだビール ${barState.drunk} 杯` : "カウンターを軽く押すと、生ビールを頼めます") : nearBook() ? "光っているスケジュール帳を押すと、当時の出演表が見られます" : ""; }
 // 行き先: 押すと、その場所へすっと移る
 let move = null;
 const go = i => { const st = STOPS[i]; move = { t0: performance.now(), from: EYE.clone(), to: new THREE.Vector3(...st.p), y0: yaw, y1: st.yaw + Math.round((yaw - st.yaw) / (Math.PI * 2)) * Math.PI * 2, p0: pitch, p1: st.pitch }; document.querySelectorAll("#bar [data-i]").forEach(b => b.classList.toggle("on", +b.dataset.i === i)); walkTo = null; at = i; };
@@ -736,7 +760,7 @@ function stepBeer(t) { const b = barState;
     const fwd = new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion), near = camera.position.clone().addScaledVector(fwd, 0.27).add(new THREE.Vector3(0, -0.105, 0));
     B.position.lerpVectors(b.serve, near, Math.min(1, e)); const sip = Math.max(0, Math.min(1, (k - 0.3) / 0.5)); B.rotation.set(-Math.min(1, e) * (0.25 + sip * 0.95), 0, 0);
     set(0.8 * (1 - sip), 0.7 * (1 - sip * 0.85));
-    if (k >= 1) { b.phase = "idle"; b.drunk++; B.visible = false; B.rotation.set(0, 0, 0); b.drops.count = 0; $("#tip").textContent = `飲んだビール ${b.drunk} 杯`; } } }
+    if (k >= 1) { b.phase = "idle"; b.drunk++; if (b.drunk >= 3) buzz += 1; B.visible = false; B.rotation.set(0, 0, 0); b.drops.count = 0; $("#tip").textContent = `飲んだビール ${b.drunk} 杯` + (b.drunk >= 6 ? "（だいぶ回ってきた…）" : b.drunk >= 3 ? "（ちょっとふらふら…）" : ""); } } }
 /* ---- 遊び: ステージの上から、客席へピックを投げる ---- */
 let at = 0, thrown = 0; const picks = [], PICK_COL = [0x7a3d1d, 0xe9e6dc, 0xc9433f, 0xd8b23a, 0x2f5fb8, 0x1c1c1e];
 const pickG = (() => { const sh2 = new THREE.Shape(), r = 0.016; sh2.moveTo(0, -r * 1.25); sh2.quadraticCurveTo(r * 1.15, -r * 0.2, r * 0.95, r * 0.75); sh2.quadraticCurveTo(0, r * 1.25, -r * 0.95, r * 0.75); sh2.quadraticCurveTo(-r * 1.15, -r * 0.2, 0, -r * 1.25); return new THREE.ExtrudeGeometry(sh2, { depth: 0.0012, bevelEnabled: false, curveSegments: 8 }); })();
@@ -838,17 +862,20 @@ THREE.DefaultLoadingManager.onLoad = () => { if (baked) return; bakeEnv(); baked
     joyEl.hidden = !coarse; const how = $("#how"); how.hidden = false; how.textContent = coarse ? "左下のスティックで歩く・なぞって見回す・床をタップしても歩けます" : "W A S D / 矢印キーで歩く・ドラッグで見回す・床をクリックしても歩けます"; setTimeout(() => how.style.opacity = 0, 9000); setTimeout(() => { autoQ = { s: 0, n: 0, bad: 0, t: 0 }; }, 5000); };
   b.onclick = () => open(true); const mu = $("#enterMute"); mu.hidden = false; mu.onclick = () => open(false); };
 let skip = false;
+let buzz = 0;   // 酔い（3杯めから1杯ごとに +1。90秒で1ずつ醒める）
+function drunkSway(t, dt) { buzz = Math.max(0, buzz - dt / 90); grade.uniforms.drunk.value = buzz; if (buzz <= 0) return; const k = Math.min(buzz, 4);
+  camera.rotation.z += Math.sin(t * .8) * .045 * k + Math.sin(t * 1.9) * .012 * k; camera.rotation.y += Math.sin(t * .55 + 1) * .03 * k; camera.rotation.x += Math.sin(t * 1.15 + 2) * .02 * k; camera.position.y += Math.sin(t * 1.7) * .018 * k; }
 const frame = () => {
   if (!high && (skip = !skip)) return;
   const t = clock.getElapsedTime();
   if (move) { const k = Math.min(1, (performance.now() - move.t0) / 1400), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; EYE.lerpVectors(move.from, move.to, e); yaw = move.y0 + (move.y1 - move.y0) * e; pitch = move.p0 + (move.p1 - move.p0) * e; if (k >= 1) { move = null; nearStop(); } }
-  camera.position.copy(EYE); camera.rotation.set(pitch, yaw, 0, "YXZ");
+  camera.position.copy(EYE); camera.rotation.set(pitch, yaw, 0, "YXZ"); drunkSway(t, Math.min(.05, t - (drunkSway.last ?? t))); drunkSway.last = t;
   readPulse();
   L.forEach((l, i) => { l.userData.base ??= l.userData.z0 ?? l.intensity; if (l.userData.off) { l.intensity = 0; return; } l.intensity = l.userData.base * (0.8 + 0.12 * Math.sin(t * (0.7 + i * 0.13) + i * 2.1) + pulse * (i % 2 ? 0.75 : 0.45)); });
   beams.forEach((b, i) => b.material.uniforms.k.value = 0.75 + 0.2 * Math.sin(t * 0.5 + i) + pulse * 0.9);
   // 曲に合わせて小さく揺れる(170bpm の半分の速さ)
   const beat = t * Math.PI * 2 * (170 / 60) / 2;
-  const dt = Math.min(0.05, t - (stepPicks.last ?? t)); stepPicks.last = t; walkStep(dt); if (frames % 10 === 0) setZone(); watchQ(); stepPicks(dt, t); stepBeer(t);
+  const dt = Math.min(0.05, t - (stepPicks.last ?? t)); stepPicks.last = t; walkStep(dt); if (frames % 10 === 0) setZone(); watchQ(); stepPicks(dt, t); stepBeer(t); stepBook(t, dt);
   people.forEach(o => { const b = Math.max(0, Math.sin(beat + o.ph)), r = o.react > t ? Math.min(1, (o.react - t) / 0.4) : 0; o.body.position.y = b * o.amp * (1 + pulse * 2.2) + r * Math.abs(Math.sin(t * 9 + o.ph)) * 0.09;
     o.arms.forEach(a => { a.sh0.rotation.x = a.raised ? a.base + Math.sin(beat * 2 + o.ph) * 0.16 : a.base + r * (2.7 - a.base); }); });
   grade.uniforms.time.value = t % 10;
@@ -859,7 +886,7 @@ const frame = () => {
 };
 renderer.setAnimationLoop(() => { try { frame(); } catch (e) { if (!frame.err) { frame.err = true; console.error(e); } } });   // 1コマでエラーが出ても、繰り返しそのものは止めない（three.js は、コマの中でエラーが出ると次のコマを頼まなくなる）
 window.__frame = frame;   // 確認用: 画面が裏にあってコマが進まないときに、手でコマを進める
-window.__dbg = { THREE, scene, camera, floorAt, renderer, tp: (x, z, y = yaw, p = pitch) => { const f = floorAt(x, z); EYE.set(x, (f ?? 0) + 1.55, z); yaw = y; pitch = p; move = null; walkTo = null; nearStop(); } };   // 確認用: 好きな場所へ移る
+window.__dbg = { buzz: v => { buzz = v; }, THREE, scene, camera, floorAt, renderer, tp: (x, z, y = yaw, p = pitch) => { const f = floorAt(x, z); EYE.set(x, (f ?? 0) + 1.55, z); yaw = y; pitch = p; move = null; walkTo = null; nearStop(); } };   // 確認用: 好きな場所へ移る
 </script>
 </body>
 </html>
