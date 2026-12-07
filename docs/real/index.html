@@ -109,6 +109,7 @@
 <div id="how" hidden></div>
 <div id="book" hidden role="dialog" aria-modal="true" aria-labelledby="bkT"><div class="bk"><header><b id="bkT">SCHEDULE</b><span id="bkS"></span><button type="button" id="bkX" aria-label="閉じる">×</button></header><nav id="bkY" aria-label="年"></nav><div class="ms" id="bkM" role="group" aria-label="月"></div><ol id="bkL"></ol><div class="foot" id="bkF"></div></div></div>
 <div id="bar" hidden><a id="back" href="../#venue">× 出る</a><button data-i="5" class="on">入口</button><button data-i="7">階段の下</button><button data-i="6">受付</button><button data-i="0">柵の前</button><button data-i="1">PA卓の横</button><button data-i="8">楽屋</button><button data-i="2">ホールの入口</button><button data-i="3">ステージの上</button><button data-i="4">ドリンク</button><button id="snd" aria-pressed="false">音 OFF</button><button id="q">画質: 高</button></div>
+<script src="../supabase-config.js"></script>
 <script type="module">
 /* 試作: 「柵の前からステージを見る」1か所だけを、最新の three.js と写真ベースの素材(Poly Haven, CC0)で作り直したもの。
    今の3D(site.js)とは別のページ。光の跳ね返りの代わりに、物の隙間の陰(GTAO)・やわらかい影・床への映り込み(場面から作った環境マップ)を入れている */
@@ -518,6 +519,7 @@ picto(11.35, 7.1, { h: 1.62, ry: Math.PI + 0.25, raise: 0 }); picto(8.95, 6.9, {
   wall(11.0, 4.6, 11.0, 5.9, 0, 1.0); wall(11.0, 4.6, 11.0, 5.9, 1.75, 2.4);                         // 受付の窓口(腰の高さから上が開いている)
   wall(8.46, 0, 8.46, 5.12, 0, 2.4, wallW);
   wall(6.92, 5.12, 8.46, 5.12, 2.08, 2.4, wallW);   // 楽屋（機材置き場兼楽屋）: ロビー側は壁。南（ホールの扉の前の通路の側）はつつぬけで、上に下がり壁だけ
+  wall(8.46, 5.12, 9.6, 5.12, 0, 2.4, wallW); wall(9.6, 4.32, 9.6, 5.12, 0, 2.4, wallW); wall(8.46, 2.94, 9.6, 2.94);   // 楽屋と前室のあいだは通れない（通路側・受付側・ロビー側をふさぐ）
   wall(12.5, 4.32, 12.5, 7.29, 0, 2.4, wallW);                                                      // 受付の部屋の奥の壁(中の人の影が浮くように、明かりを受ける)
   // 階段まわり(吹き抜けで高さ4.8m)
   [[11.35, 2.94, 16.3, 2.94], [11.35, 4.32, 14.78, 4.32], [14.78, 4.32, 14.78, 9.2], [16.3, 2.94, 16.3, 9.2]].forEach(w => wall(w[0], w[1], w[2], w[3], 0, 4.8));
@@ -623,7 +625,7 @@ const cv = renderer.domElement;
 const WALK = [[6.3, 2.45, 7.0, 3.05, 0.35], [7.0, 2.45, 7.3, 3.05, 0.18], [7.12, 0.25, 8.2, 5.4, 0],   // ステージの横の口と段、楽屋の中（南の通路へつつぬけ）
   [0.35, 4.35, 6.45, 8.85, 0], [0.4, 1.95, 6.4, 3.3, 0.35], [6.3, 6.6, 7.05, 7.56, 0],
   [6.95, 5.3, 10.9, 7.55, 0], [10.9, 7.36, 12.3, 7.55, 0],                                              // 通路、ドリンクカウンターの前
-  [8.6, 0.2, 11.35, 4.3, 0], [8.6, 4.3, 10.9, 5.3, 0], [10.25, 0.95, 14.15, 2.85, 0],                   // ロビー
+  [8.6, 0.2, 11.35, 2.8, 0], [9.75, 2.8, 11.35, 4.3, 0], [9.75, 4.3, 10.9, 5.3, 0], [10.25, 0.95, 14.15, 2.85, 0],                   // ロビー
   [11.35, 3.05, 14.85, 4.2, x => Math.max(0, (x - 11.35) / 3.5 * 1.5)], [14.85, 3.05, 16.2, 4.2, 1.5],  // 階段(下の段)、踊り場
   [14.85, 4.2, 16.2, 9.0, (x, z) => 1.5 + (z - 4.2) / 4.85 * 1.5]];                                     // 階段(上の段)。地上へ
 const BLOCK = [[1.9, 7.3, 4.9, 9.2], [9.35, 2.7, 9.92, 4.6], [9.35, 4.07, 10.0, 4.6], [9.95, 4.3, 10.14, 5.25], [10.85, 4.07, 11.4, 4.6], [9.62, 3.88, 10.06, 4.3], [6.9, 0, 7.95, 0.62], [6.9, 4.25, 7.62, 4.85], [7.75, 3.62, 8.4, 4.18]];   // …、楽屋のハードケース   // …、楽屋のビールケース、楽屋の扉（ロビーへ開いている）   // PA卓、階段の下の前室の正面の壁・左の壁と開いた扉・傘立て                                   // PA卓
@@ -646,7 +648,7 @@ const BOOK = { ev: [], y: null, m: null,
   start: () => { const t = new Date(), md = String(t.getMonth() + 1).padStart(2, "0"); const hit = [...BOOK.ev].reverse().find(e => e.d.slice(5, 7) === md); return (hit || BOOK.ev[BOOK.ev.length - 1] || { d: "2014-08-01" }).d; },
   isOn: () => false,
   venue: () => "SiX-DOG",
-  foot: n => `当時の公式サイトに載っていた公演 ${n.toLocaleString()} 件。「記録」で、その夜のページ（思い出の投稿や動画）が開きます`,
+  foot: n => `サイトのスケジュールと同じ ${n.toLocaleString()} 公演。「記録」で、その夜のページ（思い出の投稿や動画）が開きます`,
 };
 const bookEl = $("#book"), bookOpen = () => !bookEl.hidden, bkEsc = x => String(x ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const BK_WD = "日月火水木金土";
@@ -678,7 +680,12 @@ function stepBook(t, dt) { const f = bookObj.userData.fx; if (!f) return; const 
   f.tag.visible = f.k > .03; f.tag.material.opacity = f.k; f.tag.position.y = f.y + .52 + .02 * f.k; }
 cv.addEventListener("pointermove", e => { if (e.pointerType !== "mouse" || drag || bookOpen()) return; cv.style.cursor = hitsBook(e.clientX, e.clientY) ? "pointer" : ""; });   // パソコン: 帳面の上でカーソルが指の形に
 $("#bkX").onclick = closeBook; bookEl.addEventListener("click", e => { if (e.target === bookEl) closeBook(); });
-fetch("../data/events.json").then(r => r.json()).then(list => { BOOK.ev = list.filter(e => e.event_date && e.title).map(e => ({ d: e.event_date, t: e.title, b: (e.performers || []).filter(p => p && p !== "etc."), x: [e.open_time && "OPEN " + e.open_time, e.start_time && "START " + e.start_time, e.price_adv && "前売 ¥" + Number(e.price_adv).toLocaleString()].filter(Boolean).join("　") })).sort((a, b) => a.d < b.d ? -1 : 1); if (bookOpen()) bookRender(); }).catch(() => { /* 読めなければ、帳面は空のまま */ });
+// サイトのスケジュールと同じ一覧: events.json に、みんなの修正・追加（Supabase の event_overrides）を重ねる
+const bookOverrides = () => { const S = window.SixDogSupabase; if (!S) return Promise.resolve([]); return fetch(S.rest("event_overrides") + "?select=*", { headers: { apikey: S.anonKey, Authorization: "Bearer " + S.anonKey } }).then(r => r.ok ? r.json() : []).catch(() => []); };
+Promise.all([fetch("../data/events.json", { cache: "no-cache" }).then(r => r.json()), bookOverrides()]).then(([base, rows]) => {
+  const ov = {}; rows.forEach(r => { const p = {}; ["title", "open_time", "start_time", "price_adv", "price_door", "performers"].forEach(f => { if (r[f] != null) p[f] = r[f]; }); ov[r.event_date] = p; });
+  const known = new Set(base.map(e => e.event_date)), list = base.map(e => ov[e.event_date] ? Object.assign({}, e, ov[e.event_date]) : e).concat(Object.keys(ov).filter(d => !known.has(d)).map(d => Object.assign({ event_date: d }, ov[d])));
+  BOOK.ev = list.filter(e => /^\d{4}-\d{2}-\d{2}$/.test(e.event_date || "")).map(e => ({ d: e.event_date, t: e.title || "", b: (e.performers || []).map(p => String(p).trim()).filter(p => p && p !== "etc."), x: [e.open_time && "OPEN " + e.open_time, e.start_time && "START " + e.start_time, e.price_adv && "前売 ¥" + Number(e.price_adv).toLocaleString()].filter(Boolean).join("　") })).sort((a, b) => a.d < b.d ? -1 : 1); if (bookOpen()) bookRender(); }).catch(() => { /* 読めなければ、帳面は空のまま */ });
 
 // 床を押した所へ歩く。床でない所(ステージの上なら客席、カウンターなら棚やサーバー)を押したら、その場の遊び
 const groundRay = new THREE.Raycaster(), groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), hitP = new THREE.Vector3();
