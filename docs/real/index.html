@@ -43,6 +43,22 @@
   #book .ba{grid-column:3;grid-row:1 / 3;align-self:center;font:inherit;font-size:12px;padding:5px 11px;border-radius:999px;border:1px solid #1c1712;background:none;color:#1c1712;cursor:pointer;text-decoration:none;white-space:nowrap}
   #book li.on .ba{background:#1c1712;color:#f8f3e8}
   #book .empty{padding:22px 8px;color:#6b6152}
+  #book .sr{flex:none;padding:10px 12px 0}
+  #book .sr input{box-sizing:border-box;width:100%;font:inherit;font-size:16px;padding:7px 12px;border:1px solid #b9ad94;border-radius:999px;background:#f8f3e8;color:#1c1712}
+  #book .sr input:focus-visible{outline:2px solid #2a9898;outline-offset:1px}
+  #book .bk.q nav,#book .bk.q .ms{display:none}
+  #book .ch{flex:none;display:none;gap:4px;overflow-x:auto;padding:9px 12px 8px;scrollbar-width:thin}
+  #book .bk.q .ch{display:flex}
+  #book .ch button{flex:none;font:inherit;font-size:12px;padding:4px 10px;border:1px solid #b9ad94;background:#f8f3e8;color:#1c1712;border-radius:999px;cursor:pointer;white-space:nowrap}
+  #book .ch button small{color:#7a6f5d;margin-left:4px}
+  #book .ch button[aria-pressed="true"]{background:#1c1712;color:#f8f3e8;border-color:#1c1712}
+  #book .ch button[aria-pressed="true"] small{color:#d8cfbb}
+  #book .bk.q li{grid-template-columns:62px minmax(0,1fr) auto}
+  #book .bd.s{font-size:19px}
+  #book .bd.s small{font-size:10px}
+  #book .bp mark{background:#ffd76a;color:inherit;padding:0 2px;border-radius:2px}
+  #book li.sum{display:block;padding:8px 4px 7px;border-top:0;font-size:12px;color:#4a4236;line-height:1.6}
+  #book li.sum b{font-size:14px;color:#1c1712}
   #book .foot{font-size:11px;color:#6b6152;padding:6px 16px 9px;border-top:1px solid #d6ccb6}
   #book button:focus-visible,#book a:focus-visible{outline:2px solid #2a9898;outline-offset:2px}
   @media (max-width:520px){#book .ms{grid-template-columns:repeat(4,1fr)}#book li{grid-template-columns:42px minmax(0,1fr)}#book .ba{grid-row:auto;grid-column:2;justify-self:start;margin-top:5px}}
@@ -107,7 +123,7 @@
 <div id="voices" aria-hidden="true"></div>
 <div id="joy" hidden><i></i></div>
 <div id="how" hidden></div>
-<div id="book" hidden role="dialog" aria-modal="true" aria-labelledby="bkT"><div class="bk"><header><b id="bkT">SCHEDULE</b><span id="bkS"></span><button type="button" id="bkX" aria-label="閉じる">×</button></header><nav id="bkY" aria-label="年"></nav><div class="ms" id="bkM" role="group" aria-label="月"></div><ol id="bkL"></ol><div class="foot" id="bkF"></div></div></div>
+<div id="book" hidden role="dialog" aria-modal="true" aria-labelledby="bkT"><div class="bk"><header><b id="bkT">SCHEDULE</b><span id="bkS"></span><button type="button" id="bkX" aria-label="閉じる">×</button></header><div class="sr"><input id="bkQ" type="search" placeholder="出演者で探す（* と ? が使えます）" autocomplete="off" enterkeyhint="search" aria-label="出演者で探す。* は何文字でも、? は1文字"></div><div class="ch" id="bkC" role="group" aria-label="当たった出演者"></div><nav id="bkY" aria-label="年"></nav><div class="ms" id="bkM" role="group" aria-label="月"></div><ol id="bkL"></ol><div class="foot" id="bkF"></div></div></div>
 <div id="bar" hidden><a id="back" href="../#venue">× 出る</a><button data-i="5" class="on">入口</button><button data-i="7">階段の下</button><button data-i="6">受付</button><button data-i="0">柵の前</button><button data-i="1">PA卓の横</button><button data-i="8">楽屋</button><button data-i="2">ホールの入口</button><button data-i="3">ステージの上</button><button data-i="4">ドリンク</button><button id="snd" aria-pressed="false">音 OFF</button><button id="q">画質: 高</button></div>
 <script src="../supabase-config.js"></script>
 <script type="module">
@@ -653,20 +669,45 @@ const BOOK = { ev: [], y: null, m: null,
 const bookEl = $("#book"), bookOpen = () => !bookEl.hidden, bkEsc = x => String(x ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const BK_WD = "日月火水木金土";
 const bookRay = new THREE.Raycaster(), hitsBook = (cx, cy) => { bookRay.setFromCamera(new THREE.Vector2(cx / innerWidth * 2 - 1, -(cy / innerHeight) * 2 + 1), camera); const h = bookRay.intersectObject(bookObj, true)[0]; return !!h && h.distance < 6; };   // スマホで左下を押しても、帳面ならスティックにしない
-function bookRender() { const ev = BOOK.ev, ys = [...new Set(ev.map(e => +e.d.slice(0, 4)))].sort((a, b) => a - b);
-  if (!ys.length) { $("#bkY").innerHTML = ""; $("#bkM").innerHTML = ""; $("#bkL").innerHTML = '<li class="empty">記録を読み込んでいます…</li>'; return; }
-  if (!ys.includes(BOOK.y)) BOOK.y = ys[ys.length - 1];
-  const inY = ev.filter(e => +e.d.slice(0, 4) === BOOK.y), cnt = m => inY.filter(e => +e.d.slice(5, 7) === m).length;
-  if (!BOOK.m || !cnt(BOOK.m)) BOOK.m = [...Array(12)].map((_, i) => i + 1).find(m => cnt(m)) || 1;
-  $("#bkS").textContent = BOOK.venue(`${BOOK.y}-${String(BOOK.m).padStart(2, "0")}-01`) + "　" + ys[0] + "–" + ys[ys.length - 1];
-  $("#bkY").innerHTML = ys.map(y => `<button type="button" data-y="${y}" aria-pressed="${y === BOOK.y}">${y}</button>`).join("");
-  $("#bkM").innerHTML = [...Array(12)].map((_, i) => { const m = i + 1, c = cnt(m); return `<button type="button" data-m="${m}" aria-pressed="${m === BOOK.m}"${c ? "" : " disabled"}>${m}月<small>${c ? c + "本" : "-"}</small></button>`; }).join("");
-  const rows = inY.filter(e => +e.d.slice(5, 7) === BOOK.m);
-  $("#bkL").innerHTML = rows.length ? rows.map((e, i) => { const wd = new Date(e.d + "T00:00:00").getDay();
-    return `<li class="${BOOK.isOn(e) ? "on" : ""}" data-i="${i}"><span class="bd${wd === 6 ? " sat" : wd === 0 ? " sun" : ""}">${+e.d.slice(8)}<small>${BK_WD[wd]}</small></span><span class="bt">${bkEsc(e.t || "（公演名なし）")}</span>`
-      + `<span class="bp">${e.b && e.b.length ? e.b.map(bkEsc).join(" ／ ") : "出演 -"}${e.x ? `<br>${bkEsc(e.x)}` : ""}</span>${BOOK.act(e)}</li>`; }).join("") : '<li class="empty">この月の記録はありません</li>';
+// 出演者で探す: * は何文字でも、? は1文字。記号がなければ名前の一部で当てる。全角半角・大文字小文字・ひらがなカタカナは区別しない
+const bkNorm = x => String(x ?? "").normalize("NFKC").toLowerCase().replace(/[\u30a1-\u30f6]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60)).replace(/\s+/g, " ").trim();
+function bkMatcher(q) { q = bkNorm(q).replace(/\*+/g, "*"); if (!q || q === "*") return null;
+  const body = [...q].map(c => c === "*" ? ".*" : c === "?" ? "." : c.replace(/[.+^${}()|[\]\\]/g, "\\$&")).join(""), re = new RegExp(/[*?]/.test(q) ? "^" + body + "$" : body);
+  return name => re.test(bkNorm(name)); }
+const bkFmt = d => d.slice(0, 4) + "." + d.slice(5, 7) + "." + d.slice(8, 10);
+function bookRender() { const ev = BOOK.ev, ys = [...new Set(ev.map(e => +e.d.slice(0, 4)))].sort((a, b) => a - b), q = $("#bkQ").value.trim(), hit = bkMatcher(q);
+  bookEl.querySelector(".bk").classList.toggle("q", !!hit);
+  if (!ys.length) { $("#bkY").innerHTML = ""; $("#bkM").innerHTML = ""; $("#bkC").innerHTML = ""; $("#bkL").innerHTML = '<li class="empty">記録を読み込んでいます…</li>'; return; }
+  let rows, head = "";
+  if (hit) {   // 探しているとき: 全部の年から、当たった出演者が出ていた夜を古い順に
+    const cnt = new Map(); rows = ev.filter(e => { let ok = false; (e.b || []).forEach(nm => { if (hit(nm)) { ok = true; cnt.set(nm, (cnt.get(nm) || 0) + 1); } }); return ok; });
+    if (BOOK.pick && !cnt.has(BOOK.pick)) BOOK.pick = null;
+    if (BOOK.pick) rows = rows.filter(e => e.b.includes(BOOK.pick));
+    const names = [...cnt].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "ja"));
+    $("#bkC").innerHTML = names.slice(0, 60).map(([nm, c]) => `<button type="button" data-n="${bkEsc(nm)}" aria-pressed="${nm === BOOK.pick}">${bkEsc(nm)}<small>${c}</small></button>`).join("");
+    $("#bkS").textContent = "出演者で探す";
+    if (rows.length) head = BOOK.pick
+      ? `<li class="sum"><b>${bkEsc(BOOK.pick)}</b>　${rows.length} 回<br>初めて ${bkFmt(rows[0].d)}${rows.length > 1 ? `　／　最後 ${bkFmt(rows[rows.length - 1].d)}` : ""}</li>`
+      : `<li class="sum">当たった出演者 <b>${names.length}</b> 組・<b>${rows.length}</b> 公演${names.length > 1 ? "。上の名前を押すと、その出演者だけに絞れます" : ""}</li>`;
+  } else {   // 年と月で見るとき
+    $("#bkC").innerHTML = ""; BOOK.pick = null;
+    if (!ys.includes(BOOK.y)) BOOK.y = ys[ys.length - 1];
+    const inY = ev.filter(e => +e.d.slice(0, 4) === BOOK.y), cnt = m => inY.filter(e => +e.d.slice(5, 7) === m).length;
+    if (!BOOK.m || !cnt(BOOK.m)) BOOK.m = [...Array(12)].map((_, i) => i + 1).find(m => cnt(m)) || 1;
+    $("#bkS").textContent = BOOK.venue(`${BOOK.y}-${String(BOOK.m).padStart(2, "0")}-01`) + "　" + ys[0] + "–" + ys[ys.length - 1];
+    $("#bkY").innerHTML = ys.map(y => `<button type="button" data-y="${y}" aria-pressed="${y === BOOK.y}">${y}</button>`).join("");
+    $("#bkM").innerHTML = [...Array(12)].map((_, i) => { const m = i + 1, c = cnt(m); return `<button type="button" data-m="${m}" aria-pressed="${m === BOOK.m}"${c ? "" : " disabled"}>${m}月<small>${c ? c + "本" : "-"}</small></button>`; }).join("");
+    rows = inY.filter(e => +e.d.slice(5, 7) === BOOK.m); }
+  $("#bkL").innerHTML = head + (rows.length ? rows.map((e, i) => { const wd = new Date(e.d + "T00:00:00").getDay(), sd = wd === 6 ? " sat" : wd === 0 ? " sun" : "";
+    const bd = hit ? `<span class="bd s${sd}">${+e.d.slice(5, 7)}/${+e.d.slice(8)}<small>${e.d.slice(0, 4)}（${BK_WD[wd]}）</small></span>` : `<span class="bd${sd}">${+e.d.slice(8)}<small>${BK_WD[wd]}</small></span>`;
+    return `<li class="${BOOK.isOn(e) ? "on" : ""}" data-i="${i}">${bd}<span class="bt">${bkEsc(e.t || "（公演名なし）")}</span>`
+      + `<span class="bp">${e.b && e.b.length ? e.b.map(nm => hit && hit(nm) ? `<mark>${bkEsc(nm)}</mark>` : bkEsc(nm)).join(" ／ ") : "出演 -"}${e.x ? `<br>${bkEsc(e.x)}` : ""}</span>${BOOK.act(e)}</li>`; }).join("")
+    : hit ? `<li class="empty">「${bkEsc(q)}」に当てはまる出演者は見つかりませんでした。* は何文字でも、? は1文字の代わりになります（例: *dog*、the*）</li>` : '<li class="empty">この月の記録はありません</li>');
   $("#bkL").querySelectorAll("[data-d]").forEach(b => b.onclick = () => { const e = rows.find(r => r.d === b.dataset.d); if (e && BOOK.onAct) BOOK.onAct(b, e); });
-  $("#bkF").textContent = BOOK.foot(ev.length); }
+  $("#bkF").textContent = hit ? "* は何文字でも、? は1文字の代わり。記号なしなら名前の一部で探します（全角半角・カタカナひらがなは区別しません）" : BOOK.foot(ev.length); }
+$("#bkQ").addEventListener("input", () => { BOOK.pick = null; bookRender(); $("#bkL").scrollTop = 0; $("#bkC").scrollLeft = 0; });
+$("#bkQ").addEventListener("keydown", e => { if (e.key === "Escape" && e.target.value) { e.stopPropagation(); e.preventDefault(); e.target.value = ""; BOOK.pick = null; bookRender(); } else if (e.key === "Enter") e.target.blur(); });   // Esc: まず検索を消す（もう一度で閉じる）。Enter: スマホのキーボードを閉じる
+$("#bkC").addEventListener("click", e => { const b = e.target.closest("[data-n]"); if (!b) return; BOOK.pick = BOOK.pick === b.dataset.n ? null : b.dataset.n; bookRender(); $("#bkL").scrollTop = 0; });
 $("#bkY").addEventListener("click", e => { const b = e.target.closest("[data-y]"); if (!b) return; BOOK.y = +b.dataset.y; BOOK.m = null; bookRender(); $("#bkL").scrollTop = 0; });
 $("#bkM").addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (!b || b.disabled) return; BOOK.m = +b.dataset.m; bookRender(); $("#bkL").scrollTop = 0; });
 function openBook() { const d = BOOK.start(); BOOK.y = +d.slice(0, 4); BOOK.m = +d.slice(5, 7); bookEl.hidden = false; keys.clear(); walkTo = null; bookRender();
