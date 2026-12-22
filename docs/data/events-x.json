@@ -233,7 +233,9 @@
   "price_door": null,
   "price_note": "(D代別500円)",
   "performers": [
-   "エレジー"
+   "エレジー",
+   "トランプ",
+   "ガングリフォン"
   ],
   "notes": null,
   "source_snapshot_url": "https://mixi.jp/event/631872-15448613/",
@@ -242,10 +244,12 @@
   "date_confidence": "confirmed",
   "x_official": false,
   "x_posts": [
-   "https://mixi.jp/event/631872-15448613/"
+   "https://mixi.jp/event/631872-15448613/",
+   "https://plaza.rakuten.co.jp/lovingparis/4005/"
   ],
   "src_kinds": [
-   "告知サイト"
+   "告知サイト",
+   "出演者のブログ"
   ]
  },
  {
@@ -407,14 +411,57 @@
   ]
  },
  {
+  "event_date": "2008-03-10",
+  "weekday": "月",
+  "title": null,
+  "open_time": null,
+  "start_time": null,
+  "price_adv": null,
+  "price_door": null,
+  "price_note": null,
+  "performers": [
+   "SINSEMILLA"
+  ],
+  "notes": null,
+  "source_snapshot_url": "https://mixi.jp/view_bbs.pl?comm_id=3139046&id=29132160",
+  "source_snapshot_timestamp": null,
+  "source_era": "x",
+  "date_confidence": "confirmed",
+  "x_official": false,
+  "x_posts": [
+   "https://mixi.jp/view_bbs.pl?comm_id=3139046&id=29132160"
+  ],
+  "src_kinds": [
+   "当時の掲示板・コミュニティ"
+  ]
+ },
+ {
+  "event_date": "2008-04-05",
+  "weekday": "土",
+  "title": null,
+  "open_time": null,
+  "start_time": "18:30",
+  "price_adv": 1200,
+  "price_door": null,
+  "price_note": null,
+  "performers": [
+   "VEL CLASSICAL"
+  ],
+  "notes": null,
+  "source_snapshot_url": "https://mixi.jp/view_bbs.pl?comm_id=2854669&id=29125305&from=cross_search",
+  "source_snapshot_timestamp": null,
+  "source_era": "x",
+  "date_confidence": "confirmed",
+  "x_official": false,
+  "x_posts": [
+   "https://mixi.jp/view_bbs.pl?comm_id=2854669&id=29125305&from=cross_search"
+  ],
+  "src_kinds": [
+   "当時の掲示板・コミュニティ"
+  ]
+ },
+ {
   "event_date": "2008-04-06",
-  "weekday": "日",
-  "title": "HEAVEN'S GATE Vol．13",
-  "open_time": "17:00",
-  "start_time": "17:30",
-  "price_adv": 1500,
-  "price_door": 1800,
-  "price_note": "(ドリンク代別途500円)",
   "performers": [
    "AVALON",
    "チャクタイ",
@@ -424,11 +471,7 @@
    "ジュリア",
    "ザ･バニーガール･ラブ･ジェットコースターズ"
   ],
-  "notes": null,
-  "source_snapshot_url": "https://mixi.jp/view_bbs.pl?comm_id=2457921&id=21301247",
-  "source_snapshot_timestamp": null,
-  "source_era": "x",
-  "date_confidence": "confirmed",
+  "x_fill": true,
   "x_official": false,
   "x_posts": [
    "https://mixi.jp/view_bbs.pl?comm_id=2457921&id=21301247"
@@ -550,6 +593,31 @@
   ]
  },
  {
+  "event_date": "2008-06-14",
+  "weekday": "土",
+  "title": null,
+  "open_time": null,
+  "start_time": null,
+  "price_adv": null,
+  "price_door": null,
+  "price_note": null,
+  "performers": [
+   "でりしゃすてぃっく"
+  ],
+  "notes": null,
+  "source_snapshot_url": "https://mixi.jp/view_community.pl?id=2929888",
+  "source_snapshot_timestamp": null,
+  "source_era": "x",
+  "date_confidence": "confirmed",
+  "x_official": false,
+  "x_posts": [
+   "https://mixi.jp/view_community.pl?id=2929888"
+  ],
+  "src_kinds": [
+   "当時の掲示板・コミュニティ"
+  ]
+ },
+ {
   "event_date": "2008-06-22",
   "weekday": "日",
   "title": "哀愁パラノイア",
@@ -602,6 +670,31 @@
   ],
   "src_kinds": [
    "告知サイト"
+  ]
+ },
+ {
+  "event_date": "2008-07-06",
+  "weekday": "日",
+  "title": null,
+  "open_time": null,
+  "start_time": null,
+  "price_adv": null,
+  "price_door": null,
+  "price_note": null,
+  "performers": [
+   "東海鼈倶楽部"
+  ],
+  "notes": null,
+  "source_snapshot_url": "https://plaza.rakuten.co.jp/lovingparis/4006/",
+  "source_snapshot_timestamp": null,
+  "source_era": "x",
+  "date_confidence": "confirmed",
+  "x_official": false,
+  "x_posts": [
+   "https://plaza.rakuten.co.jp/lovingparis/4006/"
+  ],
+  "src_kinds": [
+   "出演者のブログ"
   ]
  },
  {
@@ -894,6 +987,31 @@
   ],
   "src_kinds": [
    "当時の掲示板・コミュニティ"
+  ]
+ },
+ {
+  "event_date": "2009-03-21",
+  "weekday": "土",
+  "title": "studio BASIX Presents～「NAG BASH vol.32」 in six dog",
+  "open_time": "17:30",
+  "start_time": "18:00",
+  "price_adv": 1500,
+  "price_door": 1800,
+  "price_note": null,
+  "performers": [
+   "＄KRONAR"
+  ],
+  "notes": null,
+  "source_snapshot_url": "https://mixi.jp/event/?date=2009-03-21&page=7&prefecture=aichi",
+  "source_snapshot_timestamp": null,
+  "source_era": "x",
+  "date_confidence": "confirmed",
+  "x_official": false,
+  "x_posts": [
+   "https://mixi.jp/event/?date=2009-03-21&page=7&prefecture=aichi"
+  ],
+  "src_kinds": [
+   "告知サイト"
   ]
  },
  {
@@ -1321,6 +1439,34 @@
   ]
  },
  {
+  "event_date": "2009-11-28",
+  "weekday": "土",
+  "title": "ELEMENTAL FLASH presents vol.8",
+  "open_time": "17:30",
+  "start_time": "18:00",
+  "price_adv": 1500,
+  "price_door": 1800,
+  "price_note": null,
+  "performers": [
+   "ELEMENTAL FLASH",
+   "YLDstrawberry",
+   "Subliminal",
+   "BLACK BEARD"
+  ],
+  "notes": null,
+  "source_snapshot_url": "https://mixi.jp/event/?page=2&date=2009-12-01&prefecture=aichi",
+  "source_snapshot_timestamp": null,
+  "source_era": "x",
+  "date_confidence": "confirmed",
+  "x_official": false,
+  "x_posts": [
+   "https://mixi.jp/event/?page=2&date=2009-12-01&prefecture=aichi"
+  ],
+  "src_kinds": [
+   "告知サイト"
+  ]
+ },
+ {
   "event_date": "2010-02-08",
   "weekday": "月",
   "title": "中定期演奏会 ～SiX-DOGでX BOX～",
@@ -1427,6 +1573,31 @@
   ]
  },
  {
+  "event_date": "2010-02-28",
+  "weekday": "日",
+  "title": "vs",
+  "open_time": null,
+  "start_time": null,
+  "price_adv": null,
+  "price_door": null,
+  "price_note": null,
+  "performers": [
+   "蝗ましまろ"
+  ],
+  "notes": null,
+  "source_snapshot_url": "https://mixi.jp/view_community.pl?id=4330669",
+  "source_snapshot_timestamp": null,
+  "source_era": "x",
+  "date_confidence": "confirmed",
+  "x_official": false,
+  "x_posts": [
+   "https://mixi.jp/view_community.pl?id=4330669"
+  ],
+  "src_kinds": [
+   "当時の掲示板・コミュニティ"
+  ]
+ },
+ {
   "event_date": "2010-03-02",
   "weekday": "火",
   "title": "高校生卒業ライブ",
@@ -1497,10 +1668,37 @@
   "date_confidence": "confirmed",
   "x_official": false,
   "x_posts": [
-   "https://deepacid.la.coocan.jp/makiken/makiken_schedule.html"
+   "https://deepacid.la.coocan.jp/makiken/makiken_schedule.html",
+   "https://ameblo.jp/1min/"
   ],
   "src_kinds": [
-   "出演者の公式サイト"
+   "出演者の公式サイト",
+   "出演者のブログ"
+  ]
+ },
+ {
+  "event_date": "2010-03-24",
+  "weekday": "水",
+  "title": null,
+  "open_time": null,
+  "start_time": null,
+  "price_adv": null,
+  "price_door": null,
+  "price_note": null,
+  "performers": [
+   "silent marriage"
+  ],
+  "notes": null,
+  "source_snapshot_url": "https://mixi.jp/view_community.pl?id=4625949",
+  "source_snapshot_timestamp": null,
+  "source_era": "x",
+  "date_confidence": "confirmed",
+  "x_official": false,
+  "x_posts": [
+   "https://mixi.jp/view_community.pl?id=4625949"
+  ],
+  "src_kinds": [
+   "当時の掲示板・コミュニティ"
   ]
  },
  {
@@ -1573,7 +1771,9 @@
   "price_adv": 1500,
   "price_door": null,
   "price_note": "(D別 500yen)",
-  "performers": [],
+  "performers": [
+   "人外幼女ぬこねこ！"
+  ],
   "notes": null,
   "source_snapshot_url": "https://mixi.jp/list_bbs.pl?page=6&id=295450&type=bbs",
   "source_snapshot_timestamp": null,
@@ -1581,7 +1781,8 @@
   "date_confidence": "confirmed",
   "x_official": false,
   "x_posts": [
-   "https://mixi.jp/list_bbs.pl?page=6&id=295450&type=bbs"
+   "https://mixi.jp/list_bbs.pl?page=6&id=295450&type=bbs",
+   "https://mixi.jp/view_community.pl?id=4330669"
   ],
   "src_kinds": [
    "当時の掲示板・コミュニティ"
@@ -1703,11 +1904,11 @@
  {
   "event_date": "2010-06-25",
   "weekday": "金",
-  "title": null,
-  "open_time": null,
-  "start_time": null,
-  "price_adv": null,
-  "price_door": null,
+  "title": "STAND ALONE",
+  "open_time": "18:00",
+  "start_time": "18:30",
+  "price_adv": 1000,
+  "price_door": 1200,
   "price_note": null,
   "performers": [
    "牧謙次郎"
@@ -1719,10 +1920,12 @@
   "date_confidence": "confirmed",
   "x_official": false,
   "x_posts": [
-   "https://deepacid.la.coocan.jp/makiken/makiken_schedule.html"
+   "https://deepacid.la.coocan.jp/makiken/makiken_schedule.html",
+   "http://www.sofa100.com/noyes-boss-diary/archives/author/admin/page/217"
   ],
   "src_kinds": [
-   "出演者の公式サイト"
+   "出演者の公式サイト",
+   "出演者のブログ"
   ]
  },
  {
@@ -1746,6 +1949,31 @@
   ],
   "src_kinds": [
    "当時の掲示板・コミュニティ"
+  ]
+ },
+ {
+  "event_date": "2010-07-15",
+  "weekday": "木",
+  "title": null,
+  "open_time": null,
+  "start_time": null,
+  "price_adv": null,
+  "price_door": null,
+  "price_note": null,
+  "performers": [
+   "牧謙次郎"
+  ],
+  "notes": null,
+  "source_snapshot_url": "https://www.sofa100.com/noyes-boss-diary/archives/date/2010/07",
+  "source_snapshot_timestamp": null,
+  "source_era": "x",
+  "date_confidence": "confirmed",
+  "x_official": false,
+  "x_posts": [
+   "https://www.sofa100.com/noyes-boss-diary/archives/date/2010/07"
+  ],
+  "src_kinds": [
+   "出演者のブログ"
   ]
  },
  {
@@ -1846,7 +2074,8 @@
   "price_note": null,
   "performers": [
    "Password",
-   "all that jazz"
+   "all that jazz",
+   "Sticky JAM"
   ],
   "notes": null,
   "source_snapshot_url": "https://mixi.jp/view_bbs.pl?comm_id=4830571&id=50348428",
@@ -1855,7 +2084,8 @@
   "date_confidence": "confirmed",
   "x_official": false,
   "x_posts": [
-   "https://mixi.jp/view_bbs.pl?comm_id=4830571&id=50348428"
+   "https://mixi.jp/view_bbs.pl?comm_id=4830571&id=50348428",
+   "https://mixi.jp/view_bbs.pl?comm_id=4615649&id=55390077"
   ],
   "src_kinds": [
    "当時の掲示板・コミュニティ"
@@ -2130,6 +2360,31 @@
   "src_kinds": [
    "出演者の公式サイト",
    "出演者のブログ"
+  ]
+ },
+ {
+  "event_date": "2010-10-23",
+  "weekday": "土",
+  "title": null,
+  "open_time": "17:00",
+  "start_time": "17:30",
+  "price_adv": null,
+  "price_door": null,
+  "price_note": "前売\\1.000 当日\\1.200",
+  "performers": [
+   "８５"
+  ],
+  "notes": null,
+  "source_snapshot_url": "https://mixi.jp/view_bbs.pl?comm_id=671179&id=4848727",
+  "source_snapshot_timestamp": null,
+  "source_era": "x",
+  "date_confidence": "confirmed",
+  "x_official": false,
+  "x_posts": [
+   "https://mixi.jp/view_bbs.pl?comm_id=671179&id=4848727"
+  ],
+  "src_kinds": [
+   "当時の掲示板・コミュニティ"
   ]
  },
  {
@@ -2548,37 +2803,6 @@
   ]
  },
  {
-  "event_date": "2011-03-26",
-  "weekday": "土",
-  "title": "第八回ノーリプ祭 ～ノーリプライミニアルバム「GOOD LUCK」レコ発ツアーファイナル～",
-  "open_time": "16:30",
-  "start_time": "17:00",
-  "price_adv": 1500,
-  "price_door": null,
-  "price_note": "(D別)",
-  "performers": [
-   "ノーリプライ",
-   "サムライズム（滋賀）",
-   "the Canadian Club(岐阜)",
-   "Green Perch",
-   "NOAH'S ARK",
-   "Acceleration Mark",
-   "ジラフ"
-  ],
-  "notes": null,
-  "source_snapshot_url": "https://mixi.jp/view_event.pl?comm_id=413216&id=60194847",
-  "source_snapshot_timestamp": null,
-  "source_era": "x",
-  "date_confidence": "confirmed",
-  "x_official": false,
-  "x_posts": [
-   "https://mixi.jp/view_event.pl?comm_id=413216&id=60194847"
-  ],
-  "src_kinds": [
-   "告知サイト"
-  ]
- },
- {
   "event_date": "2011-04-10",
   "weekday": "日",
   "title": null,
@@ -2721,6 +2945,29 @@
   ]
  },
  {
+  "event_date": "2011-07-17",
+  "weekday": "日",
+  "title": null,
+  "open_time": null,
+  "start_time": null,
+  "price_adv": null,
+  "price_door": null,
+  "price_note": null,
+  "performers": [],
+  "notes": null,
+  "source_snapshot_url": "https://mixi.jp/view_bbs.pl?comm_id=5698670&id=63479248",
+  "source_snapshot_timestamp": null,
+  "source_era": "x",
+  "date_confidence": "confirmed",
+  "x_official": false,
+  "x_posts": [
+   "https://mixi.jp/view_bbs.pl?comm_id=5698670&id=63479248"
+  ],
+  "src_kinds": [
+   "当時の掲示板・コミュニティ"
+  ]
+ },
+ {
   "event_date": "2011-07-23",
   "weekday": "土",
   "title": "東方端の憂鬱×Shallow ダブルレコ発～",
@@ -2759,9 +3006,14 @@
   "start_time": "17:00",
   "price_adv": null,
   "price_door": null,
-  "price_note": null,
+  "price_note": "TICKET \\1,000（D代別500円）",
   "performers": [
-   "ジラフ"
+   "ジラフ",
+   "クロノス",
+   "Green Perch",
+   "Backing PAPA",
+   "EANIE FROGs",
+   "NOAH'S ARK"
   ],
   "notes": null,
   "source_snapshot_url": "https://mixi.jp/event/?date=2011-08-27&page=185",
@@ -2770,10 +3022,12 @@
   "date_confidence": "confirmed",
   "x_official": false,
   "x_posts": [
-   "https://mixi.jp/event/?date=2011-08-27&page=185"
+   "https://mixi.jp/event/?date=2011-08-27&page=185",
+   "https://mixi.jp/event/5158353-64159865/"
   ],
   "src_kinds": [
-   "告知サイト"
+   "告知サイト",
+   "当時の掲示板・コミュニティ"
   ]
  },
  {
@@ -2913,32 +3167,6 @@
   ]
  },
  {
-  "event_date": "2011-11-20",
-  "weekday": "日",
-  "title": "Six-DOG 6th ANNIVERSARY",
-  "open_time": null,
-  "start_time": null,
-  "price_adv": null,
-  "price_door": 1500,
-  "price_note": "(D別500yen)",
-  "performers": [
-   "アズリフレイン",
-   "anti rust sound"
-  ],
-  "notes": null,
-  "source_snapshot_url": "https://mixi.jp/view_bbs.pl?comm_id=4714165&id=65796848",
-  "source_snapshot_timestamp": null,
-  "source_era": "x",
-  "date_confidence": "confirmed",
-  "x_official": false,
-  "x_posts": [
-   "https://mixi.jp/view_bbs.pl?comm_id=4714165&id=65796848"
-  ],
-  "src_kinds": [
-   "当時の掲示板・コミュニティ"
-  ]
- },
- {
   "event_date": "2011-11-22",
   "weekday": "火",
   "title": "SiX-DOG 6th Anniversary!!!!6Days!!!!",
@@ -3020,6 +3248,34 @@
   ],
   "src_kinds": [
    "告知サイト"
+  ]
+ },
+ {
+  "event_date": "2011-12-09",
+  "weekday": "金",
+  "title": "FROM 主催 『desktop message』",
+  "open_time": "17:30",
+  "start_time": "18:00",
+  "price_adv": null,
+  "price_door": 1000,
+  "price_note": "(D別)",
+  "performers": [
+   "eito",
+   "frenzy cabbage",
+   "aireal tram",
+   "backing papa"
+  ],
+  "notes": null,
+  "source_snapshot_url": "https://mixi.jp/event/5769054-66550954/",
+  "source_snapshot_timestamp": null,
+  "source_era": "x",
+  "date_confidence": "confirmed",
+  "x_official": false,
+  "x_posts": [
+   "https://mixi.jp/event/5769054-66550954/"
+  ],
+  "src_kinds": [
+   "当時の掲示板・コミュニティ"
   ]
  },
  {
@@ -3303,39 +3559,6 @@
   ]
  },
  {
-  "event_date": "2012-06-23",
-  "weekday": "土",
-  "title": "D.N.A vol.0",
-  "open_time": "13:30",
-  "start_time": "14:00",
-  "price_adv": null,
-  "price_door": 2000,
-  "price_note": "(D別)",
-  "performers": [
-   "A(c)（ゲスト）",
-   "ノーリプライ",
-   "Acita",
-   "aireal tram",
-   "Triedlight",
-   "an clover",
-   "EARNIE FROGs",
-   "PLUE",
-   "phonon"
-  ],
-  "notes": null,
-  "source_snapshot_url": "https://mixi.jp/event/?page=13&date=2012-06-23&prefecture=aichi",
-  "source_snapshot_timestamp": null,
-  "source_era": "x",
-  "date_confidence": "confirmed",
-  "x_official": false,
-  "x_posts": [
-   "https://mixi.jp/event/?page=13&date=2012-06-23&prefecture=aichi"
-  ],
-  "src_kinds": [
-   "告知サイト"
-  ]
- },
- {
   "event_date": "2012-07-07",
   "weekday": "土",
   "title": "蟹江大作戦-3days- 中盤戦-まだ飲める!!-",
@@ -3511,6 +3734,35 @@
   ],
   "src_kinds": [
    "出演者のブログ"
+  ]
+ },
+ {
+  "event_date": "2012-11-03",
+  "weekday": "土",
+  "title": "honeymoon at home vol.1",
+  "open_time": "18:00",
+  "start_time": "18:30",
+  "price_adv": null,
+  "price_door": null,
+  "price_note": "ticket\\1500/drink\\500",
+  "performers": [
+   "JUMPING FAT KANGAROO",
+   "東方端の憂鬱",
+   "Half time old",
+   "ASREFRAIN",
+   "honey coming"
+  ],
+  "notes": null,
+  "source_snapshot_url": "https://mixi.jp/view_bbs.pl?comm_id=5342820&id=72120661",
+  "source_snapshot_timestamp": null,
+  "source_era": "x",
+  "date_confidence": "confirmed",
+  "x_official": false,
+  "x_posts": [
+   "https://mixi.jp/view_bbs.pl?comm_id=5342820&id=72120661"
+  ],
+  "src_kinds": [
+   "当時の掲示板・コミュニティ"
   ]
  },
  {
@@ -3860,24 +4112,27 @@
  },
  {
   "event_date": "2016-01-09",
-  "weekday": "土",
-  "title": "MUSIC A HERO -DAY1-",
-  "open_time": null,
-  "start_time": null,
-  "price_adv": null,
-  "price_door": null,
-  "price_note": null,
   "performers": [
    "里緒"
   ],
-  "notes": null,
-  "source_snapshot_url": "https://www.koushi.biz/museum/?date=20160109#p01",
-  "source_snapshot_timestamp": null,
-  "source_era": "x",
-  "date_confidence": "confirmed",
+  "x_fill": true,
   "x_official": false,
   "x_posts": [
    "https://www.koushi.biz/museum/?date=20160109#p01"
+  ],
+  "src_kinds": [
+   "出演者のブログ"
+  ]
+ },
+ {
+  "event_date": "2016-01-10",
+  "performers": [
+   "THREEOUT"
+  ],
+  "x_fill": true,
+  "x_official": false,
+  "x_posts": [
+   "https://note.com/imochan_/n/n47db97c0ca3a?magazine_key=mfd9bc279dd90"
   ],
   "src_kinds": [
    "出演者のブログ"
@@ -3910,60 +4165,57 @@
  },
  {
   "event_date": "2016-02-06",
-  "weekday": "土",
-  "title": "でらロックフェスティバル 2016",
-  "open_time": null,
-  "start_time": null,
-  "price_adv": null,
-  "price_door": null,
-  "price_note": null,
   "performers": [
    "vagarious vagabondage",
    "FEELFLIP",
    "IRabBits",
-   "POP DISASTER"
+   "POP DISASTER",
+   "おとなのこ",
+   "絶景クジラ",
+   "dolls",
+   "Raysing La Vowna",
+   "MELLOWSHiP",
+   "winnie",
+   "A Barking Dog Never Bites",
+   "ALPHASE"
   ],
-  "notes": null,
-  "source_snapshot_url": "https://stg.ainy.jp/artists/vagarious-vagabondage/live/2016",
-  "source_snapshot_timestamp": null,
-  "source_era": "x",
-  "date_confidence": "confirmed",
+  "x_fill": true,
   "x_official": false,
   "x_posts": [
-   "https://stg.ainy.jp/artists/vagarious-vagabondage/live/2016"
+   "https://stg.ainy.jp/artists/vagarious-vagabondage/live/2016",
+   "http://ja.wikipedia.org/wiki/でらロックフェスティバル"
   ],
   "src_kinds": [
-   "告知サイト"
+   "告知サイト",
+   "ウェブのページ"
   ]
  },
  {
   "event_date": "2016-02-07",
-  "weekday": "日",
-  "title": "でらロックフェスティバル 2016",
-  "open_time": null,
-  "start_time": null,
-  "price_adv": null,
-  "price_door": null,
-  "price_note": null,
   "performers": [
    "2Mile",
    "ARTIFACT OF INSTANT",
    "INKYMAP",
    "NEVERSTAND",
-   "NOSE GRIND"
+   "NOSE GRIND",
+   "A-RON",
+   "ケトル",
+   "RED in BLUE",
+   "RIDDLE",
+   "asayake no ato",
+   "そこに鳴る",
+   "暮れて青"
   ],
-  "notes": null,
-  "source_snapshot_url": "https://stg.ainy.jp/artists/2mile/schedule?period=past&sort=dateDesc",
-  "source_snapshot_timestamp": null,
-  "source_era": "x",
-  "date_confidence": "confirmed",
+  "x_fill": true,
   "x_official": false,
   "x_posts": [
    "https://stg.ainy.jp/artists/2mile/schedule?period=past&sort=dateDesc",
-   "https://stg.ainy.jp/artists/artifact-of-instant/live/2016"
+   "https://stg.ainy.jp/artists/artifact-of-instant/live/2016",
+   "http://ja.wikipedia.org/wiki/でらロックフェスティバル"
   ],
   "src_kinds": [
-   "告知サイト"
+   "告知サイト",
+   "ウェブのページ"
   ]
  },
  {
@@ -4022,13 +4274,6 @@
  },
  {
   "event_date": "2016-04-21",
-  "weekday": "木",
-  "title": "Humming Dog",
-  "open_time": null,
-  "start_time": null,
-  "price_adv": null,
-  "price_door": null,
-  "price_note": null,
   "performers": [
    "RIO",
    "aya",
@@ -4037,11 +4282,7 @@
    "ねぎぼうず",
    "里緒"
   ],
-  "notes": null,
-  "source_snapshot_url": "https://kanata-skyweb.jimdofree.com/live/backnumber-1/2016/",
-  "source_snapshot_timestamp": null,
-  "source_era": "x",
-  "date_confidence": "confirmed",
+  "x_fill": true,
   "x_official": false,
   "x_posts": [
    "https://kanata-skyweb.jimdofree.com/live/backnumber-1/2016/"
@@ -4157,21 +4398,10 @@
  },
  {
   "event_date": "2016-07-30",
-  "weekday": "土",
-  "title": "HOME GAME",
-  "open_time": null,
-  "start_time": null,
-  "price_adv": null,
-  "price_door": null,
-  "price_note": null,
   "performers": [
    "postman"
   ],
-  "notes": null,
-  "source_snapshot_url": "https://www.weblio.jp/content/%E5%87%BA%E6%BC%94%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88+%26+%E5%AF%BE%E3%83%90%E3%83%B3",
-  "source_snapshot_timestamp": null,
-  "source_era": "x",
-  "date_confidence": "confirmed",
+  "x_fill": true,
   "x_official": false,
   "x_posts": [
    "https://www.weblio.jp/content/%E5%87%BA%E6%BC%94%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88+%26+%E5%AF%BE%E3%83%90%E3%83%B3"
@@ -4232,21 +4462,10 @@
  },
  {
   "event_date": "2016-09-11",
-  "weekday": "日",
-  "title": "玉響 -tamayura-",
-  "open_time": null,
-  "start_time": null,
-  "price_adv": null,
-  "price_door": null,
-  "price_note": null,
   "performers": [
    "里緒"
   ],
-  "notes": null,
-  "source_snapshot_url": "https://www.koushi.biz/museum/?date=20160911#p01",
-  "source_snapshot_timestamp": null,
-  "source_era": "x",
-  "date_confidence": "confirmed",
+  "x_fill": true,
   "x_official": false,
   "x_posts": [
    "https://www.koushi.biz/museum/?date=20160911#p01"
@@ -4257,13 +4476,6 @@
  },
  {
   "event_date": "2016-09-22",
-  "weekday": "木",
-  "title": "ドンスト！ Vol.1",
-  "open_time": null,
-  "start_time": null,
-  "price_adv": null,
-  "price_door": null,
-  "price_note": null,
   "performers": [
    "桜井由希",
    "二葉",
@@ -4271,11 +4483,7 @@
    "ayaka.",
    "坂田穂乃花(GREEN LAWN)"
   ],
-  "notes": null,
-  "source_snapshot_url": "https://kanata-skyweb.jimdofree.com/live/backnumber-1/2016/",
-  "source_snapshot_timestamp": null,
-  "source_era": "x",
-  "date_confidence": "confirmed",
+  "x_fill": true,
   "x_official": false,
   "x_posts": [
    "https://kanata-skyweb.jimdofree.com/live/backnumber-1/2016/"
@@ -4311,13 +4519,6 @@
  },
  {
   "event_date": "2016-10-23",
-  "weekday": "日",
-  "title": "Humming Dog",
-  "open_time": null,
-  "start_time": null,
-  "price_adv": null,
-  "price_door": null,
-  "price_note": null,
   "performers": [
    "ayaka.",
    "Tomoya+",
@@ -4327,11 +4528,7 @@
    "カイラ",
    "ゆうちょん(etta)"
   ],
-  "notes": null,
-  "source_snapshot_url": "https://kanata-skyweb.jimdofree.com/live/backnumber-1/2016/",
-  "source_snapshot_timestamp": null,
-  "source_era": "x",
-  "date_confidence": "confirmed",
+  "x_fill": true,
   "x_official": false,
   "x_posts": [
    "https://kanata-skyweb.jimdofree.com/live/backnumber-1/2016/"
@@ -4352,38 +4549,6 @@
   ],
   "src_kinds": [
    "出演者のブログ"
-  ]
- },
- {
-  "event_date": "2017-02-04",
-  "weekday": "土",
-  "title": "でらロックフェスティバル 2017",
-  "open_time": null,
-  "start_time": null,
-  "price_adv": null,
-  "price_door": null,
-  "price_note": null,
-  "performers": [
-   "宗教法人マラヤ",
-   "DJ ▼MaTaTaB!△",
-   "絶景クジラ",
-   "I-RabBits",
-   "She, in the haze",
-   "RED in BLUE",
-   "mil9",
-   "Stella Letter"
-  ],
-  "notes": null,
-  "source_snapshot_url": "http://www.livefans.jp/events/711594",
-  "source_snapshot_timestamp": null,
-  "source_era": "x",
-  "date_confidence": "confirmed",
-  "x_official": false,
-  "x_posts": [
-   "http://www.livefans.jp/events/711594"
-  ],
-  "src_kinds": [
-   "告知サイト"
   ]
  },
  {
@@ -4416,6 +4581,33 @@
   ],
   "src_kinds": [
    "告知サイト"
+  ]
+ },
+ {
+  "event_date": "2017-02-19",
+  "weekday": "日",
+  "title": "Stray Dogs",
+  "open_time": null,
+  "start_time": null,
+  "price_adv": null,
+  "price_door": null,
+  "price_note": null,
+  "performers": [
+   "Blue Belle",
+   "Hello Hillbilly",
+   "Green Perch"
+  ],
+  "notes": null,
+  "source_snapshot_url": "https://ameblo.jp/oto4go/entry-12334354814.html",
+  "source_snapshot_timestamp": null,
+  "source_era": "x",
+  "date_confidence": "confirmed",
+  "x_official": false,
+  "x_posts": [
+   "https://ameblo.jp/oto4go/entry-12334354814.html"
+  ],
+  "src_kinds": [
+   "出演者のブログ"
   ]
  },
  {
@@ -4552,6 +4744,32 @@
   ]
  },
  {
+  "event_date": "2017-07-30",
+  "weekday": "日",
+  "title": "HOMEGAME",
+  "open_time": null,
+  "start_time": null,
+  "price_adv": null,
+  "price_door": null,
+  "price_note": null,
+  "performers": [
+   "カモメカモネ",
+   "体温"
+  ],
+  "notes": null,
+  "source_snapshot_url": "https://ameblo.jp/oto4go/entry-12336936144.html",
+  "source_snapshot_timestamp": null,
+  "source_era": "x",
+  "date_confidence": "confirmed",
+  "x_official": false,
+  "x_posts": [
+   "https://ameblo.jp/oto4go/entry-12336936144.html"
+  ],
+  "src_kinds": [
+   "出演者のブログ"
+  ]
+ },
+ {
   "event_date": "2017-07-31",
   "weekday": "月",
   "title": "MUSIC A HERO × HOME GAME",
@@ -4610,6 +4828,20 @@
   ]
  },
  {
+  "event_date": "2017-09-10",
+  "performers": [
+   "QB and planets"
+  ],
+  "x_fill": true,
+  "x_official": false,
+  "x_posts": [
+   "https://www.ragnet.co.jp/qb-and-planets"
+  ],
+  "src_kinds": [
+   "ウェブのページ"
+  ]
+ },
+ {
   "event_date": "2017-09-23",
   "weekday": "土",
   "title": "壱劇必殺",
@@ -4619,7 +4851,25 @@
   "price_door": null,
   "price_note": null,
   "performers": [
-   "the livingwill"
+   "the livingwill",
+   "森琢弥",
+   "西尾",
+   "忍者",
+   "ケンシ",
+   "フジイユウキ",
+   "大ちゃん",
+   "オチアイ",
+   "ゆうちょん",
+   "カモニク",
+   "イマイズミケイゴ",
+   "せにゃ",
+   "小野優樹",
+   "榊原宙生",
+   "おーの",
+   "東成美",
+   "佐藤守晃",
+   "ふくじわゆきち",
+   "コウスケ"
   ],
   "notes": null,
   "source_snapshot_url": "https://ameblo.jp/heliopause-heliopause/entry-12306659178.html",
@@ -4628,7 +4878,8 @@
   "date_confidence": "confirmed",
   "x_official": false,
   "x_posts": [
-   "https://ameblo.jp/heliopause-heliopause/entry-12306659178.html"
+   "https://ameblo.jp/heliopause-heliopause/entry-12306659178.html",
+   "https://ameblo.jp/oto4go/entry-12341230046.html"
   ],
   "src_kinds": [
    "出演者のブログ"
@@ -4636,21 +4887,10 @@
  },
  {
   "event_date": "2017-09-30",
-  "weekday": "土",
-  "title": null,
-  "open_time": null,
-  "start_time": null,
-  "price_adv": null,
-  "price_door": null,
-  "price_note": null,
   "performers": [
    "アラウンドザ天竺"
   ],
-  "notes": null,
-  "source_snapshot_url": "https://www.youtube.com/watch?v=U402pMi909w",
-  "source_snapshot_timestamp": null,
-  "source_era": "x",
-  "date_confidence": "confirmed",
+  "x_fill": true,
   "x_official": false,
   "x_posts": [
    "https://www.youtube.com/watch?v=U402pMi909w"
@@ -4669,7 +4909,8 @@
   "price_door": null,
   "price_note": null,
   "performers": [
-   "LASTGASP"
+   "LASTGASP",
+   "The 3 minutes"
   ],
   "notes": null,
   "source_snapshot_url": "https://www.livefans.jp/songs/473975",
@@ -4678,10 +4919,12 @@
   "date_confidence": "confirmed",
   "x_official": false,
   "x_posts": [
-   "https://www.livefans.jp/songs/473975"
+   "https://www.livefans.jp/songs/473975",
+   "https://ja.wikipedia.org/wiki/The_3_minutes"
   ],
   "src_kinds": [
-   "告知サイト"
+   "告知サイト",
+   "ウェブのページ"
   ]
  },
  {
@@ -4712,23 +4955,39 @@
   ]
  },
  {
-  "event_date": "2017-12-17",
+  "event_date": "2017-12-10",
   "weekday": "日",
-  "title": "傘×響宴",
+  "title": "Waking Dog day2",
   "open_time": null,
   "start_time": null,
   "price_adv": null,
   "price_door": null,
   "price_note": null,
   "performers": [
-   "ゼローネ",
-   "オールウェイズサンディ"
+   "体温",
+   "The Blind Potato",
+   "空騒ぎメランコリニスタ"
   ],
   "notes": null,
   "source_snapshot_url": "https://ameblo.jp/oto4go/entry-12341246868.html",
   "source_snapshot_timestamp": null,
   "source_era": "x",
   "date_confidence": "confirmed",
+  "x_official": false,
+  "x_posts": [
+   "https://ameblo.jp/oto4go/entry-12341246868.html"
+  ],
+  "src_kinds": [
+   "出演者のブログ"
+  ]
+ },
+ {
+  "event_date": "2017-12-17",
+  "performers": [
+   "ゼローネ",
+   "オールウェイズサンディ"
+  ],
+  "x_fill": true,
   "x_official": false,
   "x_posts": [
    "https://ameblo.jp/oto4go/entry-12341246868.html"
@@ -5025,7 +5284,8 @@
   "price_door": null,
   "price_note": null,
   "performers": [
-   "HEADLAMP"
+   "HEADLAMP",
+   "THREEOUT"
   ],
   "notes": null,
   "source_snapshot_url": "https://www.livefans.jp/events/977458",
@@ -5034,10 +5294,26 @@
   "date_confidence": "confirmed",
   "x_official": false,
   "x_posts": [
-   "https://www.livefans.jp/events/977458"
+   "https://www.livefans.jp/events/977458",
+   "https://note.com/imochan_/n/n47db97c0ca3a?magazine_key=mfd9bc279dd90"
   ],
   "src_kinds": [
-   "告知サイト"
+   "告知サイト",
+   "出演者のブログ"
+  ]
+ },
+ {
+  "event_date": "2018-07-14",
+  "performers": [
+   "The 3 minutes"
+  ],
+  "x_fill": true,
+  "x_official": false,
+  "x_posts": [
+   "https://ja.wikipedia.org/wiki/The_3_minutes"
+  ],
+  "src_kinds": [
+   "ウェブのページ"
   ]
  },
  {
@@ -5323,62 +5599,6 @@
   ]
  },
  {
-  "event_date": "2018-08-19",
-  "weekday": "日",
-  "title": "僕らのサイダー計画vol.3 ~復活祭~",
-  "open_time": null,
-  "start_time": null,
-  "price_adv": null,
-  "price_door": null,
-  "price_note": null,
-  "performers": [
-   "山田あさひ"
-  ],
-  "notes": null,
-  "source_snapshot_url": "https://x.com/Asahi_dayo_sing/status/1025033015854948353",
-  "source_snapshot_timestamp": null,
-  "source_era": "x",
-  "date_confidence": "confirmed",
-  "x_official": false,
-  "x_posts": [
-   "https://x.com/Asahi_dayo_sing/status/1025033015854948353",
-   "https://x.com/green_perch/status/1025234115920969729"
-  ]
- },
- {
-  "event_date": "2018-08-20",
-  "weekday": "月",
-  "title": null,
-  "open_time": null,
-  "start_time": null,
-  "price_adv": null,
-  "price_door": null,
-  "price_note": null,
-  "performers": [
-   "asagaeri",
-   "The Shiawase",
-   "monopolii",
-   "レイラ",
-   "ヨルトエ",
-   "諭吉佳作",
-   "men",
-   "アンナ",
-   "Mez-zo-forute"
-  ],
-  "notes": null,
-  "source_snapshot_url": "https://x.com/MForute/status/1024966371564642305",
-  "source_snapshot_timestamp": null,
-  "source_era": "x",
-  "date_confidence": "confirmed",
-  "x_official": false,
-  "x_posts": [
-   "https://x.com/MForute/status/1024966371564642305",
-   "https://x.com/musicacc_1004/status/1024669090307141632",
-   "https://x.com/MForute/status/1025388863760388096",
-   "https://x.com/theshiawase/status/1026115181724618752"
-  ]
- },
- {
   "event_date": "2018-08-21",
   "weekday": "火",
   "title": null,
@@ -5574,6 +5794,87 @@
   ]
  },
  {
+  "event_date": "2018-10-14",
+  "weekday": "日",
+  "title": "プルーストpresents『菓子パンと日々』",
+  "open_time": null,
+  "start_time": null,
+  "price_adv": null,
+  "price_door": null,
+  "price_note": null,
+  "performers": [
+   "プルースト",
+   "カモメカモネ",
+   "jammin the panda",
+   "しゅが（檸檬をかじる彼女）"
+  ],
+  "notes": null,
+  "source_snapshot_url": "https://ameblo.jp/oto4go/entry-12438803910.html",
+  "source_snapshot_timestamp": null,
+  "source_era": "x",
+  "date_confidence": "confirmed",
+  "x_official": false,
+  "x_posts": [
+   "https://ameblo.jp/oto4go/entry-12438803910.html"
+  ],
+  "src_kinds": [
+   "出演者のブログ"
+  ]
+ },
+ {
+  "event_date": "2018-10-27",
+  "weekday": "土",
+  "title": "ノーリプライpresents『ノーリプ祭』",
+  "open_time": null,
+  "start_time": null,
+  "price_adv": null,
+  "price_door": null,
+  "price_note": null,
+  "performers": [
+   "ノーリプライ",
+   "Green Perch",
+   "an Clover"
+  ],
+  "notes": null,
+  "source_snapshot_url": "https://ameblo.jp/oto4go/entry-12438803910.html",
+  "source_snapshot_timestamp": null,
+  "source_era": "x",
+  "date_confidence": "confirmed",
+  "x_official": false,
+  "x_posts": [
+   "https://ameblo.jp/oto4go/entry-12438803910.html"
+  ],
+  "src_kinds": [
+   "出演者のブログ"
+  ]
+ },
+ {
+  "event_date": "2018-10-28",
+  "weekday": "日",
+  "title": "Hello→",
+  "open_time": null,
+  "start_time": null,
+  "price_adv": null,
+  "price_door": null,
+  "price_note": null,
+  "performers": [
+   "カモメカモネ",
+   "輝輝輝"
+  ],
+  "notes": null,
+  "source_snapshot_url": "https://ameblo.jp/oto4go/entry-12438803910.html",
+  "source_snapshot_timestamp": null,
+  "source_era": "x",
+  "date_confidence": "confirmed",
+  "x_official": false,
+  "x_posts": [
+   "https://ameblo.jp/oto4go/entry-12438803910.html"
+  ],
+  "src_kinds": [
+   "出演者のブログ"
+  ]
+ },
+ {
   "event_date": "2018-11-10",
   "weekday": "土",
   "title": "Shinonome Circuit 2018",
@@ -5624,6 +5925,35 @@
   ],
   "src_kinds": [
    "告知サイト"
+  ]
+ },
+ {
+  "event_date": "2018-11-18",
+  "weekday": "日",
+  "title": "カモメカモネ×空騒ぎメランコリニスタ 新栄SiX-DOG 13th Anniversary",
+  "open_time": null,
+  "start_time": null,
+  "price_adv": null,
+  "price_door": null,
+  "price_note": null,
+  "performers": [
+   "CLAYWORKS",
+   "Three Sandpers",
+   "空騒ぎメランコリニスタ",
+   "カモメカモネ",
+   "トリプルサンダークラッシャー"
+  ],
+  "notes": null,
+  "source_snapshot_url": "https://ameblo.jp/oto4go/entry-12458792094.html",
+  "source_snapshot_timestamp": null,
+  "source_era": "x",
+  "date_confidence": "confirmed",
+  "x_official": false,
+  "x_posts": [
+   "https://ameblo.jp/oto4go/entry-12458792094.html"
+  ],
+  "src_kinds": [
+   "出演者のブログ"
   ]
  },
  {
@@ -5798,7 +6128,10 @@
    "Kids Return",
    "アシュラシンドローム",
    "She, in the haze",
-   "The Chorizo Vibes"
+   "The Chorizo Vibes",
+   "OATHS",
+   "アラウンドザ天竺",
+   "SCUMGAMES"
   ],
   "notes": null,
   "source_snapshot_url": "http://www.livefans.jp/search/artist/107108/page:3?&year=before&setlist=1&sort=e1",
@@ -5809,10 +6142,12 @@
   "x_posts": [
    "http://www.livefans.jp/search/artist/107108/page:3?&year=before&setlist=1&sort=e1",
    "https://gekirock.com/news/2019/01/derarockfes_2019_timetable.php",
-   "https://stg.ainy.jp/artists/kids-return/live/2019"
+   "https://stg.ainy.jp/artists/kids-return/live/2019",
+   "http://ja.wikipedia.org/wiki/でらロックフェスティバル"
   ],
   "src_kinds": [
-   "告知サイト"
+   "告知サイト",
+   "ウェブのページ"
   ]
  },
  {
@@ -5828,7 +6163,11 @@
    "Left",
    "Slimcat",
    "CoolRunnings",
-   "POETASTER"
+   "POETASTER",
+   "TRANS LUCENT LADY",
+   "HONEBONE",
+   "GIRLFRIEND",
+   "SUNs"
   ],
   "notes": null,
   "source_snapshot_url": "http://spice.eplus.jp/articles/223754/amp",
@@ -5840,10 +6179,12 @@
    "http://spice.eplus.jp/articles/223754/amp",
    "https://gekirock.com/news/2019/01/derarockfes_2019_timetable.php",
    "https://stg.ainy.jp/artists/left/live/2019",
-   "https://stg.ainy.jp/artists/poetaster/live/2019"
+   "https://stg.ainy.jp/artists/poetaster/live/2019",
+   "http://ja.wikipedia.org/wiki/でらロックフェスティバル"
   ],
   "src_kinds": [
-   "告知サイト"
+   "告知サイト",
+   "ウェブのページ"
   ]
  }
 ]

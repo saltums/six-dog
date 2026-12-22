@@ -615,12 +615,18 @@ ${label}`)) return;
         <div id="changelog"><p class="note">読み込んでいます…</p></div>
       </section>`;
   }
+  // X やほかのページから出演者だけを補う分(data/events-x.json の x_fill)。出演者が空のままの日にだけ当てる
+  let xFill = new Map();
+  const withFill = list => list.map(ev => {
+    const x = xFill.get(ev.event_date);
+    return x && !(ev.performers || []).length ? Object.assign({}, ev, { performers: x.performers, x_fill: true, x_official: x.x_official, x_posts: x.x_posts, src_kinds: x.src_kinds }) : ev;
+  });
   // ---------- 管理(投稿の削除) ----------
   const Ad = window.SixDogAdmin;
   let admData = null;
   async function refreshData() {
     const overrides = Ed ? await Ed.fetchOverridesPublic().catch(() => ({})) : {};
-    rawList = Ed ? Ed.applyOverrides(baseList, overrides) : baseList;
+    rawList = withFill(Ed ? Ed.applyOverrides(baseList, overrides) : baseList);
     await Promise.all([Vd && Vd.loadVideoIndex(), Lk && Lk.loadLinkIndex(), Tw && Tw.loadTweetIndex(), Hy && Hy.loadHypeIndex(), Em && Em.loadEmoiIndex()].map(x => Promise.resolve(x).catch(() => null)));
     build();
   }
@@ -2147,19 +2153,19 @@ ${label}`)) return;
       return;
     }
     // X のポストやほかのページから補った公演(data/events-x.json)を重ねる。公式サイトの記録がある日は、出演者が空のときだけ補う
+    // 出演者だけを補う分(x_fill)は、みんなの修正を重ねたあとで、出演者が空のままの日にだけ当てる
     const xs = await fetch("data/events-x.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : []).catch(() => []);
+    xFill = new Map();
     if (Array.isArray(xs) && xs.length) {
-      const at = new Map(base.map((ev, i) => [ev.event_date, i]));
+      const known = new Set(base.map(ev => ev.event_date));
       xs.forEach(x => {
-        const i = at.get(x.event_date);
-        if (i == null) { if (!x.x_fill) base.push(x); return; }
-        const ev = base[i];
-        if (x.x_fill && !(ev.performers || []).length) base[i] = Object.assign({}, ev, { performers: x.performers, x_fill: true, x_official: x.x_official, x_posts: x.x_posts });
+        if (x.x_fill) xFill.set(x.event_date, x);
+        else if (!known.has(x.event_date)) base.push(x);
       });
     }
     const overrides = Ed ? await Ed.fetchOverridesPublic().catch(() => ({})) : {};
     baseList = base;
-    rawList = Ed ? Ed.applyOverrides(base, overrides) : base;
+    rawList = withFill(Ed ? Ed.applyOverrides(base, overrides) : base);
     await Promise.all([
       Vd && Vd.loadVideoIndex(), Lk && Lk.loadLinkIndex(), Tw && Tw.loadTweetIndex(),
       Hy && Hy.loadHypeIndex(), Em && Em.loadEmoiIndex(),
