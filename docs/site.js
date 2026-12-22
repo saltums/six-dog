@@ -200,8 +200,8 @@
     const kinds = (raw.src_kinds || []).map(k => k === "X のポスト" ? xwho : k);
     const who = kinds.length ? [...new Set(kinds)].join("・") : xwho;
     const lead = raw.source_era === "x"
-      ? `この公演は公式サイトの記録が残っていないため、${who}から補いました。公演名・出演者に抜けや読み違いがあるかもしれません。`
-      : `出演者は、公式サイトの記録に無かったため、${who}から補いました。`;
+      ? `この公演は、公式サイトの保存から読み取った記録に無かったため、${who}から補いました。公演名・出演者に抜けや読み違いがあるかもしれません。`
+      : `出演者は、公式サイトの保存から読み取った記録に無かったため、${who}から補いました。`;
     const links = posts.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer nofollow">出典${i + 1}</a>`).join(" ・ ");
     return `<p class="caution">${lead}<br>出典: ${links}</p>`;
   }
