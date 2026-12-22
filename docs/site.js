@@ -191,6 +191,18 @@
   }
   let lastYM = null;
 
+  // X のポストから補った公演・出演者には、そのことと出典のポストを出す(本文や投稿者名は載せず、リンクだけ)
+  function xNote(raw) {
+    const posts = raw.x_posts || [];
+    if (!posts.length || !(raw.source_era === "x" || raw.x_fill)) return "";
+    const who = raw.x_official ? (posts.length > 1 ? "お店(@shinsakae6dog)の告知などのポスト" : "お店(@shinsakae6dog)の告知") : "出演者・来場者のポスト";
+    const lead = raw.source_era === "x"
+      ? `この公演は公式サイトの記録が残っていないため、X の${who}から補いました。公演名・出演者に抜けや読み違いがあるかもしれません。`
+      : `出演者は、公式サイトの記録に無かったため、X の${who}から補いました。`;
+    const links = posts.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer nofollow">ポスト${i + 1}</a>`).join(" ・ ");
+    return `<p class="caution">${lead}<br>出典: ${links}</p>`;
+  }
+
   function vEvent(d) {
     const ev = byDate.get(d);
     if (!ev) return vNoEvent(d);
@@ -212,6 +224,7 @@
         <button type="button" class="rbtn" data-r="e" aria-pressed="${emoid}"${emoid ? " disabled" : ""}>${ic("drop")}エモい <b class="num">${emoiOn(d)}</b></button>
         <span class="share-slot"></span>
       </div>
+      ${xNote(raw)}
       ${raw.date_confidence === "estimated" ? `<p class="caution">この日付の年・月は推定です。元のページに月の記載がなく、ページが保存された時期から推測しているため、実際の公演日と違う可能性があります。</p>` : ""}
       <dl class="kv"><dt>OPEN/START</dt><dd class="num">${esc(time)}</dd><dt>PRICE</dt><dd class="num">${esc(price)}</dd>${raw.notes ? `<dt>NOTE</dt><dd>${esc(raw.notes)}</dd>` : ""}</dl>
       <section class="sec">
@@ -2129,6 +2142,17 @@ ${label}`)) return;
     } catch (e) {
       view.innerHTML = `<p class="empty">公演データを読み込めませんでした。ページを再読み込みしてください。</p>`;
       return;
+    }
+    // X のポストから補った公演(data/events-x.json)を重ねる。公式サイトの記録がある日は、出演者が空のときだけ補う
+    const xs = await fetch("data/events-x.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : []).catch(() => []);
+    if (Array.isArray(xs) && xs.length) {
+      const at = new Map(base.map((ev, i) => [ev.event_date, i]));
+      xs.forEach(x => {
+        const i = at.get(x.event_date);
+        if (i == null) { if (!x.x_fill) base.push(x); return; }
+        const ev = base[i];
+        if (x.x_fill && !(ev.performers || []).length) base[i] = Object.assign({}, ev, { performers: x.performers, x_fill: true, x_official: x.x_official, x_posts: x.x_posts });
+      });
     }
     const overrides = Ed ? await Ed.fetchOverridesPublic().catch(() => ({})) : {};
     baseList = base;
