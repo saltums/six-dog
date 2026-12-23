@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SiX-DOG 3D</title>
+<meta name="description" content="名古屋・新栄にあったライブハウス SiX-DOG を3Dで歩けます。受付の本を押すと、公演記録の ARCHIVE が開きます。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SiX-DOG 3D">
+<meta property="og:description" content="名古屋・新栄にあったライブハウス SiX-DOG を3Dで歩けます。受付の本を押すと、公演記録の ARCHIVE が開きます。">
+<meta property="og:url" content="https://saltums.github.io/six-dog/real/">
+<meta property="og:image" content="https://saltums.github.io/six-dog/real/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Squada+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <style>
@@ -14,54 +23,12 @@
   #hud b{font-size:14px}
   #bar{position:fixed;left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom,0px));display:flex;gap:6px;justify-content:safe center;flex-wrap:nowrap;overflow-x:auto;padding:0 10px 2px;pointer-events:none;scrollbar-width:none}
   #bar::-webkit-scrollbar{display:none}
-  /* 受付のスケジュール帳（押すと開く、当時の出演表） */
-  #book{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.58);box-sizing:border-box;padding:max(12px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
-  #book[hidden]{display:none}
-  #book header,#book nav,#book .ms,#book .foot{flex:none}
-  #book .bk{width:min(620px,100%);max-height:100%;display:flex;flex-direction:column;background:#efe8d6;color:#1c1712;border-radius:5px 10px 10px 5px;border-left:14px solid #2a9898;box-shadow:0 18px 60px rgba(0,0,0,.6);overflow:hidden;font-family:"Zen Kaku Gothic New",sans-serif;font-size:14px}
-  #book header{display:flex;align-items:baseline;gap:10px;padding:13px 14px 8px 16px;border-bottom:2px solid #1c1712}
-  #book header b{font-family:"Squada One",Impact,sans-serif;font-size:25px;letter-spacing:.08em;font-weight:700}
-  #book header span{font-size:12px;color:#6b6152}
-  #book header button{margin-left:auto;font:inherit;font-size:24px;line-height:1;background:none;border:0;color:#1c1712;cursor:pointer;padding:2px 6px}
-  #book nav{display:flex;gap:4px;overflow-x:auto;padding:9px 12px 6px;scrollbar-width:thin}
-  #book nav button,#book .ms button{font:inherit;cursor:pointer;border:1px solid #b9ad94;background:#f8f3e8;color:#1c1712;border-radius:4px}
-  #book nav button{font-family:"Squada One",Impact,sans-serif;font-size:16px;padding:3px 9px;flex:none}
-  #book button[aria-pressed="true"]{background:#1c1712;color:#f8f3e8;border-color:#1c1712}
-  #book .ms{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:2px 12px 10px}
-  #book .ms button{padding:5px 0 4px;font-size:13px;line-height:1.25}
-  #book .ms button small{display:block;font-size:10px;color:#7a6f5d}
-  #book .ms button[aria-pressed="true"] small{color:#d8cfbb}
-  #book .ms button:disabled{opacity:.32;cursor:default}
-  #book ol{list-style:none;margin:0;padding:0 12px 10px;overflow-y:auto;min-height:0;flex:1}
-  #book li{display:grid;grid-template-columns:50px minmax(0,1fr) auto;column-gap:10px;align-items:start;padding:9px 4px;border-top:1px dashed #b9ad94}
-  #book li.on{background:rgba(0,0,0,.06)}
-  #book .bd{grid-row:1 / 3;font-family:"Squada One",Impact,sans-serif;font-size:25px;line-height:1;text-align:center;font-weight:700}
-  #book .bd small{display:block;font-family:"Zen Kaku Gothic New",sans-serif;font-size:11px;font-weight:500;color:#6b6152;margin-top:3px}
-  #book .bd.sat{color:#1f4f9a}#book .bd.sun{color:#b81c22}
-  #book .bt{font-weight:700;line-height:1.4;overflow-wrap:anywhere}
-  #book .bp{grid-column:2;font-size:12px;color:#4a4236;line-height:1.55;overflow-wrap:anywhere}
-  #book .ba{grid-column:3;grid-row:1 / 3;align-self:center;font:inherit;font-size:12px;padding:5px 11px;border-radius:999px;border:1px solid #1c1712;background:none;color:#1c1712;cursor:pointer;text-decoration:none;white-space:nowrap}
-  #book li.on .ba{background:#1c1712;color:#f8f3e8}
-  #book .empty{padding:22px 8px;color:#6b6152}
-  #book .sr{flex:none;padding:10px 12px 0}
-  #book .sr input{box-sizing:border-box;width:100%;font:inherit;font-size:16px;padding:7px 12px;border:1px solid #b9ad94;border-radius:999px;background:#f8f3e8;color:#1c1712}
-  #book .sr input:focus-visible{outline:2px solid #2a9898;outline-offset:1px}
-  #book .bk.q nav,#book .bk.q .ms{display:none}
-  #book .ch{flex:none;display:none;gap:4px;overflow-x:auto;padding:9px 12px 8px;scrollbar-width:thin}
-  #book .bk.q .ch{display:flex}
-  #book .ch button{flex:none;font:inherit;font-size:12px;padding:4px 10px;border:1px solid #b9ad94;background:#f8f3e8;color:#1c1712;border-radius:999px;cursor:pointer;white-space:nowrap}
-  #book .ch button small{color:#7a6f5d;margin-left:4px}
-  #book .ch button[aria-pressed="true"]{background:#1c1712;color:#f8f3e8;border-color:#1c1712}
-  #book .ch button[aria-pressed="true"] small{color:#d8cfbb}
-  #book .bk.q li{grid-template-columns:62px minmax(0,1fr) auto}
-  #book .bd.s{font-size:19px}
-  #book .bd.s small{font-size:10px}
-  #book .bp mark{background:#ffd76a;color:inherit;padding:0 2px;border-radius:2px}
-  #book li.sum{display:block;padding:8px 4px 7px;border-top:0;font-size:12px;color:#4a4236;line-height:1.6}
-  #book li.sum b{font-size:14px;color:#1c1712}
-  #book .foot{font-size:11px;color:#6b6152;padding:6px 16px 9px;border-top:1px solid #d6ccb6}
-  #book button:focus-visible,#book a:focus-visible{outline:2px solid #2a9898;outline-offset:2px}
-  @media (max-width:520px){#book .ms{grid-template-columns:repeat(4,1fr)}#book li{grid-template-columns:42px minmax(0,1fr)}#book .ba{grid-row:auto;grid-column:2;justify-self:start;margin-top:5px}}
+  /* 受付の本を押すと重なって開く、ARCHIVE のページ */
+  #arc{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;background:#111414}
+  #arc[hidden]{display:none}
+  #arc button{flex:none;align-self:flex-start;font:inherit;font-size:14px;font-weight:700;color:#fff;background:none;border:0;cursor:pointer;min-height:44px;padding:calc(env(safe-area-inset-top,0px) + 8px) 18px 8px max(16px,env(safe-area-inset-left,0px))}
+  #arc button:focus-visible{outline:2px solid #ffc857;outline-offset:-4px}
+  #arc iframe{flex:1;min-height:0;width:100%;border:0;background:#fff}
   #bar > *{pointer-events:auto;flex:none;white-space:nowrap}
   #bar button{font:inherit;font-size:13px;color:#e9e7df;background:rgba(10,12,18,.72);border:1px solid rgba(233,231,223,.25);border-radius:999px;padding:8px 13px;cursor:pointer}
   #bar a{font-size:13px;color:#e9e7df;background:rgba(10,12,18,.72);border:1px solid rgba(233,231,223,.25);border-radius:999px;padding:8px 13px;text-decoration:none}
@@ -119,12 +86,14 @@
   <button id="enter" type="button" hidden>階段を降りる</button>
   <button id="enterMute" type="button" hidden>音を出さずに入る</button>
 </div>
-<div id="hud" hidden><b>SiX-DOG</b><br><span id="fps"></span><div id="tip" style="color:#ffc857;font-weight:700"></div><div id="now"></div></div>
+<div id="hud" hidden><b>SiX-DOG</b><br><span id="fps" hidden></span><div id="tip" style="color:#ffc857;font-weight:700"></div><div id="now"></div></div>
 <div id="voices" aria-hidden="true"></div>
 <div id="joy" hidden><i></i></div>
 <div id="how" hidden></div>
-<div id="book" hidden role="dialog" aria-modal="true" aria-labelledby="bkT"><div class="bk"><header><b id="bkT">SCHEDULE</b><span id="bkS"></span><button type="button" id="bkX" aria-label="閉じる">×</button></header><div class="sr"><input id="bkQ" type="search" placeholder="出演者で探す（* と ? が使えます）" autocomplete="off" enterkeyhint="search" aria-label="出演者で探す。* は何文字でも、? は1文字"></div><div class="ch" id="bkC" role="group" aria-label="当たった出演者"></div><nav id="bkY" aria-label="年"></nav><div class="ms" id="bkM" role="group" aria-label="月"></div><ol id="bkL"></ol><div class="foot" id="bkF"></div></div></div>
+<div id="arc" hidden role="dialog" aria-modal="true" aria-label="SiX-DOG ARCHIVE"><button type="button" id="arcX">× 3Dに戻る</button><iframe title="SiX-DOG ARCHIVE" data-src="../index.html"></iframe></div>
 <div id="bar" hidden><a id="back" href="../#venue">× 出る</a><button data-i="5" class="on">入口</button><button data-i="7">階段の下</button><button data-i="6">受付</button><button data-i="0">柵の前</button><button data-i="1">PA卓の横</button><button data-i="8">楽屋</button><button data-i="2">ホールの入口</button><button data-i="3">ステージの上</button><button data-i="4">ドリンク</button><button id="snd" aria-pressed="false">音 OFF</button><button id="q">画質: 高</button></div>
+<script>/* 作品集から来た人(?from=works)は、「× 出る」で作品集へ戻す */
+if (new URLSearchParams(location.search).get("from") === "works") document.getElementById("back").href = "https://saltums.github.io/";</script>
 <script src="../supabase-config.js"></script>
 <script type="module">
 /* 試作: 「柵の前からステージを見る」1か所だけを、最新の three.js と写真ベースの素材(Poly Haven, CC0)で作り直したもの。
@@ -140,7 +109,7 @@ import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
 const $ = s => document.querySelector(s);
-const bookObj = new THREE.Group();   // 受付のスケジュール帳（押すと開く）
+const bookObj = new THREE.Group();   // 受付の本（押すと開く）
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
 renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.25));
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
@@ -584,9 +553,9 @@ picto(11.35, 7.1, { h: 1.62, ry: Math.PI + 0.25, raise: 0 }); picto(8.95, 6.9, {
   rbox(0.36, 0.05, 1.3, woodC, 10.9, 1.0, 5.25, 0.01); rbox(0.16, 0.014, 0.12, std(0x2f5fb8, 0.5), 10.86, 1.032, 5.05, 0.004); rbox(0.07, 0.03, 0.15, std(0xe8e2d0, 0.9), 10.84, 1.04, 5.42, 0.004); rbox(0.07, 0.02, 0.15, std(0xd8c23a, 0.9), 10.88, 1.035, 5.6, 0.004);
   sign(0.21, 0.297, 10.934, 1.5, 4.42, -Math.PI / 2, (g, w, h) => { g.fillStyle = "#e4e0d4"; g.fillRect(0, 0, w, h); g.fillStyle = "#1a1a1a"; g.font = "700 26px sans-serif"; g.textAlign = "left"; g.fillText("TIME TABLE", w * 0.08, h * 0.11); for (let i = 0; i < 8; i++) { g.fillRect(w * 0.08, h * (0.2 + i * 0.085), w * 0.16, h * 0.03); g.fillRect(w * 0.3, h * (0.2 + i * 0.085), w * (0.25 + ((i * 41) % 35) / 100), h * 0.03); } }, 256, 360, true);
   picto(11.55, 5.25, { h: 1.66, ry: Math.PI / 2, lean: 0, raise: 0, mat: PICTO[1] });
-scene.add(bookObj);   // 受付のスケジュール帳（押すと開く）
+scene.add(bookObj);   // 受付の本（押すと開く）
 { const bkTex = canvasTex(512, 380, (g, w, h) => { g.fillStyle = "#163c3c"; g.fillRect(0, 0, w, h); g.strokeStyle = "#d9b860"; g.lineWidth = 6; g.strokeRect(22, 22, w - 44, h - 44);
-    g.fillStyle = "#e9d38a"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = '700 74px "Squada One", Impact, sans-serif'; g.fillText("SCHEDULE", w / 2, h * .42); g.font = '700 34px "Zen Kaku Gothic New", sans-serif'; g.fillText("スケジュール帳", w / 2, h * .66); });
+    g.fillStyle = "#e9d38a"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = '700 74px "Squada One", Impact, sans-serif'; g.fillText("ARCHIVE", w / 2, h * .42); g.font = '700 34px "Zen Kaku Gothic New", sans-serif'; g.fillText("公演の記録", w / 2, h * .66); });
   const cover = new THREE.MeshStandardMaterial({ map: bkTex, roughness: .55, envMapIntensity: .5, emissive: 0xffffff, emissiveMap: bkTex, emissiveIntensity: .18 }), side = new THREE.MeshStandardMaterial({ color: 0xece4cf, roughness: .9 }), spine = new THREE.MeshStandardMaterial({ color: 0x0f2a2a, roughness: .6 });
   const b = new THREE.Mesh(new THREE.BoxGeometry(.23, .06, .3), [side, spine, cover, side, side, side]); b.position.set(10.85, 1.025 + .03, 4.83); b.rotation.y = -.1; b.castShadow = true; b.receiveShadow = true; bookObj.add(b);
   const tag = new THREE.Mesh(new THREE.PlaneGeometry(.17, .085), new THREE.MeshBasicMaterial({ map: canvasTex(340, 170, (g, w, h) => { g.fillStyle = "#f6f1e4"; g.fillRect(0, 0, w, h); g.strokeStyle = "#1c1712"; g.lineWidth = 4; g.strokeRect(4, 4, w - 8, h - 8); g.fillStyle = "#1c1712"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = '700 34px "Zen Kaku Gothic New", sans-serif'; g.fillText("出演表", w / 2, h * .36); g.font = '500 24px "Zen Kaku Gothic New", sans-serif'; g.fillText("ご自由にどうぞ", w / 2, h * .7); }), toneMapped: false, color: new THREE.Color(.85, .85, .85) }));
@@ -601,10 +570,10 @@ scene.add(bookObj);   // 受付のスケジュール帳（押すと開く）
     const mark = add2(new THREE.Sprite(new THREE.SpriteMaterial({ map: markT, transparent: true, depthWrite: false, toneMapped: false })));
     mark.scale.set(.15, .19, 1); mark.position.set(P.x, P.y + .3, P.z); mark.renderOrder = 5;
     const tagT = canvasTex(640, 150, (g, w, h) => { g.fillStyle = "rgba(20,14,10,.86)"; g.beginPath(); g.roundRect(6, 6, w - 12, h - 12, 58); g.fill(); g.strokeStyle = "#ffc857"; g.lineWidth = 6; g.stroke();
-      g.fillStyle = "#fff3d6"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = '700 54px "Zen Kaku Gothic New", sans-serif'; g.fillText("スケジュール帳を開く", w / 2, h / 2 + 2); });
+      g.fillStyle = "#fff3d6"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = '700 54px "Zen Kaku Gothic New", sans-serif'; g.fillText("ARCHIVEを開く", w / 2, h / 2 + 2); });
     const tagS = add2(new THREE.Sprite(new THREE.SpriteMaterial({ map: tagT, transparent: true, depthWrite: false, depthTest: false, toneMapped: false, opacity: 0 })));
     tagS.scale.set(.56, .13, 1); tagS.position.set(P.x, P.y + .52, P.z); tagS.renderOrder = 6; tagS.visible = false;
-    document.fonts.load('700 54px "Zen Kaku Gothic New"', "スケジュール帳を開く").then(() => { tagT.image.getContext("2d"); const g = tagT.image.getContext("2d"); g.clearRect(0, 0, 640, 150); g.fillStyle = "rgba(20,14,10,.86)"; g.beginPath(); g.roundRect(6, 6, 628, 138, 58); g.fill(); g.strokeStyle = "#ffc857"; g.lineWidth = 6; g.stroke(); g.fillStyle = "#fff3d6"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = '700 54px "Zen Kaku Gothic New", sans-serif'; g.fillText("スケジュール帳を開く", 320, 77); tagT.needsUpdate = true; }).catch(() => {});
+    document.fonts.load('700 54px "Zen Kaku Gothic New"', "ARCHIVEを開く").then(() => { tagT.image.getContext("2d"); const g = tagT.image.getContext("2d"); g.clearRect(0, 0, 640, 150); g.fillStyle = "rgba(20,14,10,.86)"; g.beginPath(); g.roundRect(6, 6, 628, 138, 58); g.fill(); g.strokeStyle = "#ffc857"; g.lineWidth = 6; g.stroke(); g.fillStyle = "#fff3d6"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = '700 54px "Zen Kaku Gothic New", sans-serif'; g.fillText("ARCHIVEを開く", 320, 77); tagT.needsUpdate = true; }).catch(() => {});
     bookObj.userData.fx = { halo, mark, tag: tagS, cover: b.material[2], y: P.y, k: 0 }; }
 }
   // 明かり: 裸電球(ロビー、受付の中、階段)と、地上から差す光
@@ -657,62 +626,15 @@ cv.addEventListener("pointermove", e => {
   if (!drag || e.pointerId !== drag.id) return; yaw = drag.yaw + (e.clientX - drag.x) * 0.004; pitch = Math.max(-0.8, Math.min(0.6, drag.pitch + (e.clientY - drag.y) * 0.004)); });
 addEventListener("keydown", e => { if (bookOpen()) { if (e.key === "Escape") closeBook(); return; } if (/^(Arrow|Key[WASD])/.test(e.code)) { keys.add(e.code); walkTo = null; e.preventDefault(); } });
 addEventListener("keyup", e => keys.delete(e.code)); addEventListener("blur", () => keys.clear());
-/* ---- 受付のスケジュール帳: 押すと、当時の出演表（年→月→日）が開く ---- */
-const BOOK = { ev: [], y: null, m: null,
-  act: e => `<a class="ba" href="../#event-${e.d}" target="_blank" rel="noopener">記録</a>`,
-  onAct: null,
-  start: () => { const t = new Date(), md = String(t.getMonth() + 1).padStart(2, "0"); const hit = [...BOOK.ev].reverse().find(e => e.d.slice(5, 7) === md); return (hit || BOOK.ev[BOOK.ev.length - 1] || { d: "2014-08-01" }).d; },
-  isOn: () => false,
-  venue: () => "SiX-DOG",
-  foot: n => `サイトのスケジュールと同じ ${n.toLocaleString()} 公演。「記録」で、その夜のページ（思い出の投稿や動画）が開きます`,
-};
-const bookEl = $("#book"), bookOpen = () => !bookEl.hidden, bkEsc = x => String(x ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const BK_WD = "日月火水木金土";
-const bookRay = new THREE.Raycaster(), hitsBook = (cx, cy) => { bookRay.setFromCamera(new THREE.Vector2(cx / innerWidth * 2 - 1, -(cy / innerHeight) * 2 + 1), camera); const h = bookRay.intersectObject(bookObj, true)[0]; return !!h && h.distance < 6; };   // スマホで左下を押しても、帳面ならスティックにしない
-// 出演者で探す: * は何文字でも、? は1文字。記号がなければ名前の一部で当てる。全角半角・大文字小文字・ひらがなカタカナは区別しない
-const bkNorm = x => String(x ?? "").normalize("NFKC").toLowerCase().replace(/[\u30a1-\u30f6]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60)).replace(/\s+/g, " ").trim();
-function bkMatcher(q) { q = bkNorm(q).replace(/\*+/g, "*"); if (!q || q === "*") return null;
-  const body = [...q].map(c => c === "*" ? ".*" : c === "?" ? "." : c.replace(/[.+^${}()|[\]\\]/g, "\\$&")).join(""), re = new RegExp(/[*?]/.test(q) ? "^" + body + "$" : body);
-  return name => re.test(bkNorm(name)); }
-const bkFmt = d => d.slice(0, 4) + "." + d.slice(5, 7) + "." + d.slice(8, 10);
-function bookRender() { const ev = BOOK.ev, ys = [...new Set(ev.map(e => +e.d.slice(0, 4)))].sort((a, b) => a - b), q = $("#bkQ").value.trim(), hit = bkMatcher(q);
-  bookEl.querySelector(".bk").classList.toggle("q", !!hit);
-  if (!ys.length) { $("#bkY").innerHTML = ""; $("#bkM").innerHTML = ""; $("#bkC").innerHTML = ""; $("#bkL").innerHTML = '<li class="empty">記録を読み込んでいます…</li>'; return; }
-  let rows, head = "";
-  if (hit) {   // 探しているとき: 全部の年から、当たった出演者が出ていた夜を古い順に
-    const cnt = new Map(); rows = ev.filter(e => { let ok = false; (e.b || []).forEach(nm => { if (hit(nm)) { ok = true; cnt.set(nm, (cnt.get(nm) || 0) + 1); } }); return ok; });
-    if (BOOK.pick && !cnt.has(BOOK.pick)) BOOK.pick = null;
-    if (BOOK.pick) rows = rows.filter(e => e.b.includes(BOOK.pick));
-    const names = [...cnt].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "ja"));
-    $("#bkC").innerHTML = names.slice(0, 60).map(([nm, c]) => `<button type="button" data-n="${bkEsc(nm)}" aria-pressed="${nm === BOOK.pick}">${bkEsc(nm)}<small>${c}</small></button>`).join("");
-    $("#bkS").textContent = "出演者で探す";
-    if (rows.length) head = BOOK.pick
-      ? `<li class="sum"><b>${bkEsc(BOOK.pick)}</b>　${rows.length} 回<br>初めて ${bkFmt(rows[0].d)}${rows.length > 1 ? `　／　最後 ${bkFmt(rows[rows.length - 1].d)}` : ""}</li>`
-      : `<li class="sum">当たった出演者 <b>${names.length}</b> 組・<b>${rows.length}</b> 公演${names.length > 1 ? "。上の名前を押すと、その出演者だけに絞れます" : ""}</li>`;
-  } else {   // 年と月で見るとき
-    $("#bkC").innerHTML = ""; BOOK.pick = null;
-    if (!ys.includes(BOOK.y)) BOOK.y = ys[ys.length - 1];
-    const inY = ev.filter(e => +e.d.slice(0, 4) === BOOK.y), cnt = m => inY.filter(e => +e.d.slice(5, 7) === m).length;
-    if (!BOOK.m || !cnt(BOOK.m)) BOOK.m = [...Array(12)].map((_, i) => i + 1).find(m => cnt(m)) || 1;
-    $("#bkS").textContent = BOOK.venue(`${BOOK.y}-${String(BOOK.m).padStart(2, "0")}-01`) + "　" + ys[0] + "–" + ys[ys.length - 1];
-    $("#bkY").innerHTML = ys.map(y => `<button type="button" data-y="${y}" aria-pressed="${y === BOOK.y}">${y}</button>`).join("");
-    $("#bkM").innerHTML = [...Array(12)].map((_, i) => { const m = i + 1, c = cnt(m); return `<button type="button" data-m="${m}" aria-pressed="${m === BOOK.m}"${c ? "" : " disabled"}>${m}月<small>${c ? c + "本" : "-"}</small></button>`; }).join("");
-    rows = inY.filter(e => +e.d.slice(5, 7) === BOOK.m); }
-  $("#bkL").innerHTML = head + (rows.length ? rows.map((e, i) => { const wd = new Date(e.d + "T00:00:00").getDay(), sd = wd === 6 ? " sat" : wd === 0 ? " sun" : "";
-    const bd = hit ? `<span class="bd s${sd}">${+e.d.slice(5, 7)}/${+e.d.slice(8)}<small>${e.d.slice(0, 4)}（${BK_WD[wd]}）</small></span>` : `<span class="bd${sd}">${+e.d.slice(8)}<small>${BK_WD[wd]}</small></span>`;
-    return `<li class="${BOOK.isOn(e) ? "on" : ""}" data-i="${i}">${bd}<span class="bt">${bkEsc(e.t || "（公演名なし）")}</span>`
-      + `<span class="bp">${e.b && e.b.length ? e.b.map(nm => hit && hit(nm) ? `<mark>${bkEsc(nm)}</mark>` : bkEsc(nm)).join(" ／ ") : "出演 -"}${e.x ? `<br>${bkEsc(e.x)}` : ""}</span>${BOOK.act(e)}</li>`; }).join("")
-    : hit ? `<li class="empty">「${bkEsc(q)}」に当てはまる出演者は見つかりませんでした。* は何文字でも、? は1文字の代わりになります（例: *dog*、the*）</li>` : '<li class="empty">この月の記録はありません</li>');
-  $("#bkL").querySelectorAll("[data-d]").forEach(b => b.onclick = () => { const e = rows.find(r => r.d === b.dataset.d); if (e && BOOK.onAct) BOOK.onAct(b, e); });
-  $("#bkF").textContent = hit ? "* は何文字でも、? は1文字の代わり。記号なしなら名前の一部で探します（全角半角・カタカナひらがなは区別しません）" : BOOK.foot(ev.length); }
-$("#bkQ").addEventListener("input", () => { BOOK.pick = null; bookRender(); $("#bkL").scrollTop = 0; $("#bkC").scrollLeft = 0; });
-$("#bkQ").addEventListener("keydown", e => { if (e.key === "Escape" && e.target.value) { e.stopPropagation(); e.preventDefault(); e.target.value = ""; BOOK.pick = null; bookRender(); } else if (e.key === "Enter") e.target.blur(); });   // Esc: まず検索を消す（もう一度で閉じる）。Enter: スマホのキーボードを閉じる
-$("#bkC").addEventListener("click", e => { const b = e.target.closest("[data-n]"); if (!b) return; BOOK.pick = BOOK.pick === b.dataset.n ? null : b.dataset.n; bookRender(); $("#bkL").scrollTop = 0; });
-$("#bkY").addEventListener("click", e => { const b = e.target.closest("[data-y]"); if (!b) return; BOOK.y = +b.dataset.y; BOOK.m = null; bookRender(); $("#bkL").scrollTop = 0; });
-$("#bkM").addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (!b || b.disabled) return; BOOK.m = +b.dataset.m; bookRender(); $("#bkL").scrollTop = 0; });
-function openBook() { const d = BOOK.start(); BOOK.y = +d.slice(0, 4); BOOK.m = +d.slice(5, 7); bookEl.hidden = false; keys.clear(); walkTo = null; bookRender();
-  const on = $("#bkL li.on"); if (on) on.scrollIntoView({ block: "center" }); const y = $("#bkY [aria-pressed=true]"); if (y) y.scrollIntoView({ inline: "center", block: "nearest" }); $("#bkX").focus({ preventScroll: true }); }
-function closeBook() { bookEl.hidden = true; }
+/* ---- 受付の本: 押すと、ARCHIVE のページが重なって開く。閉じると、さっきの場所に戻る ---- */
+const arcEl = $("#arc"), bookOpen = () => !arcEl.hidden;
+const bookRay = new THREE.Raycaster(), hitsBook = (cx, cy) => { bookRay.setFromCamera(new THREE.Vector2(cx / innerWidth * 2 - 1, -(cy / innerHeight) * 2 + 1), camera); const h = bookRay.intersectObject(bookObj, true)[0]; return !!h && h.distance < 6; };   // スマホで左下を押しても、本ならスティックにしない
+function openBook() { keys.clear(); walkTo = null; const f = arcEl.querySelector("iframe"); if (!f.src) f.src = f.dataset.src; arcEl.hidden = false; $("#arcX").focus({ preventScroll: true });
+  if (!history.state || !history.state.arc) history.pushState({ arc: 1 }, ""); }   // スマホの「戻る」でも閉じられるように
+function closeBook() { arcEl.hidden = true; }
+$("#arcX").onclick = closeBook;
+addEventListener("popstate", () => { if (bookOpen() && !(history.state && history.state.arc)) closeBook(); });
+addEventListener("message", e => { if (e.origin !== location.origin || !e.data || e.source !== arcEl.querySelector("iframe").contentWindow) return; if (e.data.arc) closeBook(); });   // ARCHIVE の「中に入る」
 // 帳面の光と印と札（近づくと強く。開いているあいだは消す）
 function stepBook(t, dt) { const f = bookObj.userData.fx; if (!f) return; const want = !bookOpen() && nearBook() ? 1 : 0; f.k += (want - f.k) * Math.min(1, dt * 6);
   const br = .5 + .5 * Math.sin(t * 2.4), on = bookOpen() ? 0 : 1;
@@ -720,18 +642,10 @@ function stepBook(t, dt) { const f = bookObj.userData.fx; if (!f) return; const 
   f.mark.position.y = f.y + .3 + .035 * Math.sin(t * 3); f.mark.material.opacity = on * (.55 + .45 * f.k); f.mark.material.rotation = 0;
   f.tag.visible = f.k > .03; f.tag.material.opacity = f.k; f.tag.position.y = f.y + .52 + .02 * f.k; }
 cv.addEventListener("pointermove", e => { if (e.pointerType !== "mouse" || drag || bookOpen()) return; cv.style.cursor = hitsBook(e.clientX, e.clientY) ? "pointer" : ""; });   // パソコン: 帳面の上でカーソルが指の形に
-$("#bkX").onclick = closeBook; bookEl.addEventListener("click", e => { if (e.target === bookEl) closeBook(); });
-// サイトのスケジュールと同じ一覧: events.json に、みんなの修正・追加（Supabase の event_overrides）を重ねる
-const bookOverrides = () => { const S = window.SixDogSupabase; if (!S) return Promise.resolve([]); return fetch(S.rest("event_overrides") + "?select=*", { headers: { apikey: S.anonKey, Authorization: "Bearer " + S.anonKey } }).then(r => r.ok ? r.json() : []).catch(() => []); };
-Promise.all([fetch("../data/events.json", { cache: "no-cache" }).then(r => r.json()), bookOverrides()]).then(([base, rows]) => {
-  const ov = {}; rows.forEach(r => { const p = {}; ["title", "open_time", "start_time", "price_adv", "price_door", "performers"].forEach(f => { if (r[f] != null) p[f] = r[f]; }); ov[r.event_date] = p; });
-  const known = new Set(base.map(e => e.event_date)), list = base.map(e => ov[e.event_date] ? Object.assign({}, e, ov[e.event_date]) : e).concat(Object.keys(ov).filter(d => !known.has(d)).map(d => Object.assign({ event_date: d }, ov[d])));
-  BOOK.ev = list.filter(e => /^\d{4}-\d{2}-\d{2}$/.test(e.event_date || "")).map(e => ({ d: e.event_date, t: e.title || "", b: (e.performers || []).map(p => String(p).trim()).filter(p => p && p !== "etc."), x: [e.open_time && "OPEN " + e.open_time, e.start_time && "START " + e.start_time, e.price_adv && "前売 ¥" + Number(e.price_adv).toLocaleString()].filter(Boolean).join("　") })).sort((a, b) => a.d < b.d ? -1 : 1); if (bookOpen()) bookRender(); }).catch(() => { /* 読めなければ、帳面は空のまま */ });
-
 // 床を押した所へ歩く。床でない所(ステージの上なら客席、カウンターなら棚やサーバー)を押したら、その場の遊び
 const groundRay = new THREE.Raycaster(), groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), hitP = new THREE.Vector3();
 function tapAt(cx, cy) { groundRay.setFromCamera(new THREE.Vector2(cx / innerWidth * 2 - 1, -(cy / innerHeight) * 2 + 1), camera);
-  { const hb = groundRay.intersectObject(bookObj, true)[0]; if (hb && hb.distance < 6) { openBook(); return; } }   // 受付のスケジュール帳
+  { const hb = groundRay.intersectObject(bookObj, true)[0]; if (hb && hb.distance < 6) { openBook(); return; } }   // 受付の本
   if (onStage()) { throwPick(cx, cy); return; }
   const y0 = floorAt(EYE.x, EYE.z) || 0; groundPlane.constant = -y0; let h = groundRay.ray.intersectPlane(groundPlane, hitP);
   if (h) { const y1 = floorAt(hitP.x, hitP.z); if (y1 !== null && Math.abs(y1 - y0) > .01) { groundPlane.constant = -y1; h = groundRay.ray.intersectPlane(groundPlane, hitP) || h; } }   // 段の上や下を押したら、その床の高さで当て直す
@@ -755,7 +669,7 @@ function walkStep(dt) { if (move) return; let fx = 0, fz = 0;
 let walked = 0;
 // 歩いて近づいたら、行き先のボタンも合わせて切り替える
 function nearStop() { document.body.dataset.pos = EYE.x.toFixed(2) + "," + EYE.z.toFixed(2); let best = -1, bd = 1.6; STOPS.forEach((st, i) => { const d = Math.hypot(st.p[0] - EYE.x, st.p[2] - EYE.z); if (d < bd) { bd = d; best = i; } }); document.querySelectorAll("#bar [data-i]").forEach(b => b.classList.toggle("on", +b.dataset.i === best));
-  $("#tip").textContent = onStage() ? (thrown ? `投げたピック ${thrown} 枚` : "画面を軽く押すと、客席へピックを投げます") : atCounter() ? (barState.phase !== "idle" ? $("#tip").textContent : barState.drunk ? `飲んだビール ${barState.drunk} 杯` : "カウンターを軽く押すと、生ビールを頼めます") : nearBook() ? "光っているスケジュール帳を押すと、当時の出演表が見られます" : ""; }
+  $("#tip").textContent = onStage() ? (thrown ? `投げたピック ${thrown} 枚` : "画面を軽く押すと、客席へピックを投げます") : atCounter() ? (barState.phase !== "idle" ? $("#tip").textContent : barState.drunk ? `飲んだビール ${barState.drunk} 杯` : "カウンターを軽く押すと、生ビールを頼めます") : nearBook() ? "光っている本を押すと、公演記録の ARCHIVE が開きます" : ""; }
 // 行き先: 押すと、その場所へすっと移る
 let move = null;
 const go = i => { const st = STOPS[i]; move = { t0: performance.now(), from: EYE.clone(), to: new THREE.Vector3(...st.p), y0: yaw, y1: st.yaw + Math.round((yaw - st.yaw) / (Math.PI * 2)) * Math.PI * 2, p0: pitch, p1: st.pitch }; document.querySelectorAll("#bar [data-i]").forEach(b => b.classList.toggle("on", +b.dataset.i === i)); walkTo = null; at = i; };
@@ -932,7 +846,7 @@ const frame = () => {
   updateVoices(performance.now());
   if (++frames % 30 === 0) { const n = performance.now(); $("#fps").textContent = "　" + Math.round(30000 / (n - last)) + " fps"; last = n; }
 };
-renderer.setAnimationLoop(() => { try { frame(); } catch (e) { if (!frame.err) { frame.err = true; console.error(e); } } });   // 1コマでエラーが出ても、繰り返しそのものは止めない（three.js は、コマの中でエラーが出ると次のコマを頼まなくなる）
+renderer.setAnimationLoop(() => { if (bookOpen()) return; try { frame(); } catch (e) { if (!frame.err) { frame.err = true; console.error(e); } } });   // 1コマでエラーが出ても、繰り返しそのものは止めない（three.js は、コマの中でエラーが出ると次のコマを頼まなくなる）
 window.__frame = frame;   // 確認用: 画面が裏にあってコマが進まないときに、手でコマを進める
 window.__dbg = { buzz: v => { buzz = v; }, THREE, scene, camera, floorAt, renderer, tp: (x, z, y = yaw, p = pitch) => { const f = floorAt(x, z); EYE.set(x, (f ?? 0) + 1.55, z); yaw = y; pitch = p; move = null; walkTo = null; nearStop(); } };   // 確認用: 好きな場所へ移る
 </script>
