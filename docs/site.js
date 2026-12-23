@@ -408,12 +408,12 @@ ${label}`)) return;
     setTimeout(() => {
       const b = document.getElementById("enter3d");
       // 「中に入る」は、作り直した3D(real/)へ。以前の3D(階段・受付・楽屋も歩ける)も残してある
-      b && b.addEventListener("click", () => { location.href = "real/index.html"; });
+      b && b.addEventListener("click", () => { if (window.parent !== window) window.parent.postMessage({ arc: "close" }, location.origin); else location.href = "real/index.html"; });   // 3D の受付の本から開いているときは、閉じて3Dへ戻る
       const o = document.getElementById("enter3dOld"); o && o.addEventListener("click", () => V3D.enter(0));
     });
     return `
-      <div class="wip">${ic("cone")}<div><h2>3Dの会場は仮組みです</h2><p>残っていた会場見取り図(寸法入り)と写真をもとに組んだ仮の3Dです。機材や壁の色などは推測で、思い出や写真が集まるほど本物に近づけていきます。</p></div></div>
-      <div class="enter">${ic("cube")}<p><b>ENTER SiX-DOG</b>地上の入口から赤い階段を降りて、ロビー・受付・ホール・ドリンクカウンターまで歩けます(機材リストと写真ベースの素材で作り直しました)。スマホは左下のスティック、パソコンは W A S D で歩いて、画面をなぞって見回します。入ると Aireal tram の曲が流れます(音を出さずに入ることもできます)。ステージの上ではピックを投げられ、ドリンクでは生ビールを頼めます。<br>以前の3Dでは、楽屋にも入れます。お客さんのつぶやきは、当時のXに投稿されたSiX-DOGへの声を、名前を出さずに短く言い換えたものです。</p><button type="button" id="enter3d">${ic("cube", "s")}中に入る</button><button type="button" id="enter3dOld" class="sub">以前の3Dで歩く</button></div>
+      <div class="wip">${ic("cone")}<div><h2>3Dの会場について</h2><p>残っていた会場見取り図(寸法入り)・機材リスト・写真をもとに作り直した3Dです。写真に残っていない所は推測で、思い出や写真が集まるほど本物に近づけていきます。</p></div></div>
+      <div class="enter">${ic("cube")}<p><b>ENTER SiX-DOG</b>地上の入口から赤い階段を降りて、ロビー・受付・楽屋・ホール・ドリンクカウンターまで歩けます(機材リストと写真ベースの素材で作り直しました)。スマホは左下のスティック、パソコンは W A S D で歩いて、画面をなぞって見回します。入ると Aireal tram の曲が流れます(音を出さずに入ることもできます)。ステージの上ではピックを投げられ、ドリンクでは生ビールを頼めます。<br>お客さんのつぶやきは、当時のXに投稿されたSiX-DOGへの声を、名前を出さずに短く言い換えたものです。</p><button type="button" id="enter3d">${ic("cube", "s")}中に入る</button><button type="button" id="enter3dOld" class="sub">以前の3Dで歩く</button></div>
       <section class="sec">
         ${sh("会場の略図", "FLOOR MAP")}
         <div class="planbox"><svg class="plan" viewBox="-40 -110 650 470" role="img" aria-label="SiX-DOGの見取り図。左にステージとホール、右に楽屋・受付・ドリンクカウンター・階段">
@@ -606,7 +606,7 @@ ${label}`)) return;
         ${sh("使い方", "HOW TO")}
         <h3>見る</h3><p>SCHEDULEで年と月を選ぶと、その月の公演が並びます。公演を開くと、出演者・時間・料金と、残っている動画・告知ポスト・関連ページを見られます。出演者名を押すと、そのバンドがSiX-DOGに出たすべての日と、よく一緒に出ていた相手が分かります。</p>
         <h3>足す・直す</h3><p>公演ページの「動画・告知ポスト・関連URLを足す」から、出演者ごとの動画、当日のXの告知ポスト、関連ページのURLを登録できます。分かっていない出演者や間違っている情報は「公演情報を直す」から直せます。記録のない日も、カレンダーでその日を押すと公演を追加できます。ログインは要りません。</p>
-        <h3>思い出す</h3><p>「アツかった」「エモい」で、その夜への気持ちを残せます(1つの公演につき、それぞれ1回ずつ)。VENUEでは、仮組みの3DでSiX-DOGの中を歩けます。</p>
+        <h3>思い出す</h3><p>「アツかった」「エモい」で、その夜への気持ちを残せます(1つの公演につき、それぞれ1回ずつ)。VENUEから、3DのSiX-DOGの中を歩けます。3Dの受付にある本を押すと、このARCHIVEが開きます。</p>
         <h3>調べる</h3><p>DATAの「邂逅分析」で出演者を並べると、それぞれがいつ出ていて、どの夜に同じステージに立っていたかが分かります。ヘッダーの柴犬を押すと、公演記録について質問できます(このページの中で記録を調べて答えます。AIは使っていません)。</p>
         <p class="note">データは有志による調査と復元のため、一部に推定を含みます。</p>
       </section>
