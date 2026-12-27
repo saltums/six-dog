@@ -92,8 +92,8 @@
 <div id="how" hidden></div>
 <div id="arc" hidden role="dialog" aria-modal="true" aria-label="SiX-DOG ARCHIVE"><button type="button" id="arcX">× 3Dに戻る</button><iframe title="SiX-DOG ARCHIVE" data-src="../index.html"></iframe></div>
 <div id="bar" hidden><a id="back" href="../#venue">× 出る</a><button data-i="5" class="on">入口</button><button data-i="7">階段の下</button><button data-i="6">受付</button><button data-i="0">柵の前</button><button data-i="1">PA卓の横</button><button data-i="8">楽屋</button><button data-i="2">ホールの入口</button><button data-i="3">ステージの上</button><button data-i="4">ドリンク</button><button id="snd" aria-pressed="false">音 OFF</button><button id="q">画質: 高</button></div>
-<script>/* 作品集から来た人(?from=works)は、「× 出る」で作品集へ戻す */
-if (new URLSearchParams(location.search).get("from") === "works") document.getElementById("back").href = "https://saltums.github.io/";</script>
+<script>/* 作品集から来た人(?from=works)には、「× 出る」の代わりに「← 作品集」を出す */
+if (new URLSearchParams(location.search).get("from") === "works") { const b = document.getElementById("back"); b.href = "https://saltums.github.io/#sixdog"; b.textContent = "← 作品集"; }</script>
 <script src="../supabase-config.js"></script>
 <script type="module">
 /* 試作: 「柵の前からステージを見る」1か所だけを、最新の three.js と写真ベースの素材(Poly Haven, CC0)で作り直したもの。
