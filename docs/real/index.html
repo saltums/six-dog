@@ -669,9 +669,9 @@ let stepInside = () => {}, ball = null;
   }
 
   // テレビの画面: ドリンクの近くに来たときだけ、ホールの様子を写しとる(毎コマは描かない)
-  let nextTv = 0, wasNear = false, under = null, hid = false; stepInside = t => { if (ball) ball.rotation.y = t * .35; const z = zoneOf(EYE.x, EYE.z), near = z === "bar";
+  let nextTv = 0, wasNear = false, under = null, hid = false, warm = 0; stepInside = t => { if (ball) ball.rotation.y = t * .35; const z = zoneOf(EYE.x, EYE.z), near = z === "bar";
     // 地上にいるあいだは、見えない地下の物を描かない(明かりの数は変えない)
-    if (z === "street" !== hid) { hid = !hid; if (hid) { const bb = new THREE.Box3(); under = scene.children.filter(o => { if (!o.visible || o.isLight || o === street) return false; let lit = false; o.traverse(q => { if (q.isLight) lit = true; }); if (lit) return false; bb.setFromObject(o); return !bb.isEmpty() && bb.max.x < 14.6 && bb.max.z < 9.4 && bb.max.y < 2.6; }); under.forEach(o => o.visible = false); } else if (under) { under.forEach(o => o.visible = true); under = null; } } if (near && (!wasNear || (high && t > nextTv))) { nextTv = t + 4; const rt0 = renderer.getRenderTarget(), v = street.visible; street.visible = false; tv.visible = false; renderer.setRenderTarget(tvRT); renderer.render(scene, tvCam); renderer.setRenderTarget(rt0); tv.visible = true; street.visible = v; } wasNear = near; };
+    if (z === "street" && !hid && ++warm < 12) { /* はじめの数コマは全部描いて、降りたときに準備で止まらないようにする */ } else if (z === "street" !== hid) { hid = !hid; if (hid) { const bb = new THREE.Box3(); under = scene.children.filter(o => { if (!o.visible || o.isLight || o === street) return false; let lit = false; o.traverse(q => { if (q.isLight) lit = true; }); if (lit) return false; bb.setFromObject(o); return !bb.isEmpty() && bb.max.x < 14.6 && bb.max.z < 9.4 && bb.max.y < 2.6; }); under.forEach(o => o.visible = false); } else if (under) { under.forEach(o => o.visible = true); under = null; } } if (z === "street" && warm === 6 || near && (!wasNear || (high && t > nextTv))) { nextTv = t + 4; const rt0 = renderer.getRenderTarget(), v = street.visible; street.visible = false; tv.visible = false; renderer.setRenderTarget(tvRT); renderer.render(scene, tvCam); renderer.setRenderTarget(rt0); tv.visible = true; street.visible = v; } wasNear = near; };
 }
 
 /* ---- 地上: カイフビルの前の歩道と、右端の入口（2016〜2018年の外観をもとに） ---- */
