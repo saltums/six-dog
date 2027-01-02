@@ -8570,6 +8570,86 @@
   ]
  },
  {
+  "event_date": "2012-02-20",
+  "weekday": "月",
+  "title": null,
+  "open_time": null,
+  "start_time": null,
+  "price_adv": null,
+  "price_door": null,
+  "price_note": null,
+  "performers": [],
+  "notes": null,
+  "source_snapshot_url": "https://x.com/shinsakae6dog/status/171603084613660672",
+  "source_snapshot_timestamp": null,
+  "source_era": "x",
+  "date_confidence": "confirmed",
+  "x_official": true,
+  "x_posts": [
+   "https://x.com/shinsakae6dog/status/171603084613660672"
+  ]
+ },
+ {
+  "event_date": "2012-02-22",
+  "weekday": "水",
+  "title": null,
+  "open_time": null,
+  "start_time": null,
+  "price_adv": null,
+  "price_door": null,
+  "price_note": null,
+  "performers": [],
+  "notes": null,
+  "source_snapshot_url": "https://x.com/shinsakae6dog/status/172192087670919168",
+  "source_snapshot_timestamp": null,
+  "source_era": "x",
+  "date_confidence": "confirmed",
+  "x_official": true,
+  "x_posts": [
+   "https://x.com/shinsakae6dog/status/172192087670919168"
+  ]
+ },
+ {
+  "event_date": "2012-02-25",
+  "weekday": "土",
+  "title": null,
+  "open_time": null,
+  "start_time": null,
+  "price_adv": null,
+  "price_door": null,
+  "price_note": null,
+  "performers": [],
+  "notes": null,
+  "source_snapshot_url": "https://x.com/shinsakae6dog/status/173462032094461952",
+  "source_snapshot_timestamp": null,
+  "source_era": "x",
+  "date_confidence": "confirmed",
+  "x_official": true,
+  "x_posts": [
+   "https://x.com/shinsakae6dog/status/173462032094461952"
+  ]
+ },
+ {
+  "event_date": "2012-02-27",
+  "weekday": "月",
+  "title": null,
+  "open_time": null,
+  "start_time": null,
+  "price_adv": null,
+  "price_door": null,
+  "price_note": "なんと100円で販売します！",
+  "performers": [],
+  "notes": null,
+  "source_snapshot_url": "https://x.com/shinsakae6dog/status/173998431650590720",
+  "source_snapshot_timestamp": null,
+  "source_era": "x",
+  "date_confidence": "confirmed",
+  "x_official": true,
+  "x_posts": [
+   "https://x.com/shinsakae6dog/status/173998431650590720"
+  ]
+ },
+ {
   "event_date": "2012-02-28",
   "weekday": "火",
   "title": "MemoRe:Creation vol.01",
@@ -8685,6 +8765,26 @@
   ]
  },
  {
+  "event_date": "2012-04-13",
+  "weekday": "金",
+  "title": null,
+  "open_time": null,
+  "start_time": null,
+  "price_adv": null,
+  "price_door": null,
+  "price_note": null,
+  "performers": [],
+  "notes": null,
+  "source_snapshot_url": "https://x.com/shinsakae6dog/status/190851346629525504",
+  "source_snapshot_timestamp": null,
+  "source_era": "x",
+  "date_confidence": "confirmed",
+  "x_official": true,
+  "x_posts": [
+   "https://x.com/shinsakae6dog/status/190851346629525504"
+  ]
+ },
+ {
   "event_date": "2012-04-14",
   "weekday": "土",
   "title": "nomu pre.『Break your wall』",
@@ -8745,9 +8845,9 @@
   ]
  },
  {
-  "event_date": "2012-04-24",
-  "weekday": "火",
-  "title": "新入生歓迎ライブ",
+  "event_date": "2012-04-23",
+  "weekday": "月",
+  "title": null,
   "open_time": null,
   "start_time": null,
   "price_adv": null,
@@ -8755,16 +8855,78 @@
   "price_note": null,
   "performers": [],
   "notes": null,
-  "source_snapshot_url": "https://ameblo.jp/sixdog/entry-11232293293.html",
+  "source_snapshot_url": "https://x.com/shinsakae6dog/status/194357267200622592",
   "source_snapshot_timestamp": null,
   "source_era": "x",
   "date_confidence": "confirmed",
-  "x_official": false,
+  "x_official": true,
   "x_posts": [
+   "https://x.com/shinsakae6dog/status/194357267200622592"
+  ]
+ },
+ {
+  "event_date": "2012-04-24",
+  "weekday": "火",
+  "title": "新入生歓迎ライブ2日目",
+  "open_time": null,
+  "start_time": null,
+  "price_adv": null,
+  "price_door": null,
+  "price_note": null,
+  "performers": [],
+  "notes": null,
+  "source_snapshot_url": "https://x.com/shinsakae6dog/status/194724203042320384",
+  "source_snapshot_timestamp": null,
+  "source_era": "x",
+  "date_confidence": "confirmed",
+  "x_official": true,
+  "x_posts": [
+   "https://x.com/shinsakae6dog/status/194724203042320384",
    "https://ameblo.jp/sixdog/entry-11232293293.html"
   ],
   "src_kinds": [
+   "X のポスト",
    "お店の店長ブログ"
+  ]
+ },
+ {
+  "event_date": "2012-04-25",
+  "weekday": "水",
+  "title": null,
+  "open_time": null,
+  "start_time": null,
+  "price_adv": null,
+  "price_door": null,
+  "price_note": null,
+  "performers": [],
+  "notes": null,
+  "source_snapshot_url": "https://x.com/shinsakae6dog/status/195085473067184128",
+  "source_snapshot_timestamp": null,
+  "source_era": "x",
+  "date_confidence": "confirmed",
+  "x_official": true,
+  "x_posts": [
+   "https://x.com/shinsakae6dog/status/195085473067184128"
+  ]
+ },
+ {
+  "event_date": "2012-04-26",
+  "weekday": "木",
+  "title": null,
+  "open_time": null,
+  "start_time": null,
+  "price_adv": null,
+  "price_door": null,
+  "price_note": null,
+  "performers": [],
+  "notes": null,
+  "source_snapshot_url": "https://x.com/shinsakae6dog/status/195502088057401345",
+  "source_snapshot_timestamp": null,
+  "source_era": "x",
+  "date_confidence": "confirmed",
+  "x_official": true,
+  "x_posts": [
+   "https://x.com/shinsakae6dog/status/195502088057401345"
   ]
  },
  {
@@ -8800,24 +8962,27 @@
   "event_date": "2012-05-18",
   "weekday": "金",
   "title": "Ra:IN 2012 Japan tour",
-  "open_time": "18:00",
-  "start_time": "19:00",
-  "price_adv": 4000,
-  "price_door": 4500,
+  "open_time": null,
+  "start_time": null,
+  "price_adv": null,
+  "price_door": null,
   "price_note": null,
   "performers": [
+   "hirozombie",
    "Ra:IN"
   ],
   "notes": null,
-  "source_snapshot_url": "http://xjapanx.blog.shinobi.jp/Category/13/2/",
+  "source_snapshot_url": "https://x.com/hirozombie/status/201535936662736896",
   "source_snapshot_timestamp": null,
   "source_era": "x",
   "date_confidence": "confirmed",
   "x_official": false,
   "x_posts": [
+   "https://x.com/hirozombie/status/201535936662736896",
    "http://xjapanx.blog.shinobi.jp/Category/13/2/"
   ],
   "src_kinds": [
+   "X のポスト",
    "当時のブログ"
   ]
  },
@@ -8849,6 +9014,46 @@
   ]
  },
  {
+  "event_date": "2012-05-23",
+  "weekday": "水",
+  "title": null,
+  "open_time": null,
+  "start_time": null,
+  "price_adv": null,
+  "price_door": null,
+  "price_note": null,
+  "performers": [],
+  "notes": null,
+  "source_snapshot_url": "https://x.com/shinsakae6dog/status/205182388530192384",
+  "source_snapshot_timestamp": null,
+  "source_era": "x",
+  "date_confidence": "confirmed",
+  "x_official": true,
+  "x_posts": [
+   "https://x.com/shinsakae6dog/status/205182388530192384"
+  ]
+ },
+ {
+  "event_date": "2012-05-25",
+  "weekday": "金",
+  "title": "嘘つきパラドックス",
+  "open_time": null,
+  "start_time": null,
+  "price_adv": null,
+  "price_door": null,
+  "price_note": null,
+  "performers": [],
+  "notes": null,
+  "source_snapshot_url": "https://x.com/shigennsuki/status/200573123970613248",
+  "source_snapshot_timestamp": null,
+  "source_era": "x",
+  "date_confidence": "confirmed",
+  "x_official": false,
+  "x_posts": [
+   "https://x.com/shigennsuki/status/200573123970613248"
+  ]
+ },
+ {
   "event_date": "2012-05-26",
   "weekday": "土",
   "title": "孤独部『中学生』",
@@ -8867,10 +9072,12 @@
   "date_confidence": "confirmed",
   "x_official": false,
   "x_posts": [
-   "https://www.kodokubu.net/works/"
+   "https://www.kodokubu.net/works/",
+   "https://web.archive.org/web/20140102203854/http://kodokubu.jimdo.com/discography-1/"
   ],
   "src_kinds": [
-   "出演者の公式サイト"
+   "出演者の公式サイト",
+   "出演者の公式サイト（Wayback の保存）"
   ]
  },
  {
@@ -8894,6 +9101,26 @@
   ],
   "src_kinds": [
    "当時の掲示板・コミュニティ"
+  ]
+ },
+ {
+  "event_date": "2012-06-09",
+  "weekday": "土",
+  "title": "全ての若き希望ども",
+  "open_time": null,
+  "start_time": null,
+  "price_adv": null,
+  "price_door": null,
+  "price_note": null,
+  "performers": [],
+  "notes": null,
+  "source_snapshot_url": "https://x.com/goodhope666/status/200146003423264768",
+  "source_snapshot_timestamp": null,
+  "source_era": "x",
+  "date_confidence": "confirmed",
+  "x_official": false,
+  "x_posts": [
+   "https://x.com/goodhope666/status/200146003423264768"
   ]
  },
  {
@@ -8960,10 +9187,10 @@
   "event_date": "2012-07-06",
   "weekday": "金",
   "title": "蟹江大作戦-3days-",
-  "open_time": "17:30",
-  "start_time": "18:00",
-  "price_adv": 1500,
-  "price_door": 2000,
+  "open_time": null,
+  "start_time": null,
+  "price_adv": null,
+  "price_door": null,
   "price_note": null,
   "performers": [
    "Aireal tram",
@@ -8974,15 +9201,17 @@
    "BOYS BEAT"
   ],
   "notes": null,
-  "source_snapshot_url": "https://web.archive.org/web/20150811150134/http://aireal-tram.jp/live/",
+  "source_snapshot_url": "https://x.com/shinsakae6dog/status/219795998132805635",
   "source_snapshot_timestamp": null,
   "source_era": "x",
   "date_confidence": "confirmed",
-  "x_official": false,
+  "x_official": true,
   "x_posts": [
+   "https://x.com/shinsakae6dog/status/219795998132805635",
    "https://web.archive.org/web/20150811150134/http://aireal-tram.jp/live/"
   ],
   "src_kinds": [
+   "X のポスト",
    "出演者の公式サイト（Wayback の保存）"
   ]
  },
@@ -8990,31 +9219,36 @@
   "event_date": "2012-07-07",
   "weekday": "土",
   "title": "蟹江大作戦-3days- 中盤戦-まだ飲める!!-",
-  "open_time": "16:30",
-  "start_time": "17:00",
+  "open_time": null,
+  "start_time": null,
   "price_adv": null,
-  "price_door": 1500,
+  "price_door": null,
   "price_note": null,
   "performers": [
+   "サムライズム",
+   "LYNX",
+   "anti rust sound",
+   "BACKING PAPA",
+   "Ordinary Stance",
    "ASREFRAIN",
    "アルカナイ",
-   "Ordinary Stance",
-   "BACKING PAPA",
-   "サムライズム(Shiga)",
-   "anti rust sound",
-   "LYNX",
-   "the closets"
+   "the closets",
+   "tadaa",
+   "サムライズム(Shiga)"
   ],
   "notes": null,
-  "source_snapshot_url": "https://mixi.jp/event/4714165-70452165/",
+  "source_snapshot_url": "https://x.com/tadaa_mh/status/221414038112976896",
   "source_snapshot_timestamp": null,
   "source_era": "x",
   "date_confidence": "confirmed",
   "x_official": false,
   "x_posts": [
+   "https://x.com/tadaa_mh/status/221414038112976896",
+   "https://x.com/the_closets/status/221250077015023618",
    "https://mixi.jp/event/4714165-70452165/"
   ],
   "src_kinds": [
+   "X のポスト",
    "告知サイト"
   ]
  },
@@ -9039,6 +9273,27 @@
   ],
   "src_kinds": [
    "当時の掲示板・コミュニティ"
+  ]
+ },
+ {
+  "event_date": "2012-07-26",
+  "weekday": "木",
+  "title": "アコースティックHumming Dog",
+  "open_time": null,
+  "start_time": null,
+  "price_adv": null,
+  "price_door": null,
+  "price_note": null,
+  "performers": [],
+  "notes": null,
+  "source_snapshot_url": "https://x.com/shinsakae6dog/status/228405236035907584",
+  "source_snapshot_timestamp": null,
+  "source_era": "x",
+  "date_confidence": "confirmed",
+  "x_official": true,
+  "x_posts": [
+   "https://x.com/shinsakae6dog/status/228405236035907584",
+   "https://x.com/miki_threetrees/status/228125883649642497"
   ]
  },
  {
@@ -9103,10 +9358,10 @@
   "event_date": "2012-08-04",
   "weekday": "土",
   "title": "Final call vol.6",
-  "open_time": "17:30",
-  "start_time": "18:00",
-  "price_adv": 1500,
-  "price_door": 1800,
+  "open_time": null,
+  "start_time": null,
+  "price_adv": null,
+  "price_door": null,
   "price_note": null,
   "performers": [
    "The Rockadelic Sunday",
@@ -9117,15 +9372,17 @@
    "Virginia Camel"
   ],
   "notes": null,
-  "source_snapshot_url": "http://reiwebsite.web.fc2.com/LIVE.html",
+  "source_snapshot_url": "https://x.com/RED69FALCON/status/226865579745767424",
   "source_snapshot_timestamp": null,
   "source_era": "x",
   "date_confidence": "confirmed",
   "x_official": false,
   "x_posts": [
+   "https://x.com/RED69FALCON/status/226865579745767424",
    "http://reiwebsite.web.fc2.com/LIVE.html"
   ],
   "src_kinds": [
+   "X のポスト",
    "出演者の公式サイト"
   ]
  },
@@ -9160,23 +9417,96 @@
   "title": null,
   "open_time": null,
   "start_time": null,
-  "price_adv": null,
-  "price_door": null,
+  "price_adv": 1500,
+  "price_door": 1800,
   "price_note": null,
   "performers": [
-   "mawntain-fawntain"
+   "The Freak",
+   "Pomme De Terre",
+   "mawntain-fawntain",
+   "VERSAAK"
   ],
   "notes": null,
-  "source_snapshot_url": "https://mixi.jp/view_community.pl?id=5779325",
+  "source_snapshot_url": "https://x.com/shinsakae6dog/status/234209266695802880",
   "source_snapshot_timestamp": null,
   "source_era": "x",
   "date_confidence": "confirmed",
-  "x_official": false,
+  "x_official": true,
   "x_posts": [
+   "https://x.com/shinsakae6dog/status/234209266695802880",
    "https://mixi.jp/view_community.pl?id=5779325"
   ],
   "src_kinds": [
+   "X のポスト",
    "当時の掲示板・コミュニティ"
+  ]
+ },
+ {
+  "event_date": "2012-08-12",
+  "weekday": "日",
+  "title": null,
+  "open_time": "17:00",
+  "start_time": "17:30",
+  "price_adv": null,
+  "price_door": 1500,
+  "price_note": "(D別)",
+  "performers": [
+   "小野優樹",
+   "Sally all ways cry",
+   "OSMO",
+   "PURPLE HUMPTY(Osaka)",
+   "from",
+   "Emocio'n",
+   "Green Perch"
+  ],
+  "notes": null,
+  "source_snapshot_url": "https://x.com/shinsakae6dog/status/234489440360345602",
+  "source_snapshot_timestamp": null,
+  "source_era": "x",
+  "date_confidence": "confirmed",
+  "x_official": true,
+  "x_posts": [
+   "https://x.com/shinsakae6dog/status/234489440360345602"
+  ]
+ },
+ {
+  "event_date": "2012-08-22",
+  "weekday": "水",
+  "title": null,
+  "open_time": null,
+  "start_time": null,
+  "price_adv": null,
+  "price_door": null,
+  "price_note": null,
+  "performers": [],
+  "notes": null,
+  "source_snapshot_url": "https://x.com/shinsakae6dog/status/238191471151419392",
+  "source_snapshot_timestamp": null,
+  "source_era": "x",
+  "date_confidence": "confirmed",
+  "x_official": true,
+  "x_posts": [
+   "https://x.com/shinsakae6dog/status/238191471151419392"
+  ]
+ },
+ {
+  "event_date": "2012-08-26",
+  "weekday": "日",
+  "title": null,
+  "open_time": null,
+  "start_time": null,
+  "price_adv": null,
+  "price_door": null,
+  "price_note": null,
+  "performers": [],
+  "notes": null,
+  "source_snapshot_url": "https://x.com/shinsakae6dog/status/239580588909142017",
+  "source_snapshot_timestamp": null,
+  "source_era": "x",
+  "date_confidence": "confirmed",
+  "x_official": true,
+  "x_posts": [
+   "https://x.com/shinsakae6dog/status/239580588909142017"
   ]
  },
  {
@@ -9200,6 +9530,26 @@
   ],
   "src_kinds": [
    "お店の店長ブログ"
+  ]
+ },
+ {
+  "event_date": "2012-08-28",
+  "weekday": "火",
+  "title": null,
+  "open_time": null,
+  "start_time": null,
+  "price_adv": null,
+  "price_door": null,
+  "price_note": null,
+  "performers": [],
+  "notes": null,
+  "source_snapshot_url": "https://x.com/shinsakae6dog/status/240445641577353216",
+  "source_snapshot_timestamp": null,
+  "source_era": "x",
+  "date_confidence": "confirmed",
+  "x_official": true,
+  "x_posts": [
+   "https://x.com/shinsakae6dog/status/240445641577353216"
   ]
  },
  {
@@ -9473,6 +9823,26 @@
   ]
  },
  {
+  "event_date": "2012-11-11",
+  "weekday": "日",
+  "title": null,
+  "open_time": null,
+  "start_time": null,
+  "price_adv": null,
+  "price_door": null,
+  "price_note": null,
+  "performers": [],
+  "notes": null,
+  "source_snapshot_url": "https://x.com/shinsakae6dog/status/267613794912575488",
+  "source_snapshot_timestamp": null,
+  "source_era": "x",
+  "date_confidence": "confirmed",
+  "x_official": true,
+  "x_posts": [
+   "https://x.com/shinsakae6dog/status/267613794912575488"
+  ]
+ },
+ {
   "event_date": "2012-11-20",
   "weekday": "火",
   "title": "7th Anniversary",
@@ -9715,6 +10085,26 @@
    "https://web.archive.org/web/20130428004028/http://www.six-dog.com/pg113.html"
   ],
   "src_kinds": [
+   "お店の公式サイト（Wayback の保存）"
+  ]
+ },
+ {
+  "event_date": "2013-03-23",
+  "performers": [
+   "Crown at Turning",
+   "守晃",
+   "ランブルスコ",
+   "りこぴん",
+   "UNDERtheBLACK"
+  ],
+  "x_fill": true,
+  "x_official": true,
+  "x_posts": [
+   "https://x.com/shinsakae6dog/status/315390629502914560",
+   "https://web.archive.org/web/20130428004028/http://www.six-dog.com/pg113.html"
+  ],
+  "src_kinds": [
+   "X のポスト",
    "お店の公式サイト（Wayback の保存）"
   ]
  },
@@ -10065,15 +10455,34 @@
    "MACVES",
    "居眠りアリス",
    "Re:Live",
-   "Noward"
+   "Noward",
+   "RED DOG"
   ],
   "x_fill": true,
   "x_official": false,
   "x_posts": [
-   "https://web.archive.org/web/20150124090405/http://www.six-dog.com/pg187.html"
+   "https://web.archive.org/web/20150124090405/http://www.six-dog.com/pg187.html",
+   "https://web.archive.org/web/20150120172844/http://artist.aremond.net:80/reddog/schedule/past/"
   ],
   "src_kinds": [
-   "お店の公式サイト（Wayback の保存）"
+   "お店の公式サイト（Wayback の保存）",
+   "出演者の公式サイト（Wayback の保存）"
+  ]
+ },
+ {
+  "event_date": "2014-12-20",
+  "performers": [
+   "RED DOG"
+  ],
+  "x_fill": true,
+  "x_official": false,
+  "x_posts": [
+   "https://web.archive.org/web/20150124090415/http://www.six-dog.com/pg189.html",
+   "https://web.archive.org/web/20151116003112/http://artist.aremond.net:80/reddog/"
+  ],
+  "src_kinds": [
+   "お店の公式サイト（Wayback の保存）",
+   "出演者の公式サイト（Wayback の保存）"
   ]
  },
  {
@@ -10167,7 +10576,8 @@
   "performers": [
    "或るミイ",
    "ThreeOut",
-   "スロウハイツと太陽"
+   "スロウハイツと太陽",
+   "THREEOUT"
   ],
   "notes": null,
   "source_snapshot_url": "https://rooftop1976.com/news/2015/05/14132104.php",
@@ -10176,10 +10586,12 @@
   "date_confidence": "confirmed",
   "x_official": false,
   "x_posts": [
-   "https://rooftop1976.com/news/2015/05/14132104.php"
+   "https://rooftop1976.com/news/2015/05/14132104.php",
+   "https://web.archive.org/web/20160604075604/http://threeout.jimdo.com:80/live"
   ],
   "src_kinds": [
-   "告知サイト"
+   "告知サイト",
+   "出演者の公式サイト（Wayback の保存）"
   ]
  },
  {
@@ -10245,7 +10657,8 @@
   "price_note": null,
   "performers": [
    "THE STRANGE LOVE",
-   "THE CHILD PLAY PARTY"
+   "THE CHILD PLAY PARTY",
+   "あまのじゃく"
   ],
   "notes": null,
   "source_snapshot_url": "https://ameblo.jp/oto4go/entry-12111707437.html",
@@ -10254,10 +10667,12 @@
   "date_confidence": "confirmed",
   "x_official": false,
   "x_posts": [
-   "https://ameblo.jp/oto4go/entry-12111707437.html"
+   "https://ameblo.jp/oto4go/entry-12111707437.html",
+   "https://web.archive.org/web/20150716231921/http://amanojaku69.com:80/"
   ],
   "src_kinds": [
-   "当時のブログ"
+   "当時のブログ",
+   "出演者の公式サイト（Wayback の保存）"
   ]
  },
  {
@@ -10311,7 +10726,8 @@
   "x_official": false,
   "x_posts": [
    "https://ameblo.jp/oto4go/entry-12111707437.html",
-   "https://web.archive.org/web/20150710221542/http://www.cricketquartet.com/live/"
+   "https://web.archive.org/web/20150710221542/http://www.cricketquartet.com/live/",
+   "https://web.archive.org/web/20150710221542/http://www.cricketquartet.com:80/live/"
   ],
   "src_kinds": [
    "当時のブログ",
@@ -10336,6 +10752,20 @@
   ]
  },
  {
+  "event_date": "2015-08-24",
+  "performers": [
+   "THE GOOD HOPE"
+  ],
+  "x_fill": true,
+  "x_official": false,
+  "x_posts": [
+   "https://web.archive.org/web/20151005212742/http://thegoodhope.jp/"
+  ],
+  "src_kinds": [
+   "出演者の公式サイト（Wayback の保存）"
+  ]
+ },
+ {
   "event_date": "2015-08-26",
   "performers": [
    "高崎太志",
@@ -10350,11 +10780,13 @@
   "x_official": false,
   "x_posts": [
    "http://thesenca.web.fc2.com/schedule.html",
-   "https://web.archive.org/web/20150901194656/http://www.six-dog.com/pg212.html"
+   "https://web.archive.org/web/20150901194656/http://www.six-dog.com/pg212.html",
+   "https://web.archive.org/web/20160130194209/http://thesenca.web.fc2.com/top.html"
   ],
   "src_kinds": [
    "出演者の公式サイト",
-   "お店の公式サイト（Wayback の保存）"
+   "お店の公式サイト（Wayback の保存）",
+   "出演者の公式サイト（Wayback の保存）"
   ]
  },
  {
@@ -10423,11 +10855,13 @@
   "x_official": false,
   "x_posts": [
    "https://note.com/imochan_/n/n47db97c0ca3a?magazine_key=mfd9bc279dd90",
-   "https://web.archive.org/web/20151011080331/http://www.six-dog.com/pg213.html"
+   "https://web.archive.org/web/20151011080331/http://www.six-dog.com/pg213.html",
+   "https://web.archive.org/web/20150726152914/http://shiftcontrol.info:80/src/sche.html"
   ],
   "src_kinds": [
    "当時のブログ",
-   "お店の公式サイト（Wayback の保存）"
+   "お店の公式サイト（Wayback の保存）",
+   "出演者の公式サイト（Wayback の保存）"
   ]
  },
  {
@@ -10473,6 +10907,31 @@
   "src_kinds": [
    "当時のブログ",
    "お店の公式サイト（Wayback の保存）"
+  ]
+ },
+ {
+  "event_date": "2015-12-10",
+  "weekday": "木",
+  "title": null,
+  "open_time": null,
+  "start_time": null,
+  "price_adv": null,
+  "price_door": null,
+  "price_note": null,
+  "performers": [
+   "RED DOG"
+  ],
+  "notes": null,
+  "source_snapshot_url": "https://web.archive.org/web/20151116003112/http://artist.aremond.net:80/reddog/",
+  "source_snapshot_timestamp": null,
+  "source_era": "x",
+  "date_confidence": "confirmed",
+  "x_official": false,
+  "x_posts": [
+   "https://web.archive.org/web/20151116003112/http://artist.aremond.net:80/reddog/"
+  ],
+  "src_kinds": [
+   "出演者の公式サイト（Wayback の保存）"
   ]
  },
  {
@@ -10603,6 +11062,20 @@
   ]
  },
  {
+  "event_date": "2015-12-29",
+  "performers": [
+   "THE GOOD HOPE"
+  ],
+  "x_fill": true,
+  "x_official": false,
+  "x_posts": [
+   "https://web.archive.org/web/20160112051157/http://thegoodhope.jp/"
+  ],
+  "src_kinds": [
+   "出演者の公式サイト（Wayback の保存）"
+  ]
+ },
+ {
   "event_date": "2015-12-30",
   "performers": [
    "Aireal tram",
@@ -10677,10 +11150,12 @@
   "x_fill": true,
   "x_official": false,
   "x_posts": [
-   "https://note.com/imochan_/n/n47db97c0ca3a?magazine_key=mfd9bc279dd90"
+   "https://note.com/imochan_/n/n47db97c0ca3a?magazine_key=mfd9bc279dd90",
+   "https://web.archive.org/web/20160604075604/http://threeout.jimdo.com:80/live"
   ],
   "src_kinds": [
-   "当時のブログ"
+   "当時のブログ",
+   "出演者の公式サイト（Wayback の保存）"
   ]
  },
  {
@@ -11038,6 +11513,31 @@
   ]
  },
  {
+  "event_date": "2016-04-02",
+  "weekday": "土",
+  "title": null,
+  "open_time": null,
+  "start_time": null,
+  "price_adv": null,
+  "price_door": null,
+  "price_note": null,
+  "performers": [
+   "THREEOUT"
+  ],
+  "notes": null,
+  "source_snapshot_url": "https://web.archive.org/web/20160604075604/http://threeout.jimdo.com:80/live",
+  "source_snapshot_timestamp": null,
+  "source_era": "x",
+  "date_confidence": "confirmed",
+  "x_official": false,
+  "x_posts": [
+   "https://web.archive.org/web/20160604075604/http://threeout.jimdo.com:80/live"
+  ],
+  "src_kinds": [
+   "出演者の公式サイト（Wayback の保存）"
+  ]
+ },
+ {
   "event_date": "2016-04-10",
   "weekday": "日",
   "title": "新栄ルーレット",
@@ -11119,15 +11619,21 @@
  {
   "event_date": "2016-04-17",
   "performers": [
-   "apostrophe"
+   "apostrophe",
+   "オールウェイズサンデイ",
+   "百々川",
+   "シーサイドガール",
+   "YUTORI-SEDAI"
   ],
   "x_fill": true,
   "x_official": false,
   "x_posts": [
-   "https://www.livefans.jp/events/1082852"
+   "https://www.livefans.jp/events/1082852",
+   "https://web.archive.org/web/20160402094555/http://al-sun.net/live.html"
   ],
   "src_kinds": [
-   "告知サイト"
+   "告知サイト",
+   "出演者の公式サイト（Wayback の保存）"
   ]
  },
  {
@@ -11588,7 +12094,8 @@
    "THE GOOD HOPE",
    "ザ・マスミサイル(東京)",
    "FIRE ARROW(大阪)",
-   "CRICKET QUARTET"
+   "CRICKET QUARTET",
+   "FIRE ARROW"
   ],
   "notes": null,
   "source_snapshot_url": "https://web.archive.org/web/20160704033923/http://www.cricketquartet.com/live/",
@@ -11597,7 +12104,8 @@
   "date_confidence": "confirmed",
   "x_official": false,
   "x_posts": [
-   "https://web.archive.org/web/20160704033923/http://www.cricketquartet.com/live/"
+   "https://web.archive.org/web/20160704033923/http://www.cricketquartet.com/live/",
+   "https://web.archive.org/web/20161104054207/http://thegoodhope.jp/biography/"
   ],
   "src_kinds": [
    "出演者の公式サイト（Wayback の保存）"
@@ -11631,6 +12139,31 @@
   ]
  },
  {
+  "event_date": "2016-07-26",
+  "weekday": "火",
+  "title": null,
+  "open_time": null,
+  "start_time": null,
+  "price_adv": null,
+  "price_door": null,
+  "price_note": null,
+  "performers": [
+   "HISTGRAM"
+  ],
+  "notes": null,
+  "source_snapshot_url": "https://web.archive.org/web/20160618151311/http://www.histgram.net:80/",
+  "source_snapshot_timestamp": null,
+  "source_era": "x",
+  "date_confidence": "confirmed",
+  "x_official": false,
+  "x_posts": [
+   "https://web.archive.org/web/20160618151311/http://www.histgram.net:80/"
+  ],
+  "src_kinds": [
+   "出演者の公式サイト（Wayback の保存）"
+  ]
+ },
+ {
   "event_date": "2016-07-28",
   "weekday": "木",
   "title": "ontology復活決起集会",
@@ -11644,7 +12177,11 @@
    "ゆきみ",
    "石木政臣",
    "岩田真知",
-   "三輪和也"
+   "三輪和也",
+   "あいくれ",
+   "鳴ル銅鑼",
+   "三輪和也(鳴ル銅鑼)",
+   "シミズフウマ(スロウハイツと太陽)"
   ],
   "notes": null,
   "source_snapshot_url": "https://www.livefans.jp/groups/92636",
@@ -11653,27 +12190,33 @@
   "date_confidence": "confirmed",
   "x_official": false,
   "x_posts": [
-   "https://www.livefans.jp/groups/92636"
+   "https://www.livefans.jp/groups/92636",
+   "https://web.archive.org/web/20160723060444/http://aikure.com:80/"
   ],
   "src_kinds": [
-   "告知サイト"
+   "告知サイト",
+   "出演者の公式サイト（Wayback の保存）"
   ]
  },
  {
   "event_date": "2016-07-30",
   "performers": [
    "postman",
-   "Aireal tram"
+   "Aireal tram",
+   "LONE",
+   "あいくれ"
   ],
   "x_fill": true,
   "x_official": false,
   "x_posts": [
    "https://www.weblio.jp/content/%E5%87%BA%E6%BC%94%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88+%26+%E5%AF%BE%E3%83%90%E3%83%B3",
-   "https://ameblo.jp/oto4go/entry-12238823933.html"
+   "https://ameblo.jp/oto4go/entry-12238823933.html",
+   "https://web.archive.org/web/20160723060444/http://aikure.com:80/"
   ],
   "src_kinds": [
    "ウェブのページ",
-   "当時のブログ"
+   "当時のブログ",
+   "出演者の公式サイト（Wayback の保存）"
   ]
  },
  {
@@ -11955,7 +12498,8 @@
   "date_confidence": "confirmed",
   "x_official": false,
   "x_posts": [
-   "https://web.archive.org/web/20160805064200/http://www.cricketquartet.com/live/"
+   "https://web.archive.org/web/20160805064200/http://www.cricketquartet.com/live/",
+   "https://web.archive.org/web/20160821041416/http://chronagus.com/form/reservation/49595/"
   ],
   "src_kinds": [
    "出演者の公式サイト（Wayback の保存）"
@@ -12605,6 +13149,31 @@
   ]
  },
  {
+  "event_date": "2017-05-20",
+  "weekday": "土",
+  "title": null,
+  "open_time": null,
+  "start_time": null,
+  "price_adv": null,
+  "price_door": null,
+  "price_note": null,
+  "performers": [
+   "the cibo"
+  ],
+  "notes": null,
+  "source_snapshot_url": "https://web.archive.org/web/20170513133833/http://thecibo.strikingly.com:80/",
+  "source_snapshot_timestamp": null,
+  "source_era": "x",
+  "date_confidence": "confirmed",
+  "x_official": false,
+  "x_posts": [
+   "https://web.archive.org/web/20170513133833/http://thecibo.strikingly.com:80/"
+  ],
+  "src_kinds": [
+   "出演者の公式サイト（Wayback の保存）"
+  ]
+ },
+ {
   "event_date": "2017-05-21",
   "weekday": "日",
   "title": "Stray DOGS",
@@ -12668,7 +13237,8 @@
    "石木政臣",
    "三輪和也",
    "大西崇泰",
-   "里緒"
+   "里緒",
+   "ホロ"
   ],
   "notes": null,
   "source_snapshot_url": "https://www.livefans.jp/events/828890",
@@ -12677,24 +13247,29 @@
   "date_confidence": "confirmed",
   "x_official": false,
   "x_posts": [
-   "https://www.livefans.jp/events/828890"
+   "https://www.livefans.jp/events/828890",
+   "https://web.archive.org/web/20170704012217/http://web-holo.com:80/"
   ],
   "src_kinds": [
-   "告知サイト"
+   "告知サイト",
+   "出演者の公式サイト（Wayback の保存）"
   ]
  },
  {
   "event_date": "2017-07-08",
   "performers": [
-   "Mona Monica"
+   "Mona Monica",
+   "deronderonderon"
   ],
   "x_fill": true,
   "x_official": false,
   "x_posts": [
-   "https://www.livefans.jp/events/831237"
+   "https://www.livefans.jp/events/831237",
+   "https://web.archive.org/web/20170626184559/http://deronderonderon.com/"
   ],
   "src_kinds": [
-   "告知サイト"
+   "告知サイト",
+   "出演者の公式サイト（Wayback の保存）"
   ]
  },
  {
@@ -12831,11 +13406,13 @@
   "x_posts": [
    "http://www.livefans.jp/events/828917",
    "https://www.weblio.jp/content/%E5%87%BA%E6%BC%94%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88+%26+%E5%AF%BE%E3%83%90%E3%83%B3",
-   "https://www.livefans.jp/events/828916"
+   "https://www.livefans.jp/events/828916",
+   "https://web.archive.org/web/20170730022401/http://soulfood.biz:80/"
   ],
   "src_kinds": [
    "告知サイト",
-   "ウェブのページ"
+   "ウェブのページ",
+   "出演者の公式サイト（Wayback の保存）"
   ]
  },
  {
@@ -13239,15 +13816,19 @@
   "event_date": "2017-12-17",
   "performers": [
    "ゼローネ",
-   "オールウェイズサンディ"
+   "オールウェイズサンディ",
+   "オールウェイズサンデイ",
+   "傘"
   ],
   "x_fill": true,
   "x_official": false,
   "x_posts": [
-   "https://ameblo.jp/oto4go/entry-12341246868.html"
+   "https://ameblo.jp/oto4go/entry-12341246868.html",
+   "https://web.archive.org/web/20191123014432/http://al-sun.net/live.html"
   ],
   "src_kinds": [
-   "当時のブログ"
+   "当時のブログ",
+   "出演者の公式サイト（Wayback の保存）"
   ]
  },
  {
@@ -13343,7 +13924,8 @@
    "reGretGirl",
    "climbgrow",
    "QOOLAND",
-   "あいくれ"
+   "あいくれ",
+   "Organic call"
   ],
   "notes": null,
   "source_snapshot_url": "https://www.livefans.jp/events/868893",
@@ -13352,10 +13934,12 @@
   "date_confidence": "confirmed",
   "x_official": false,
   "x_posts": [
-   "https://www.livefans.jp/events/868893"
+   "https://www.livefans.jp/events/868893",
+   "https://web.archive.org/web/20171221154839/http://organiccall.com:80/gallery/"
   ],
   "src_kinds": [
-   "告知サイト"
+   "告知サイト",
+   "出演者の公式サイト（Wayback の保存）"
   ]
  },
  {
@@ -13388,6 +13972,31 @@
   ],
   "src_kinds": [
    "告知サイト"
+  ]
+ },
+ {
+  "event_date": "2018-02-08",
+  "weekday": "木",
+  "title": "2ndツアー",
+  "open_time": null,
+  "start_time": null,
+  "price_adv": null,
+  "price_door": null,
+  "price_note": null,
+  "performers": [
+   "Organic call"
+  ],
+  "notes": null,
+  "source_snapshot_url": "https://web.archive.org/web/20180108035249/http://organiccall.com:80/gallery/category/index/1970",
+  "source_snapshot_timestamp": null,
+  "source_era": "x",
+  "date_confidence": "confirmed",
+  "x_official": false,
+  "x_posts": [
+   "https://web.archive.org/web/20180108035249/http://organiccall.com:80/gallery/category/index/1970"
+  ],
+  "src_kinds": [
+   "出演者の公式サイト（Wayback の保存）"
   ]
  },
  {
@@ -13741,6 +14350,31 @@
   ]
  },
  {
+  "event_date": "2018-04-13",
+  "weekday": "金",
+  "title": "新入生歓迎ライブ GUEST LIVE",
+  "open_time": null,
+  "start_time": null,
+  "price_adv": null,
+  "price_door": null,
+  "price_note": null,
+  "performers": [
+   "phonon"
+  ],
+  "notes": null,
+  "source_snapshot_url": "https://web.archive.org/web/20180809065718/http://phonon-web.jp/",
+  "source_snapshot_timestamp": null,
+  "source_era": "x",
+  "date_confidence": "confirmed",
+  "x_official": false,
+  "x_posts": [
+   "https://web.archive.org/web/20180809065718/http://phonon-web.jp/"
+  ],
+  "src_kinds": [
+   "出演者の公式サイト（Wayback の保存）"
+  ]
+ },
+ {
   "event_date": "2018-04-14",
   "weekday": "土",
   "title": "Green Perch pre.【G・P・T～大体10周年？！レコ発～】",
@@ -14068,11 +14702,13 @@
   "x_posts": [
    "https://www.livefans.jp/events/977458",
    "https://note.com/imochan_/n/n47db97c0ca3a?magazine_key=mfd9bc279dd90",
-   "https://www.livefans.jp/events/962415"
+   "https://www.livefans.jp/events/962415",
+   "https://web.archive.org/web/20190403103756/https://threeout.jimdo.com/live/"
   ],
   "src_kinds": [
    "告知サイト",
-   "当時のブログ"
+   "当時のブログ",
+   "出演者の公式サイト（Wayback の保存）"
   ]
  },
  {
@@ -14228,6 +14864,31 @@
   "src_kinds": [
    "告知サイト",
    "お店の公式サイト（Wayback の保存）"
+  ]
+ },
+ {
+  "event_date": "2018-08-02",
+  "weekday": "木",
+  "title": null,
+  "open_time": null,
+  "start_time": null,
+  "price_adv": null,
+  "price_door": null,
+  "price_note": null,
+  "performers": [
+   "Organic call"
+  ],
+  "notes": null,
+  "source_snapshot_url": "https://web.archive.org/web/20180714015047/http://organiccall.com:80/profile/member/index/15962",
+  "source_snapshot_timestamp": null,
+  "source_era": "x",
+  "date_confidence": "confirmed",
+  "x_official": false,
+  "x_posts": [
+   "https://web.archive.org/web/20180714015047/http://organiccall.com:80/profile/member/index/15962"
+  ],
+  "src_kinds": [
+   "出演者の公式サイト（Wayback の保存）"
   ]
  },
  {
@@ -14483,7 +15144,7 @@
  {
   "event_date": "2018-08-18",
   "weekday": "土",
-  "title": "LOVE LOVE LOVE 15th Anniversary ～SINK NOT SHIP TOUR～",
+  "title": "LOVE LOVE LOVE 15th Anniversary ～SINK NOT SHIP TOUR～ 名古屋編",
   "open_time": null,
   "start_time": null,
   "price_adv": null,
@@ -15005,6 +15666,35 @@
   "src_kinds": [
    "当時のブログ",
    "出演者の公式サイト"
+  ]
+ },
+ {
+  "event_date": "2018-11-29",
+  "weekday": "木",
+  "title": "先輩 VS 企画",
+  "open_time": null,
+  "start_time": null,
+  "price_adv": null,
+  "price_door": null,
+  "price_note": null,
+  "performers": [
+   "The Boy meets girls",
+   "KADOMACHI",
+   "The Shiawase",
+   "The Best Averege",
+   "COMETO"
+  ],
+  "notes": null,
+  "source_snapshot_url": "https://web.archive.org/web/20181128164924/http://theboymeetsgirls.com/category/live/",
+  "source_snapshot_timestamp": null,
+  "source_era": "x",
+  "date_confidence": "confirmed",
+  "x_official": false,
+  "x_posts": [
+   "https://web.archive.org/web/20181128164924/http://theboymeetsgirls.com/category/live/"
+  ],
+  "src_kinds": [
+   "出演者の公式サイト（Wayback の保存）"
   ]
  },
  {
